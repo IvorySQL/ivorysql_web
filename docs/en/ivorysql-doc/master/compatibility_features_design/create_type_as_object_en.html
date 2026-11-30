@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Feature Overview :: IvorySQL Document Site</title>
+    <link rel="canonical" href="https://docs.ivorysql.org/ivorysql-doc/master/compatibility_features_design/create_type_as_object_en.html">
+    <link rel="prev" href="dbms_transaction_impl.html">
+    <link rel="next" href="../oracle_builtin_functions/sys_context.html">
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://docs.ivorysql.org">IvorySQL Document Site</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://www.ivorysql.org/">Home</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="ivorysql-doc" data-version="master">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../welcome.html">IvorySQL</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../about_ivorysql.html">About</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../welcome.html">Welcome</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../release_notes.html">Release</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Get Started</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/quick_start.html">Quick Start</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Deploy</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation_guide.html">Installation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cluster_setup.html">Cluster</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Oracle Compatibility</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_case_conversion.html">Case conversion</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_like_operator.html">LIKE operator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/anonymous_block.html">anonymous block</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_function_procedure.html">functions and stored procedures</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/builtin_types_functions.html">Built-in data types and built-in functions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/port_ip.html">ports and IP</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/xml_functions.html">XML Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/sequence.html">sequence</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/package.html">Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/invisible_column.html">Invisible Columns</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_rowid.html">RowID Column</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_out_parameter.html">OUT Parameter</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_type_rowtype.html">%Type &amp; %Rowtype</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_nls_parameter.html">NLS Parameters</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_force_view.html">Force View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_nested_function.html">Nested Subfunctions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_sys_guid.html">sys_guid Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_empty_string_to_null.html">Empty String to NULL</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_call_into.html">CALL INTO</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_read_only_view.html">Read Only View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/with_function_procedure_en.html">WITH FUNCTION/PROCEDURE</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_create_index_online.html">ONLINE Parameter for CREATE INDEX</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_stragg.html">STRAGG function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_alter_index_unusable_en.html">Alter Index Unusable</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbtimezone_en.html">dbtimezone</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_user_defined_exception.adoc">User-defined Exception</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR Loop Implicit Record Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_autonomous_transaction.html">Autonomous Transaction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_rownum_pseudocolumn.adoc">ROWNUM Pseudocolumn</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_identifier_hash_support.adoc">Identifier Hash Character Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_alter_index_rebuild.adoc">ALTER INDEX REBUILD</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_reset_package_api.adoc">Reset Package API</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_authid_definer_transaction_control.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_type_is_record.adoc">TYPE IS RECORD Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/to_number_scientific_notation.html">TO_NUMBER Scientific Notation Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_modify_column_compatibility.html">MODIFY Column Compatibility</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dynamic_performance_view.html">Dynamic Performance View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_xxx_cons_columns_view.adoc">XXX_CONS_COLUMNS View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_all_tab_columns_view.adoc">ALL_TAB_COLUMNS View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_raw.html">UTL_RAW Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_url.html">UTL_URL Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_file.html">UTL_FILE Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_match.html">UTL_MATCH Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/utl_encode.html">UTL_ENCODE Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_lock.html">DBMS_LOCK Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_output.html">DBMS_OUTPUT Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/dbms_random.html">DBMS_RANDOM Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_utility.html">DBMS_UTILITY Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_scheduler.html">DBMS_SCHEDULER Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_transaction.html">DBMS_TRANSACTION Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_ascii_function.html">ASCII Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_listagg_function.html">LISTAGG Aggregate Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_rawtohex_function.adoc">RAWTOHEX Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/nanvl.html">NANVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_lnnvl_function.adoc">LNNVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_lengthc_function.html">LENGTHC Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_to_binary_float_function.adoc">TO_BINARY_FLOAT Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_to_binary_double_function.adoc">TO_BINARY_DOUBLE Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_create_type_as_object_en.html">TYPE AS OBJECT</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Containerization and Cloud Service</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Containerization</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/k8s_deployment.html">K8S deployment</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/operator_deployment.html">Operator deployment</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/docker_podman_deployment.html">Docker &amp; Podman deployment</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/docker_swarm_compose_deployment.html">Docker Swarm &amp; Docker Compose deployment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Cloud Service Platform</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../cloud_platform/ivorysql_cloud_installation.html">IvorySQL Cloud Installation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../cloud_platform/ivorysql_cloud_usage.html">IvorySQL Cloud Usage</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL Ecosystem</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cpu_os_adaptation/cpu_architecture_adaptation.html">CPU Architecture Adaption</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cpu_os_adaptation/os_architecture_adaptation.html">Operating System Adaption</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Eco Component Adaption</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/ecosystem_overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/postgis.html">postgis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgvector.html">pgvector</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgddl.html">pgddl(DDL Extractor)</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_cron.html">pg_cron</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgsql_http.html">pgsql-http</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/plpgsql_check.html">plpgsql_check</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgroonga.html">pgroonga</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgaudit.html">pgaudit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgrouting.html">pgrouting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/system_stats.html">system_stats</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_ai_query.html">pg_ai_query</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/wal2json.html">wal2json</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_stat_monitor.html">pg_stat_monitor</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_partman.html">pg_partman</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgbouncer.html">pgbouncer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/age.html">age</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_curl.html">pg_curl</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_textsearch.html">pg_textsearch</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_hint_plan.html">pg_hint_plan</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/redis_fdw.html">redis_fdw</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_show_plans.html">pg_show_plans</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_bulkload.html">pg_bulkload</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_bigm.html">pg_bigm</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_profile.html">pg_profile</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_repack.html">pg_repack</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgdog.html">PgDog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_readonly_en.html">pg_readonly</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/zhparser_en.html">zhparser</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgbackrest.html">pgBackRest</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/set_user.html">set_user</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_jieba.html">pg_jieba</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_track_settings.html">pg_track_settings</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/postgresql_anonymizer_en.html">postgresql_anonymizer</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Monitor and O&amp;M</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/daily_monitoring.html">Monitoring</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/daily_maintenance.html">Maintenance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operation_guide.html">Operation Management</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data Migration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../migration_guide.html">Migration</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL Developers</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/contribution_guide.html">Contribution Guide</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../developer_guide.html">Developer</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL Architecture Design</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Query Processing</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/dual_parser.html">Dual Parser</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Compatibility Framework</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/framework_design.html">Ivorysql frame design</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/guc_framework.html">GUC Framework</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/dual_mode_design.html">Dual-mode design</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/initdb_process.html">initdb Process</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Compatibility Features</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="like_operator.html">like</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="rowid.html">RowID</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="out_parameter.html">OUT Parameter</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="type_rowtype.html">%Type &amp; %Rowtype</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="nls_parameter.html">NLS Parameters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="function_procedure.html">Function and stored procedure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="nested_function.html">Nested Subfunctions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="force_view.html">Force View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="case_conversion.html">Case Conversion</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sys_guid_function.html">sys_guid Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="empty_string_to_null.html">Empty String to NULL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="call_into.html">CALL INTO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="read_only_view.html">Read Only View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="with_function_procedure_impl_en.html">WITH FUNCTION/PROCEDURE</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="create_index_online.html">ONLINE Parameter for CREATE INDEX</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="alter_index_unusable_impl_en.html">Alter Index Unusable</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/user_defined_exception_impl.adoc">User-defined Exception</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR Loop Implicit Record Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="autonomous_transaction_impl.html">Autonomous Transaction</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/rownum_pseudocolumn_impl.adoc">ROWNUM Pseudocolumn</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/identifier_hash_support_impl.adoc">Identifier Hash Character Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/alter_index_rebuild_impl.adoc">ALTER INDEX REBUILD</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/reset_package_api_impl.adoc">Reset Package API</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/authid_definer_transaction_control_impl.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/type_is_record_impl.adoc">TYPE IS RECORD Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/to_number_scientific_notation.html">TO_NUMBER Scientific Notation Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="modify_column_compatibility_impl.html">MODIFY Column Compatibility</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dynamic_performance_view_impl.html">Dynamic Performance View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/xxx_cons_columns_view_impl.adoc">XXX_CONS_COLUMNS View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/all_tab_columns_view_impl.adoc">ALL_TAB_COLUMNS View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_raw_impl.html">UTL_RAW Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/utl_url_impl.adoc">UTL_URL Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_file_impl.html">UTL_FILE Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_match_impl.html">UTL_MATCH Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_encode.html">UTL_ENCODE Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_lock_impl.html">DBMS_LOCK Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_output_impl.html">DBMS_OUTPUT Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_random.html">DBMS_RANDOM Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_utility_impl.html">DBMS_UTILITY Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_scheduler_impl.html">DBMS_SCHEDULER Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_transaction_impl.html">DBMS_TRANSACTION Package</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="create_type_as_object_en.html">TYPE AS OBJECT</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Built-in Functions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/sys_context.html">sys_context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/userenv.html">userenv</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/rawtohex.html">rawtohex</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/stragg.html">stragg</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/dbtimezone_impl_en.html">dbtimezone</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/vsize_en.html">vsize</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/ascii_function_impl.adoc">ASCII Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="listagg_function_impl.html">LISTAGG Aggregate Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/rawtohex_function_impl.adoc">RAWTOHEX Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/nanvl.html">NANVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/lnnvl_function_impl.adoc">LNNVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lengthc_function_impl.html">LENGTHC Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/to_binary_float_function_impl.adoc">TO_BINARY_FLOAT Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/to_binary_double_function_impl.adoc">TO_BINARY_DOUBLE Function</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../gb18030.html">GB18030 Character Set</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Reference</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools_reference.html">Tool Reference</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/asciidoc_syntax_reference.html">asciidoc grammar quick reference</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">FAQ</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/faq.html">FAQ</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">IvorySQL</span>
+    <span class="version">master</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../welcome.html">IvorySQL</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../welcome.html">master</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.6/welcome.html">v5.6</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.4/welcome.html">v5.4</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.3/welcome.html">v5.3</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.1/welcome.html">v5.1</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.0/v5.0/welcome.html">v5.0</a>
+        </li>
+        <li class="version">
+          <a href="../../v4.6/v4.6/welcome.html">v4.6</a>
+        </li>
+        <li class="version">
+          <a href="../../v1.23/v1.23/welcome.html">v1.23</a>
+        </li>
+        <li class="version">
+          <a href="../../v1.22/v1.22/welcome.html">v1.22</a>
+        </li>
+        <li class="version">
+          <a href="../../v1.17/v1.17/welcome.html">v1.17</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../welcome.html">IvorySQL</a></li>
+    <li>IvorySQL Architecture Design</li>
+    <li>Compatibility Features</li>
+    <li><a href="create_type_as_object_en.html">TYPE AS OBJECT</a></li>
+  </ul>
+</nav>
+  <div class="page-versions">
+  <button class="version-menu-toggle" title="switch to Chinese">EN</button>
+  <div class="version-menu">
+    <a class="version is-current" href="">EN</a>
+    <a class="version" href="../../../../cn/ivorysql-doc/master/compatibility_features_design/create_type_as_object_en.html">CN</a>
+  </div>
+  </div>
+  <div class="edit-this-page"><a href="https://github.com/IvorySQL/ivorysql_docs/edit/master/EN/modules/ROOT/pages/master/compatibility_features_design/create_type_as_object_en.adoc">Edit this Page</a></div>
+  </div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page"><strong>Feature Overview</strong></h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>IvorySQL provides partial Oracle compatibility for <code>CREATE TYPE &#8230;&#8203; AS OBJECT</code> by extending PostgreSQL composite types, PL/iSQL package compilation and execution, and ROWID storage. Object attributes reuse composite type storage, methods are managed through an internal package-style namespace, and typed REFs are implemented using domain types and logical row identifiers.</p>
+</div>
+<div class="paragraph">
+<p>Basic usage:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE TYPE person_obj AS OBJECT
+(
+    name VARCHAR2(20),
+    parent REF person_obj
+);
+CREATE TABLE people OF person_obj;
+INSERT INTO people(name) VALUES ('root');
+SELECT (DEREF(REF(p))).name FROM people p;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="implementation-details"><a class="anchor" href="#implementation-details"></a>1. Implementation Details</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="overall-design"><a class="anchor" href="#overall-design"></a>1.1. Overall Design</h3>
+<div class="paragraph">
+<p>The implementation consists of three parts: object values, object methods, and object identity:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The Oracle parser recognizes object attributes, method declarations, type options, and TYPE BODY, producing extended DDL nodes.</p>
+</li>
+<li>
+<p><code>DefineCompositeType</code> creates the composite type and attribute catalog entries, marking Oracle object types with <code>pg_type.typisobject</code>.</p>
+</li>
+<li>
+<p>An internal method package with the same name stores method signatures, type options, and method bodies, reusing PL/iSQL package compilation, caching, privilege checks, and execution.</p>
+</li>
+<li>
+<p>Constructor calls become object row expressions or internal constructor method calls. Member calls become method calls with a SELF argument.</p>
+</li>
+<li>
+<p>Composite comparison entry points execute MAP/ORDER according to type metadata, or retain attribute-by-attribute equality and reject ordering when no comparison method exists.</p>
+</li>
+<li>
+<p>Each object type has an associated REF domain based on <code>sys.object_ref</code>. Object tables provide ROWIDs, and DEREF uses SPI to read the currently visible referenced row.</p>
+</li>
+<li>
+<p><code>pg_dump</code> translates the internal representation back into object DDL and preserves ROWIDs and sequence state to maintain reference identity.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The composite type relation associated with an object type describes only the attribute layout. Object tables created with <code>CREATE TABLE &#8230;&#8203; OF</code> store object rows. Object columns in ordinary tables store object values but do not automatically acquire separate object identities usable by REF.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="syntax-nodes-and-client-recognition"><a class="anchor" href="#syntax-nodes-and-client-recognition"></a>1.2. Syntax Nodes and Client Recognition</h3>
+<div class="paragraph">
+<p><code>src/backend/oracle_parser/ora_gram.y</code> extends CREATE TYPE syntax to parse attribute lists, method lists, <code>INSTANTIABLE</code> / <code>FINAL</code> options, and TYPE BODY. <code>src/include/nodes/parsenodes.h</code> adds object method descriptions and type body nodes, and stores object flags and method metadata in the relevant type declaration nodes.</p>
+</div>
+<div class="paragraph">
+<p><code>ObjectTypeMethod</code> distinguishes member functions, member procedures, static functions, static procedures, constructors, MAP methods, and ORDER methods. It stores parameters, return types, source text, and other information. Method source text is used to build subsequent PL/iSQL compilation input and preserves declaration details such as default arguments.</p>
+</div>
+<div class="paragraph">
+<p><code>TypeName.refTypeName</code> represents <code>REF target_type</code>. Normal type lookup in <code>parse_type.c</code> resolves it to the REF domain associated with the target object type. Self-referencing attributes are handled earlier during object creation to avoid lookup failures before the target type exists.</p>
+</div>
+<div class="paragraph">
+<p><code>liboracle_parser.c</code>, <code>ora_psqlscan.l</code>, and scanner state structures handle type declarations and type bodies together, allowing input containing methods, semicolons, and <code>/</code> terminators to be submitted as complete statements. <code>utility.c</code> dispatches DDL to the type and type body creation entry points.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="object-type-catalogs-and-creation-order"><a class="anchor" href="#object-type-catalogs-and-creation-order"></a>1.3. Object Type Catalogs and Creation Order</h3>
+<div class="paragraph">
+<p>The key catalog fields are:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Field</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pg_type.typisobject</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Distinguishes Oracle object types from ordinary composite types, table row types, and view row types.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pg_type.typrefbase</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Records the target object type OID on an automatically generated REF domain.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pg_type.typrelid</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Points to the composite type relation that describes the object&#8217;s attribute layout.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pg_package.pkgtypeoid</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Associates the internal method namespace with the object type.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pg_package.pkginstantiable</code> / <code>pkgfinal</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stores instantiability and FINAL flags.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pg_class.reloftype</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies the type to which an object table belongs.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pg_class.relhasrowid</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indicates whether the object table has ROWIDs.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>DefineCompositeType</code> first rejects object types without attributes and checks for schema name conflicts with types, packages, standalone functions, and procedures. Because the object type and its method namespace share a name, an existing package name cannot be reused. Standalone routine creation also checks for conflicts in the reverse direction.</p>
+</div>
+<div class="paragraph">
+<p>To support <code>parent REF current_type</code>, creation first generates a domain based on <code>sys.object_ref</code> and its target-check constraint, then replaces REF declarations in attributes with that domain&#8217;s OID. It next calls <code>DefineRelation(&#8230;&#8203;, RELKIND_COMPOSITE_TYPE, &#8230;&#8203;)</code> to create the object type, fills in the REF domain&#8217;s <code>typrefbase</code>, records an automatic dependency from the domain to the object type, and finally creates the internal method package.</p>
+</div>
+<div class="paragraph">
+<p><code>get_object_ref_domain_name</code> generates the REF domain name from the object type name, placing it in the corresponding schema. The domain is an internal implementation object; applications should use <code>REF type_name</code> rather than depend on the generated name. REF lookup includes a fallback search by <code>typrefbase</code> in addition to name lookup, and verifies that the domain belongs to the target type.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="replacement-dependencies-and-ownership-synchronization"><a class="anchor" href="#replacement-dependencies-and-ownership-synchronization"></a>1.4. Replacement, Dependencies, and Ownership Synchronization</h3>
+<div class="paragraph">
+<p><code>CREATE OR REPLACE TYPE</code> preserves the identities of the existing object type and REF domain, adjusts composite attributes through <code>replace_object_type_attributes</code>, and then replaces method declarations.</p>
+</div>
+<div class="paragraph">
+<p>Attribute replacement holds an <code>AccessExclusiveLock</code> on the composite type relation and first calls <code>find_composite_type_dependencies</code> to check storage dependencies. Existing stored columns that use the type cause rejection even when attribute definitions are unchanged. When changes are allowed, the implementation reuses attribute renaming and ALTER TYPE/ALTER TABLE mechanisms for additions, removals, and type changes, keeping dependency checks and cache invalidation centralized. Bulk attribute renaming uses temporary names first to avoid conflicts between positional renames.</p>
+</div>
+<div class="paragraph">
+<p>The internal method package belongs to the object type through dependencies. Changing the type owner also changes the method package owner. Method calls use the type&#8217;s USAGE privilege rather than exposing the hidden package ACL as the user privilege interface. Type renaming and cross-schema moves currently report an unsupported-operation error to avoid breaking method source and compilation contracts.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="method-declarations-and-type-body-storage"><a class="anchor" href="#method-declarations-and-type-body-storage"></a>1.5. Method Declarations and TYPE BODY Storage</h3>
+<div class="paragraph">
+<p><code>CreateObjectTypePackage</code> in <code>packagecmds.c</code> converts method declarations into package-style declaration source. It prefers the original method source captured during parsing. If reconstruction is needed, it generates declarations according to method kind and appends a package-style END marker.</p>
+</div>
+<div class="paragraph">
+<p>Creation validates the following:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A user-defined constructor must have the same name as its object type.</p>
+</li>
+<li>
+<p>NOT INSTANTIABLE must be accompanied by NOT FINAL.</p>
+</li>
+<li>
+<p>At most one MAP method is allowed. It must have no explicit parameters and must return an orderable scalar.</p>
+</li>
+<li>
+<p>At most one ORDER method is allowed. It must have one input parameter of the same object type, and its return type must be one of the integer or NUMERIC types accepted by the implementation.</p>
+</li>
+<li>
+<p>MAP and ORDER cannot coexist.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><code>GetObjectTypePackageOid</code> looks up the package with the same name and validates <code>pkgtypeoid</code>, preventing an ordinary package from being mistaken for an object method collection. <code>CreateObjectTypeBody</code> verifies that the target is an object type, then reuses package body creation to store the type body in <code>pg_package_body</code> and submit it for PL/iSQL compilation.</p>
+</div>
+<div class="paragraph">
+<p>TYPE BODY therefore does not introduce a separate executor. Package-style storage is an internal representation; exported definitions and user-facing operations retain object type syntax.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="plisql-method-compilation-and-self"><a class="anchor" href="#plisql-method-compilation-and-self"></a>1.6. PL/iSQL Method Compilation and SELF</h3>
+<div class="paragraph">
+<p><code>pl_gram.y</code> recognizes object method kinds. During subprogram compilation, <code>pl_subproc_function.c</code> carries <code>object_method_kind</code> and builds the SELF parameter and attribute access entries.</p>
+</div>
+<div class="paragraph">
+<p>Member functions, member procedures, constructors, MAP, and ORDER require an object context; static methods have no implicit SELF. Explicit SELF declarations are recognized as that context, preventing duplicate parameter insertion. Member procedures update the caller&#8217;s variable through SELF&#8217;s input/output semantics.</p>
+</div>
+<div class="paragraph">
+<p>SELF must be assignable inside a constructor, but its callable signature receives an initial object as an input parameter so that callers can construct objects using expressions. The compiler translates a constructor&#8217;s RETURN without an expression into returning SELF, while rejecting <code>RETURN expression</code>.</p>
+</div>
+<div class="paragraph">
+<p>Member method compilation also creates field access entries for object attributes, allowing the method body to use attribute names directly. Explicit <code>SELF.attribute</code> uses the object record field access path. The method kind must match its earlier declaration.</p>
+</div>
+<div class="paragraph">
+<p>When a static method calls a constructor with the same name as the type, PL/iSQL subprogram lookup may encounter a constructor with a hidden SELF parameter. It does not stop resolution merely because the source-level argument count differs. Instead, it lets <code>parse_func.c</code> continue object constructor resolution, add SELF, and then perform overload, default argument, and named argument matching.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="system-defined-construction-user-defined-construction-and-member-dispatch"><a class="anchor" href="#system-defined-construction-user-defined-construction-and-member-dispatch"></a>1.7. System-Defined Construction, User-Defined Construction, and Member Dispatch</h3>
+<div class="paragraph">
+<p><code>FuncNameAsObjectType</code> in <code>parse_func.c</code> recognizes only composite types marked with <code>typisobject</code> as Oracle object types.</p>
+</div>
+<div class="paragraph">
+<p>User-defined constructor resolution first checks that the type is instantiable. <code>BuildObjectConstructorSelf</code> creates an object whose attributes initially contain NULL, adds SELF to the arguments, and looks up a matching constructor in the internal method package. This SELF is an actual composite object, not an object that is itself SQL NULL.</p>
+</div>
+<div class="paragraph">
+<p>If routine and user-defined constructor lookup finds no candidate, the system-defined attribute-value constructor path builds a <code>RowExpr</code> and converts it to the target object type with <code>coerce_to_target_type</code>. This reuses composite field-count checks and attribute type conversion. The fallback accepts only positional arguments and does not handle named arguments, aggregate calls, or window calls.</p>
+</div>
+<div class="paragraph">
+<p>For <code>table_alias.object_column.method(args)</code>, member invocation resolves the object portion as SELF, validates its object type, locates the type&#8217;s internal method package, and resolves the method using a signature that includes SELF. It does not treat arbitrary standalone functions with the same name as members. Static methods enter package-style lookup through a method name qualified by the type name.</p>
+</div>
+<div class="paragraph">
+<p>Package method or subprogram resolution may reorder named arguments and insert default values. The actual argument type array is therefore rebuilt after resolution so that subsequent coercion matches the final argument order.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="maporder-comparison-and-index-consistency"><a class="anchor" href="#maporder-comparison-and-index-consistency"></a>1.8. MAP/ORDER Comparison and Index Consistency</h3>
+<div class="paragraph">
+<p><code>rowtypes.c</code> calls <code>compare_oracle_object_records</code> from generic composite comparison entry points. It uses metadata returned by <code>GetObjectTypeComparisonMethod</code> to perform comparisons:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>MAP: evaluate a scalar key for each object, compare the keys, and normalize the result to -1, 0, or 1.</p>
+</li>
+<li>
+<p>ORDER: invoke the method with the left object as SELF and the right object as its argument, and normalize the sign of the result to -1, 0, or 1.</p>
+</li>
+<li>
+<p>No MAP/ORDER: continue attribute-by-attribute equality comparison, but reject ordering comparisons.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Comparison methods are invoked through SPI to reuse normal package compilation, privilege checks, and execution. MAP queries use a materialized CTE, while ORDER queries use a subquery with <code>OFFSET 0</code>, preventing expression expansion from evaluating methods repeatedly. SPI plans are cached in the backend using the object type OID, method name, and whether the method is ORDER as the key.</p>
+</div>
+<div class="paragraph">
+<p>Comparison semantics are determined by the object type, independently of the caller&#8217;s compatibility mode. In PG mode, internal comparison temporarily switches to Oracle mode to parse the method call and restores the original GUC state afterward. This ensures that B-tree lookups, sorting, and REINDEX do not use different object comparison rules in different session modes.</p>
+</div>
+<div class="paragraph">
+<p><code>typcache.c</code> retains generic record comparison entry points for object types but disables both ordinary and extended record hashing. Otherwise, attribute-by-attribute hashing could disagree with equality defined by MAP/ORDER, producing incorrect grouping or duplicate elimination. Grouping, DISTINCT, and UNION currently rely on a consistent sorting-based comparison path.</p>
+</div>
+<div class="paragraph">
+<p>SQL NULL objects are handled by strict record operators. In the current internal comparison SQL, the CASE expression falls through to zero when a method result is NULL. This should not be interpreted as complete coverage of Oracle&#8217;s edge-case semantics for comparison methods returning NULL.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="typed-ref-representation-and-target-validation"><a class="anchor" href="#typed-ref-representation-and-target-validation"></a>1.9. Typed REF Representation and Target Validation</h3>
+<div class="paragraph">
+<p><code>contrib/ivorysql_ora/preload_ora_misc.sql</code> defines the base REF representation:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE TYPE sys.object_ref AS (table_id regclass, rowno bigint);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>table_id</code> identifies the target table within the database, and <code>rowno</code> is the logical ROWID&#8217;s 64-bit row number. Using regclass rather than a bare OID allows text input/output to resolve the new table OID by name after a logical restore.</p>
+</div>
+<div class="paragraph">
+<p>The REF domain associated with each object type is based on this composite type and adds a constraint:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CHECK (sys.object_ref_matches_domain(VALUE, ref_domain_oid))</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The helper validates the type using the domain&#8217;s <code>typrefbase</code> and the target table&#8217;s <code>reloftype</code>. If the target table still exists, it must belong to the declared object type. If the table no longer exists, the constraint allows the dangling reference to remain. The constraint does not check target row existence and is not a foreign key constraint.</p>
+</div>
+<div class="paragraph">
+<p>Type information is stored in domain metadata rather than duplicated in each REF value. When assigning REFs between different object types, the destination domain constraint checks the referenced table&#8217;s type.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="ref-and-deref-expression-transformation"><a class="anchor" href="#ref-and-deref-expression-transformation"></a>1.10. REF and DEREF Expression Transformation</h3>
+<div class="paragraph">
+<p>In Oracle mode, <code>parse_expr.c</code> applies special transformations to unqualified <code>REF</code> and <code>DEREF</code> calls.</p>
+</div>
+<div class="paragraph">
+<p>REF requires a single object table alias argument. It looks up the range table entry and verifies that it is a relation, has an object type in <code>reloftype</code>, and has ROWID enabled. Partitioned object tables are rejected. It then builds the alias&#8217;s ROWID expression, calls <code>sys.make_object_ref</code>, and explicitly coerces the result to the corresponding REF domain.</p>
+</div>
+<div class="paragraph">
+<p>DEREF requires a typed REF argument, determines the returned object type from its <code>typrefbase</code>, and transforms the expression into a call conceptually equivalent to:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">sys.ora_deref_internal(ref_expression, NULL::target_object_type)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The second argument is a type witness for the polymorphic return type, not an object value to be dereferenced.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="deref-runtime-validation-and-query-execution"><a class="anchor" href="#deref-runtime-validation-and-query-execution"></a>1.11. DEREF Runtime Validation and Query Execution</h3>
+<div class="paragraph">
+<p>Users can call <code>ora_deref_internal</code> in <code>rowtypes.c</code> directly, so it cannot rely solely on parsing to guarantee valid input. Before reading the Datum, it verifies that the first argument&#8217;s base type, after unwrapping domains, is <code>sys.object_ref</code>, and that the second argument is an Oracle object type. This prevents integers, text, or domains over those types from being interpreted as composite Datums.</p>
+</div>
+<div class="paragraph">
+<p>It then verifies that the REF layout contains exactly two columns of types regclass and int8, and reads the table OID and row number. It returns NULL for a NULL reference, NULL identity fields, a missing target table, a mismatched target table type, or a target without the supported ROWID heap table layout.</p>
+</div>
+<div class="paragraph">
+<p>For a valid target table, it acquires <code>AccessShareLock</code> and builds a parameterized query with schema-qualified names:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SELECT ROW(t.*)::target_object_type
+FROM target_table AS t
+WHERE (t.rowid).rowno = $1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>SPI executes the read-only query with the caller&#8217;s privileges, passing the row number as an INT8 parameter and retrieving at most one row. If no target row is visible, it returns NULL. The path retains normal SELECT privilege checks; the helper does not bypass access control on the target table.</p>
+</div>
+<div class="paragraph">
+<p>When an object is found, <code>SPI_palloc</code> copies the composite result into memory usable by the outer caller before SPI ends. The implementation then finishes SPI and releases the relation lock. DEREF therefore returns the object value visible to the current query, without returning invalid SPI memory or reading attributes cached when the REF was created.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="object-table-rowids-and-identity-protection"><a class="anchor" href="#object-table-rowids-and-identity-protection"></a>1.12. Object Table ROWIDs and Identity Protection</h3>
+<div class="paragraph">
+<p><code>parse_utilcmd.c</code> and <code>tablecmds.c</code> enable ROWIDs for object tables and reject <code>WITHOUT ROWID</code> and partitioned object tables. The partition restriction applies to both creation and <code>ALTER TABLE &#8230;&#8203; OF</code>, preventing alternative entry paths from creating tables that cannot be dereferenced correctly.</p>
+</div>
+<div class="paragraph">
+<p>The heap insertion path allocates row numbers through an implicit ROWID sequence. Relevant variables and restored values use int64 to avoid truncation beyond the 32-bit range, including coverage of the <code>INT64_MAX</code> boundary. Object tables prohibit <code>TRUNCATE &#8230;&#8203; RESTART IDENTITY</code> so that normal truncation cannot reuse row numbers stored in old references.</p>
+</div>
+<div class="paragraph">
+<p>ROWID sequences have whole-table dependencies rather than the column-level dependencies used by ordinary serial sequences. The fourth commit adjusts sequence scanning during table ownership changes so that ownership of these implicit sequences changes with the table. Otherwise, after archive restoration, the table owner might still be unable to use or restore the table&#8217;s ROWID sequence.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="rowid-restore-state-and-lifecycle"><a class="anchor" href="#rowid-restore-state-and-lifecycle"></a>1.13. ROWID Restore State and Lifecycle</h3>
+<div class="paragraph">
+<p><code>ora_set_next_rowid</code> in <code>heapam.c</code> provides a one-shot row-number override for the restore stream. Its state includes the target relation OID, an int64 row number, a command ID, and a subtransaction ID.</p>
+</div>
+<div class="paragraph">
+<p>The helper first clears old state, verifies that the row number is positive, acquires <code>RowExclusiveLock</code> on the target relation, checks that the caller owns the target table, and verifies that the target is an ordinary heap table with ROWID. Superusers pass the ownership check; ordinary INSERT or EXECUTE grants do not replace ownership.</p>
+</div>
+<div class="paragraph">
+<p>The entry point registers transaction and subtransaction callbacks. Transaction end, subtransaction commit, and subtransaction rollback all clear pending state. <code>heap_prepare_insert</code> also validates the command and subtransaction IDs, discarding stale state immediately if they do not match. Only one insertion into the target table within the current scope can consume the specified row number. Consumption immediately resets the state; other insertions use normal sequence allocation.</p>
+</div>
+<div class="paragraph">
+<p>This prevents an unconsumed restore row number from an earlier statement from affecting later insertions, and prevents failed statements or savepoint rollbacks from leaving state across transactions. The dump stream restores the sequence position separately after table data. The restore helper does not advance the sequence.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="trigger-and-rule-checks-during-restore"><a class="anchor" href="#trigger-and-rule-checks-during-restore"></a>1.14. Trigger and Rule Checks During Restore</h3>
+<div class="paragraph">
+<p>A BEFORE INSERT row trigger can skip or redirect an insertion, and an INSERT rule can rewrite it, potentially misusing the one-shot ROWID state. <code>ora_restore_rowid_has_insert_hooks</code> therefore checks the relevant hooks that can execute for the current insertion.</p>
+</div>
+<div class="paragraph">
+<p>The check covers only row-level BEFORE INSERT triggers and INSERT event rules. Applicability depends on their enabled state and <code>SessionReplicationRole</code>: disabled entries are skipped; replica mode skips origin-only entries; other modes skip replica-only entries. ALWAYS-enabled entries still cause rejection.</p>
+</div>
+<div class="paragraph">
+<p>This is a conservative check based on event and firing mode. It does not attempt to determine whether a trigger&#8217;s WHEN expression is true for a particular row. Rules unrelated to INSERT do not block restoration.</p>
+</div>
+<div class="paragraph">
+<p>The check allows <code>pg_restore --data-only --disable-triggers</code> to restore ROWIDs while triggers are disabled, retaining the behavior of re-enabling them after restoration. It does not grant ordinary users additional permission to disable triggers.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="pg_dump-and-pg_restore-integration"><a class="anchor" href="#pg_dump-and-pg_restore-integration"></a>1.15. pg_dump and pg_restore Integration</h3>
+<div class="paragraph">
+<p><code>pg_dump.c</code> detects object type and REF catalog fields, reads type attributes, internal method source, TYPE BODY, and instantiability flags, and emits composite types as <code>CREATE TYPE &#8230;&#8203; AS OBJECT</code>. Method declarations are converted from package-style source into comma-separated type elements, and type bodies are emitted as <code>CREATE TYPE BODY</code>.</p>
+</div>
+<div class="paragraph">
+<p>REF domain columns and attributes are rendered as <code>REF schema.type_name</code>. Automatically generated REF domains and internal method packages are not emitted again as ordinary domains or packages. Dependency handling associates these implicit objects with the object types that create them, avoiding unnecessary dump dependency cycles from self-referencing REFs.</p>
+</div>
+<div class="paragraph">
+<p>Data in ROWID tables is emitted as INSERT statements that preserve row numbers. The restore helper call and insertion are placed in the same SQL command, in the following form:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">INSERT INTO schema_name.object_table (attribute_name)
+SELECT attribute_value
+FROM sys.ora_set_next_rowid('schema_name.object_table'::regclass, saved_rowno)
+WHERE true;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The helper call cannot be split into a preceding standalone SELECT, because restore state is restricted to the current command ID. The dump logic also handles generated columns and tables with no writable ordinary columns, and saves ROWID sequence state separately.</p>
+</div>
+<div class="paragraph">
+<p>Table OIDs can change after a logical restore. The regclass text in each REF resolves the table identity again, while restored rows retain their original rowno. Together, these preserve references. Restoring only attribute data while reallocating row numbers changes object identities and cannot replace this restore process.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="source-files-and-regression-tests"><a class="anchor" href="#source-files-and-regression-tests"></a>1.16. Source Files and Regression Tests</h3>
+<div class="paragraph">
+<p>The main implementation files are:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">File</th>
+<th class="tableblock halign-left valign-top">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/backend/oracle_parser/ora_gram.y</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Object declarations, methods, and TYPE BODY syntax.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/backend/commands/typecmds.c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Object creation and replacement, REF domains, and dependency management.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/backend/commands/packagecmds.c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Internal method namespaces, method constraints, TYPE BODY, and comparison metadata.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/backend/parser/parse_func.c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">System-defined and user-defined construction, and member method dispatch.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/backend/parser/parse_expr.c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">REF/DEREF transformation and object expression resolution.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/pl/plisql/src/pl_gram.y</code>, <code>pl_subproc_function.c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Method compilation, SELF, constructor returns, and subprogram lookup.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/backend/utils/adt/rowtypes.c</code>, <code>utils/cache/typcache.c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEREF execution, object comparison, and hashing policy.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/backend/access/heap/heapam.c</code>, <code>commands/tablecmds.c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ROWID allocation, restore state, table restrictions, and ownership synchronization.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/bin/pg_dump/pg_dump.c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Export of object DDL, REFs, and ROWID data.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>SQL regression inputs and expected outputs are located at:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc">src/oracle_test/regress/sql/create_type.sql
+src/oracle_test/regress/expected/create_type.out
+src/oracle_test/regress/sql/ref_type.sql
+src/oracle_test/regress/expected/ref_type.out</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>create_type</code> covers constructor coercion, name conflicts, methods and default arguments, type replacement, explicit SELF, privileges and ownership, MAP/ORDER, cross-mode index queries, and unsupported operations. <code>ref_type</code> covers self-referencing types, REF columns, wrong targets, dangling references, protection against scalar helper arguments, partition rejection, and identity reset protection.</p>
+</div>
+<div class="paragraph">
+<p>TAP tests for dump/restore and safety boundaries are located at:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc">src/bin/pg_dump/t/oracle/001_pg_dump_ora_specific.pl
+src/bin/pg_dump/t/oracle/002_ref_type_dump.pl
+src/bin/pg_dump/t/oracle/003_ref_safety.pl
+src/bin/pg_dump/t/oracle/004_rowid_restore.pl</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>These tests cover object DDL, live and dangling REFs, 64-bit ROWIDs, helper privileges and state lifecycle, generated columns, zero ordinary columns, owner restores, plain SQL and custom archives, data-only restores, session authorization, replication roles, disabled triggers, and ROWID sequence ownership synchronization. The coverage listed here is based on repository test code; it does not indicate that the entire regression suite was rerun while writing this document.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="current-implementation-boundaries"><a class="anchor" href="#current-implementation-boundaries"></a>1.17. Current Implementation Boundaries</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Reusing composite types and package execution provides object semantics, but not the complete Oracle object inheritance and substitutability system. The FINAL flag is not evidence that inheritance has been implemented.</p>
+</li>
+<li>
+<p>Object columns in ordinary tables have value semantics only. REF requires a supported object table with ROWID.</p>
+</li>
+<li>
+<p>REF domains validate the target type but do not provide foreign-key-style row existence constraints. Dangling references are allowed.</p>
+</li>
+<li>
+<p>Partitioned object tables are outside the current dereferencing model and are explicitly rejected at the relevant entry points.</p>
+</li>
+<li>
+<p>Object comparison executes methods through SPI, and DEREF queries target rows through SPI. Both incur additional execution costs.</p>
+</li>
+<li>
+<p>Object hashing is disabled to avoid conflicts with method-defined equality. Sorting, grouping, and duplicate elimination are not guaranteed to work for objects without MAP/ORDER.</p>
+</li>
+<li>
+<p>ROWID restoration is an internal restore protocol constrained by ownership and statement, transaction, and subtransaction scope. It is not an identity allocation interface for ordinary applications.</p>
+</li>
+<li>
+<p>Type renaming, schema moves, and replacement with storage dependencies have explicit restrictions. Support for object types cannot be inferred from the full set of DDL capabilities available to ordinary composite types.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="dbms_transaction_impl.html">DBMS_TRANSACTION Package</a></span>
+  <span class="next"><a href="../oracle_builtin_functions/sys_context.html">sys_context</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

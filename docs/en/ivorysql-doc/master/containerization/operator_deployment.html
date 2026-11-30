@@ -1440,7 +1440,7 @@ hippo-instance1-zj5s   0/1     1s</code></pre>
 <div class="sect2">
 <h3 id="synchronous-replication"><a class="anchor" href="#synchronous-replication"></a>5.3. Synchronous Replication</h3>
 <div class="paragraph">
-<p>IvorySQL supports synchronous replication, which is a replication mode designed to limit the risk of transaction loss. Synchronous replication waits for a transaction to be written to at least one additional server before it considers the transaction to be committed. For more information on synchronous replication, please read about IVYO&#8217;s <a href="https://github.com/CrunchyData/postgres-operator/blob/master/docs/content/architecture/high-availability.md#synchronous-replication-guarding-against-transactions-loss">high availability architecture</a></p>
+<p>IvorySQL supports synchronous replication, which is a replication mode designed to limit the risk of transaction loss. Synchronous replication waits for a transaction to be written to at least one additional server before it considers the transaction to be committed. For more information on synchronous replication, please read about IVYO&#8217;s <a href="https://github.com/IvorySQL/ivory-operator/blob/master/docs/content/architecture/high-availability.md#synchronous-replication-guarding-against-transactions-loss">high availability architecture</a></p>
 </div>
 <div class="paragraph">
 <p>To add synchronous replication to your Ivory cluster, you can add the following to your spec:</p>
@@ -1910,7 +1910,7 @@ as well as any init containers in the associated pod and containers created by t
 <p><code>spec.backups.pgbackrest.restore.resources</code> section, which sets the resources for manual pgBackRest restore jobs.</p>
 </li>
 <li>
-<p><code>spec.dataSource.ivorycluster.resources</code> section, which sets the resources for pgBackRest restore jobs created during the <a href="https://github.com/IvorySQL/ivory-operator/blob/master/docs/content/tutorial/clone-cluster.md">cloning</a> process.</p>
+<p><code>spec.dataSource.ivorycluster.resources</code> section, which sets the resources for pgBackRest restore jobs created during the <a href="https://github.com/IvorySQL/ivory-operator/blob/master/docs/content/tutorial/disaster-recovery.md">cloning</a> process.</p>
 </li>
 </ul>
 </div>
@@ -3761,7 +3761,7 @@ the only monitoring tool supported is the IvorySQL Exporter configured with <a h
 <div class="paragraph">
 <p>IVYO will detect the change and add the Exporter sidecar to all Ivory Pods that exist in your
 cluster. IVYO will also do the work to allow the Exporter to connect to the database and gather
-metrics that can be accessed using the <a href="https://github.com/CrunchyData/postgres-operator-examples/tree/main/kustomize/monitoring">IVYO Monitoring</a> stack.</p>
+metrics that can be accessed using the <a href="https://github.com/IvorySQL/ivory-operator/blob/master/examples/kustomize/monitoring/README.md">IVYO Monitoring</a> stack.</p>
 </div>
 <div class="sect3">
 <h4 id="configuring-tls-encryption-for-the-exporter"><a class="anchor" href="#configuring-tls-encryption-for-the-exporter"></a>10.1.1. Configuring TLS Encryption for the Exporter</h4>
@@ -3801,7 +3801,7 @@ for more information on configuring TLS for <a href="https://prometheus.io/">Pro
 <h3 id="accessing-the-metrics"><a class="anchor" href="#accessing-the-metrics"></a>10.2. Accessing the Metrics</h3>
 <div class="paragraph">
 <p>Once the IvorySQL Exporter has been enabled in your cluster, follow the steps outlined in
-<a href="https://github.com/CrunchyData/postgres-operator-examples/tree/main/kustomize/monitoring">IVYO Monitoring</a> to install the monitoring stack. This will allow you to deploy a <a href="https://github.com/CrunchyData/pgmonitor">pgMonitor</a>
+<a href="https://github.com/IvorySQL/ivory-operator/blob/master/examples/kustomize/monitoring/README.md">IVYO Monitoring</a> to install the monitoring stack. This will allow you to deploy a <a href="https://github.com/CrunchyData/pgmonitor">pgMonitor</a>
 configuration of <a href="https://prometheus.io/">Prometheus</a>, <a href="https://grafana.com/">Grafana</a>, and <a href="https://prometheus.io/docs/alerting/latest/alertmanager/">Alertmanager</a> monitoring tools in Kubernetes. These
 tools will be set up by default to connect to the Exporter containers on your Ivory Pods.</p>
 </div>

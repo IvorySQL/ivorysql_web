@@ -199,7 +199,7 @@
     <a class="nav-link" href="#master/oracle_compatibility/compat_all_tab_columns_view.adoc">ALL_TAB_COLUMNS View</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#master/oracle_compatibility/compat_utl_raw.adoc">UTL_RAW Package</a>
+    <a class="nav-link" href="compat_utl_raw.html">UTL_RAW Package</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="#master/oracle_compatibility/compat_utl_url.adoc">UTL_URL Package</a>
@@ -217,7 +217,7 @@
     <a class="nav-link" href="#master/oracle_compatibility/compat_dbms_lock.adoc">DBMS_LOCK Package</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#master/oracle_compatibility/compat_dbms_output.adoc">DBMS_OUTPUT Package</a>
+    <a class="nav-link" href="compat_dbms_output.html">DBMS_OUTPUT Package</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="#master/oracle_compatibility/compat_dbms_random.adoc">DBMS_RANDOM Package</a>
@@ -226,7 +226,7 @@
     <a class="nav-link" href="#master/oracle_compatibility/compat_dbms_utility.adoc">DBMS_UTILITY Package</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#master/oracle_compatibility/compat_dbms_scheduler.adoc">DBMS_SCHEDULER Package</a>
+    <a class="nav-link" href="compat_dbms_scheduler.html">DBMS_SCHEDULER Package</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="#master/oracle_compatibility/compat_dbms_transaction.adoc">DBMS_TRANSACTION Package</a>
@@ -247,7 +247,7 @@
     <a class="nav-link" href="#master/oracle_compatibility/compat_lnnvl_function.adoc">LNNVL Function</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#master/oracle_compatibility/compat_lengthc_function.adoc">LENGTHC Function</a>
+    <a class="nav-link" href="compat_lengthc_function.html">LENGTHC Function</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="#master/oracle_compatibility/compat_to_binary_float_function.adoc">TO_BINARY_FLOAT Function</a>
@@ -572,7 +572,7 @@
     <a class="nav-link" href="#master/compatibility_features_design/all_tab_columns_view_impl.adoc">ALL_TAB_COLUMNS View</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#master/compatibility_features_design/utl_raw_impl.adoc">UTL_RAW Package</a>
+    <a class="nav-link" href="../compatibility_features_design/utl_raw_impl.html">UTL_RAW Package</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="#master/compatibility_features_design/utl_url_impl.adoc">UTL_URL Package</a>
@@ -590,7 +590,7 @@
     <a class="nav-link" href="#master/compatibility_features_design/dbms_lock_impl.adoc">DBMS_LOCK Package</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#master/compatibility_features_design/dbms_output_impl.adoc">DBMS_OUTPUT Package</a>
+    <a class="nav-link" href="../compatibility_features_design/dbms_output_impl.html">DBMS_OUTPUT Package</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="#master/compatibility_features_design/dbms_random_impl.adoc">DBMS_RANDOM Package</a>
@@ -599,7 +599,7 @@
     <a class="nav-link" href="#master/compatibility_features_design/dbms_utility_impl.adoc">DBMS_UTILITY Package</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#master/compatibility_features_design/dbms_scheduler_impl.adoc">DBMS_SCHEDULER Package</a>
+    <a class="nav-link" href="../compatibility_features_design/dbms_scheduler_impl.html">DBMS_SCHEDULER Package</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="#master/compatibility_features_design/dbms_transaction_impl.adoc">DBMS_TRANSACTION Package</a>
@@ -644,7 +644,7 @@
     <a class="nav-link" href="#master/compatibility_features_design/lnnvl_function_impl.adoc">LNNVL Function</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#master/compatibility_features_design/lengthc_function_impl.adoc">LENGTHC Function</a>
+    <a class="nav-link" href="../compatibility_features_design/lengthc_function_impl.html">LENGTHC Function</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="#master/compatibility_features_design/to_binary_float_function_impl.adoc">TO_BINARY_FLOAT Function</a>
@@ -978,7 +978,17 @@ ERROR:  invalid input syntax for type numeric: "Test processed"</code></pre>
 <h3 id="output-binding-variables-do-not-allow-duplicate-binding"><a class="anchor" href="#output-binding-variables-do-not-allow-duplicate-binding"></a>3.6. Output binding variables do not allow duplicate binding.</h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">-- Prepare binding variables
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">-- Create a function with an OUT parameter and a return value (for use with the INTO clause)
+ivorysql=# CREATE OR REPLACE FUNCTION out_param_func(
+ivorysql(#   p_in IN VARCHAR2,
+ivorysql(#   p_out OUT VARCHAR2
+ivorysql(# ) RETURN NUMBER IS
+ivorysql-# BEGIN
+ivorysql-#   p_out := p_in || ' processed';
+ivorysql-#   RETURN LENGTH(p_in);
+ivorysql-# END;
+ivorysql-# /
+-- Prepare binding variables
 ivorysql=# VARIABLE dup_var VARCHAR2(100);
 -- Attempting duplicate binding (will throw an error)
 ivorysql=# CALL out_param_func('Test', :dup_var) INTO :dup_var;

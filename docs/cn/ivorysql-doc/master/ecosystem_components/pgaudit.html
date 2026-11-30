@@ -844,7 +844,8 @@ make install USE_PGXS=1 PG_CONFIG=$PGHOME/bin/pg_config</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc">shared_preload_libraries = 'pgaudit'   # 需实例重启生效
+<pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc"># 保留 IvorySQL 默认加载的库，在末尾追加 pgaudit
+shared_preload_libraries = 'gb18030_2022, liboracle_parser, ivorysql_ora, pgaudit'   # 需实例重启生效
 pgaudit.log = 'read, write, ddl'       # 审计范围示例，可按需调整</code></pre>
 </div>
 </div>

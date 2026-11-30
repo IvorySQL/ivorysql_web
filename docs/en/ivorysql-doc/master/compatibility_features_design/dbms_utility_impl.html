@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DBMS_UTILITY Package Design :: IvorySQL Document Site</title>
+    <link rel="canonical" href="https://docs.ivorysql.org/ivorysql-doc/master/compatibility_features_design/dbms_utility_impl.html">
+    <link rel="prev" href="dbms_random.html">
+    <link rel="next" href="dbms_scheduler_impl.html">
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://docs.ivorysql.org">IvorySQL Document Site</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://www.ivorysql.org/">Home</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="ivorysql-doc" data-version="master">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../welcome.html">IvorySQL</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../about_ivorysql.html">About</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../welcome.html">Welcome</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../release_notes.html">Release</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Get Started</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/quick_start.html">Quick Start</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Deploy</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation_guide.html">Installation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cluster_setup.html">Cluster</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Oracle Compatibility</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_case_conversion.html">Case conversion</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_like_operator.html">LIKE operator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/anonymous_block.html">anonymous block</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_function_procedure.html">functions and stored procedures</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/builtin_types_functions.html">Built-in data types and built-in functions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/port_ip.html">ports and IP</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/xml_functions.html">XML Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/sequence.html">sequence</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/package.html">Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/invisible_column.html">Invisible Columns</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_rowid.html">RowID Column</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_out_parameter.html">OUT Parameter</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_type_rowtype.html">%Type &amp; %Rowtype</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_nls_parameter.html">NLS Parameters</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_force_view.html">Force View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_nested_function.html">Nested Subfunctions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_sys_guid.html">sys_guid Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_empty_string_to_null.html">Empty String to NULL</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_call_into.html">CALL INTO</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_read_only_view.html">Read Only View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/with_function_procedure_en.html">WITH FUNCTION/PROCEDURE</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_create_index_online.html">ONLINE Parameter for CREATE INDEX</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_stragg.html">STRAGG function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_alter_index_unusable_en.html">Alter Index Unusable</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbtimezone_en.html">dbtimezone</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_user_defined_exception.adoc">User-defined Exception</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR Loop Implicit Record Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_autonomous_transaction.html">Autonomous Transaction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_rownum_pseudocolumn.html">ROWNUM Pseudocolumn</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_identifier_hash_support.html">Identifier Hash Character Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_alter_index_rebuild.adoc">ALTER INDEX REBUILD</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_reset_package_api.adoc">Reset Package API</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_authid_definer_transaction_control.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_type_is_record.adoc">TYPE IS RECORD Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/to_number_scientific_notation.html">TO_NUMBER Scientific Notation Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_modify_column_compatibility.html">MODIFY Column Compatibility</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dynamic_performance_view.html">Dynamic Performance View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_xxx_cons_columns_view.adoc">XXX_CONS_COLUMNS View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_all_tab_columns_view.adoc">ALL_TAB_COLUMNS View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_raw.html">UTL_RAW Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_url.html">UTL_URL Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_file.html">UTL_FILE Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_match.html">UTL_MATCH Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/utl_encode.html">UTL_ENCODE Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_lock.html">DBMS_LOCK Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_output.html">DBMS_OUTPUT Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/dbms_random.html">DBMS_RANDOM Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_utility.html">DBMS_UTILITY Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_scheduler.html">DBMS_SCHEDULER Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_transaction.html">DBMS_TRANSACTION Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_ascii_function.html">ASCII Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_listagg_function.html">LISTAGG Aggregate Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_rawtohex_function.adoc">RAWTOHEX Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/nanvl.html">NANVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_lnnvl_function.adoc">LNNVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_lengthc_function.html">LENGTHC Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_to_binary_float_function.adoc">TO_BINARY_FLOAT Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#master/oracle_compatibility/compat_to_binary_double_function.adoc">TO_BINARY_DOUBLE Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_create_type_as_object_en.html">TYPE AS OBJECT</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Containerization and Cloud Service</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Containerization</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/k8s_deployment.html">K8S deployment</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/operator_deployment.html">Operator deployment</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/docker_podman_deployment.html">Docker &amp; Podman deployment</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/docker_swarm_compose_deployment.html">Docker Swarm &amp; Docker Compose deployment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Cloud Service Platform</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../cloud_platform/ivorysql_cloud_installation.html">IvorySQL Cloud Installation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../cloud_platform/ivorysql_cloud_usage.html">IvorySQL Cloud Usage</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL Ecosystem</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cpu_os_adaptation/cpu_architecture_adaptation.html">CPU Architecture Adaption</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cpu_os_adaptation/os_architecture_adaptation.html">Operating System Adaption</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Eco Component Adaption</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/ecosystem_overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/postgis.html">postgis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgvector.html">pgvector</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgddl.html">pgddl(DDL Extractor)</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_cron.html">pg_cron</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgsql_http.html">pgsql-http</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/plpgsql_check.html">plpgsql_check</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgroonga.html">pgroonga</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgaudit.html">pgaudit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgrouting.html">pgrouting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/system_stats.html">system_stats</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_ai_query.html">pg_ai_query</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/wal2json.html">wal2json</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_stat_monitor.html">pg_stat_monitor</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_partman.html">pg_partman</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgbouncer.html">pgbouncer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/age.html">age</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_curl.html">pg_curl</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_textsearch.html">pg_textsearch</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_hint_plan.html">pg_hint_plan</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/redis_fdw.html">redis_fdw</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_show_plans.html">pg_show_plans</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_bulkload.html">pg_bulkload</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_bigm.html">pg_bigm</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_profile.html">pg_profile</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_repack.html">pg_repack</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgdog.html">PgDog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_readonly_en.html">pg_readonly</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/zhparser_en.html">zhparser</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgbackrest.html">pgBackRest</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/set_user.html">set_user</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_jieba.html">pg_jieba</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_track_settings.html">pg_track_settings</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/postgresql_anonymizer_en.html">postgresql_anonymizer</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Monitor and O&amp;M</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/daily_monitoring.html">Monitoring</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/daily_maintenance.html">Maintenance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operation_guide.html">Operation Management</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data Migration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../migration_guide.html">Migration</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL Developers</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/contribution_guide.html">Contribution Guide</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../developer_guide.html">Developer</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL Architecture Design</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Query Processing</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/dual_parser.html">Dual Parser</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Compatibility Framework</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/framework_design.html">Ivorysql frame design</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/guc_framework.html">GUC Framework</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/dual_mode_design.html">Dual-mode design</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/initdb_process.html">initdb Process</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Compatibility Features</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="like_operator.html">like</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="rowid.html">RowID</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="out_parameter.html">OUT Parameter</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="type_rowtype.html">%Type &amp; %Rowtype</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="nls_parameter.html">NLS Parameters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="function_procedure.html">Function and stored procedure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="nested_function.html">Nested Subfunctions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="force_view.html">Force View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="case_conversion.html">Case Conversion</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sys_guid_function.html">sys_guid Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="empty_string_to_null.html">Empty String to NULL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="call_into.html">CALL INTO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="read_only_view.html">Read Only View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="with_function_procedure_impl_en.html">WITH FUNCTION/PROCEDURE</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="create_index_online.html">ONLINE Parameter for CREATE INDEX</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="alter_index_unusable_impl_en.html">Alter Index Unusable</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/user_defined_exception_impl.adoc">User-defined Exception</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR Loop Implicit Record Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="autonomous_transaction_impl.html">Autonomous Transaction</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="rownum_pseudocolumn_impl.html">ROWNUM Pseudocolumn</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="identifier_hash_support_impl.html">Identifier Hash Character Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/alter_index_rebuild_impl.adoc">ALTER INDEX REBUILD</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/reset_package_api_impl.adoc">Reset Package API</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/authid_definer_transaction_control_impl.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/type_is_record_impl.adoc">TYPE IS RECORD Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/to_number_scientific_notation.html">TO_NUMBER Scientific Notation Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="modify_column_compatibility_impl.html">MODIFY Column Compatibility</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dynamic_performance_view_impl.html">Dynamic Performance View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/xxx_cons_columns_view_impl.adoc">XXX_CONS_COLUMNS View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/all_tab_columns_view_impl.adoc">ALL_TAB_COLUMNS View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_raw_impl.html">UTL_RAW Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/utl_url_impl.adoc">UTL_URL Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_file_impl.html">UTL_FILE Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_match_impl.html">UTL_MATCH Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_encode.html">UTL_ENCODE Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_lock_impl.html">DBMS_LOCK Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_output_impl.html">DBMS_OUTPUT Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_random.html">DBMS_RANDOM Package</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="dbms_utility_impl.html">DBMS_UTILITY Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_scheduler_impl.html">DBMS_SCHEDULER Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_transaction_impl.html">DBMS_TRANSACTION Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="create_type_as_object_en.html">TYPE AS OBJECT</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Built-in Functions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/sys_context.html">sys_context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/userenv.html">userenv</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/rawtohex.html">rawtohex</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/stragg.html">stragg</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/dbtimezone_impl_en.html">dbtimezone</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/vsize_en.html">vsize</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/ascii_function_impl.adoc">ASCII Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="listagg_function_impl.html">LISTAGG Aggregate Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/rawtohex_function_impl.adoc">RAWTOHEX Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/nanvl.html">NANVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/lnnvl_function_impl.adoc">LNNVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lengthc_function_impl.html">LENGTHC Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/to_binary_float_function_impl.adoc">TO_BINARY_FLOAT Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#master/compatibility_features_design/to_binary_double_function_impl.adoc">TO_BINARY_DOUBLE Function</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../gb18030.html">GB18030 Character Set</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Reference</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools_reference.html">Tool Reference</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/asciidoc_syntax_reference.html">asciidoc grammar quick reference</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">FAQ</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/faq.html">FAQ</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">IvorySQL</span>
+    <span class="version">master</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../welcome.html">IvorySQL</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../welcome.html">master</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.6/welcome.html">v5.6</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.4/welcome.html">v5.4</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.3/welcome.html">v5.3</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.1/welcome.html">v5.1</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.0/v5.0/welcome.html">v5.0</a>
+        </li>
+        <li class="version">
+          <a href="../../v4.6/v4.6/welcome.html">v4.6</a>
+        </li>
+        <li class="version">
+          <a href="../../v1.23/v1.23/welcome.html">v1.23</a>
+        </li>
+        <li class="version">
+          <a href="../../v1.22/v1.22/welcome.html">v1.22</a>
+        </li>
+        <li class="version">
+          <a href="../../v1.17/v1.17/welcome.html">v1.17</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../welcome.html">IvorySQL</a></li>
+    <li>IvorySQL Architecture Design</li>
+    <li>Compatibility Features</li>
+    <li><a href="dbms_utility_impl.html">DBMS_UTILITY Package</a></li>
+  </ul>
+</nav>
+  <div class="page-versions">
+  <button class="version-menu-toggle" title="switch to Chinese">EN</button>
+  <div class="version-menu">
+    <a class="version is-current" href="">EN</a>
+    <a class="version" href="../../../../cn/ivorysql-doc/master/compatibility_features_design/dbms_utility_impl.html">CN</a>
+  </div>
+  </div>
+  <div class="edit-this-page"><a href="https://github.com/IvorySQL/ivorysql_docs/edit/master/EN/modules/ROOT/pages/master/compatibility_features_design/dbms_utility_impl.adoc">Edit this Page</a></div>
+  </div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">DBMS_UTILITY Package Design</h1>
+<div class="sect1">
+<h2 id="purpose"><a class="anchor" href="#purpose"></a>1. Purpose</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Three package functions in <code>ivorysql_ora</code> read the current PL/iSQL exception and call context to produce Oracle-style diagnostic text: <code>FORMAT_ERROR_BACKTRACE</code>, <code>FORMAT_ERROR_STACK</code>, and <code>FORMAT_CALL_STACK</code>.</p>
+</div>
+<div class="paragraph">
+<p>The implementation combines a package interface, C formatting, and PL/iSQL context APIs. See <a href="../oracle_compatibility/compat_dbms_utility.html" class="xref page">DBMS_UTILITY Package</a> for usage.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="implementation"><a class="anchor" href="#implementation"></a>2. Implementation</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="code-organization"><a class="anchor" href="#code-organization"></a>2.1. Code organization</h3>
+<div class="paragraph">
+<p>The package definition and C implementation are under <code>contrib/ivorysql_ora/src/builtin_packages/dbms_utility/</code>. PL/iSQL files are under <code>src/pl/plisql/src/</code>. Regression SQL and expected output are in the extension&#8217;s <code>sql/</code> and <code>expected/</code> directories. The table lists filenames only.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 42.8571%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">File</th>
+<th class="tableblock halign-left valign-top">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dbms_utility&#8212;&#8203;1.0.sql</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Registers C entry points and defines the package specification and body</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dbms_utility.c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Looks up context APIs and formats exception locations, messages, and call stacks</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pl_exec.c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maintains exception context, exports diagnostic APIs, and constructs qualified package member names</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>plisql.h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Declares and exports PL/iSQL diagnostic APIs</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dbms_utility.sql</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tests exceptions, call stacks, context restoration, and displayed names</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dbms_utility.out</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Expected diagnostics and verification results</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The extension&#8217;s <code>Makefile</code>, <code>meson.build</code>, and <code>ivorysql_ora_merge_sqls</code> integrate the C module, SQL script, and regression tests into build and installation.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">DBMS_UTILITY.FORMAT_ERROR_BACKTRACE
+    → sys.ora_format_error_backtrace()
+    → PL/iSQL exception context API
+    → ORA-06512 location text
+
+FORMAT_ERROR_STACK → Exception message and SQLSTATE APIs → Error number and message
+FORMAT_CALL_STACK  → Current PL/iSQL stack API           → Stack header and frames</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="package-interface-and-dynamic-lookup"><a class="anchor" href="#package-interface-and-dynamic-lookup"></a>2.2. Package interface and dynamic lookup</h3>
+<div class="paragraph">
+<p>The three package functions take no arguments and return <code>text</code>. Their bodies call the corresponding <code>sys.ora_format_*</code> C functions. The C entry points are <code>VOLATILE</code> because results depend on the current execution and exception context.</p>
+</div>
+<div class="paragraph">
+<p>The C module uses <code>dlsym(RTLD_DEFAULT, &#8230;&#8203;)</code> to find symbols exported by the loaded PL/iSQL module, avoiding a link-time dependency on <code>plisql.so</code>. The first lookup results are cached in backend-static function pointers for subsequent calls. The current implementation attempts lookup only once.</p>
+</div>
+<div class="paragraph">
+<p>The four PL/iSQL APIs provide:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>plisql_get_current_exception_context()</code>: the current exception&#8217;s context text.</p>
+</li>
+<li>
+<p><code>plisql_get_current_exception_message()</code>: its original message.</p>
+</li>
+<li>
+<p><code>plisql_get_current_exception_sqlerrcode()</code>: its internal SQLSTATE encoding, or 0 without an exception.</p>
+</li>
+<li>
+<p><code>plisql_get_call_stack()</code>: current PL/iSQL frames containing handles, line numbers, and signatures.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>If an API cannot be obtained, the corresponding package function returns <code>NULL</code>. PL/iSQL owns the exception message and context. The call-stack API returns a newly allocated string that the consumer frees after use.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="saving-and-restoring-exception-context"><a class="anchor" href="#saving-and-restoring-exception-context"></a>2.3. Saving and restoring exception context</h3>
+<div class="paragraph">
+<p><code>pl_exec.c</code> uses <code>exception_handling_estate</code> to identify the execution state handling an exception. On entry to a matching handler, it saves the previous pointer and switches to the current state. It restores the previous value when the handler completes normally.</p>
+</div>
+<div class="paragraph">
+<p>Although a diagnostic runs in another package function invocation, this pointer lets it read the handler&#8217;s <code>cur_error</code> rather than its own execution state. After a nested exception is handled and the subprogram returns normally, the outer context is restored, so repeated reads of the outer backtrace agree.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="format_error_backtrace"><a class="anchor" href="#format_error_backtrace"></a>2.4. FORMAT_ERROR_BACKTRACE</h3>
+<div class="paragraph">
+<p>The function reads exception context and transforms it line by line. <code>transform_and_append_line()</code> recognizes <code>PL/iSQL function</code> and <code>PL/pgSQL function</code> lines, extracting names and <code>line N</code>. It skips <code>SQL statement</code> lines and other unrecognized formats.</p>
+</div>
+<div class="paragraph">
+<p>Named routines produce <code>ORA-06512: at "object name", line N</code>; anonymous blocks produce <code>ORA-06512: at line N</code>. Lines retain the original exception context order, from the exception origin toward outer callers.</p>
+</div>
+<div class="paragraph">
+<p>PL/iSQL constructs schema, package, and subprogram names for package members using package catalog information. Formatting detects already qualified names to avoid adding another schema. Unqualified standalone routines still fall back to <code>public</code>; this conversion function does not look up their actual owning schema.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="format_error_stack"><a class="anchor" href="#format_error_stack"></a>2.5. FORMAT_ERROR_STACK</h3>
+<div class="paragraph">
+<p>The function reads the exception message and SQLSTATE, selects a number with <code>sqlstate_to_ora_errnum()</code>, and produces <code>ORA-XXXXX: original message</code> followed by a newline. It does not automatically append a location backtrace or translate the original message.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 60%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Exception category</th>
+<th class="tableblock halign-left valign-top">Output error number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Division by zero</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ORA-01476</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No data or no data found</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ORA-01403</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Too many rows</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ORA-01422</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NULL not allowed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ORA-06502</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Invalid cursor state</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ORA-01001</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RAISE EXCEPTION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ORA-06510</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Other SQLSTATEs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ORA-06502</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The mapping preserves common categories, but the generic number cannot distinguish every underlying exception. A missing message or SQLSTATE of 0 returns <code>NULL</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="format_call_stack"><a class="anchor" href="#format_call_stack"></a>2.6. FORMAT_CALL_STACK</h3>
+<div class="paragraph">
+<p><code>plisql_get_call_stack()</code> walks <code>error_context_stack</code>, collecting only frames whose callback is <code>plisql_exec_error_callback</code>. Each frame contains the execution object&#8217;s address, current line number, and signature, with qualified names for package members.</p>
+</div>
+<div class="paragraph">
+<p>C formatting skips the diagnostic function&#8217;s own first frame, places the remaining frames after the fixed <code>PL/SQL Call Stack</code> header, and labels all of them <code>function</code>. No caller frames to display produces <code>NULL</code>. This path reads the current execution stack, separately from the exception path saved in <code>cur_error&#8594;context</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="displayed-identifiers"><a class="anchor" href="#displayed-identifiers"></a>2.7. Displayed identifiers</h3>
+<div class="paragraph">
+<p>Backtraces and call stacks pass names through <code>apply_identifier_case_switch()</code>. With case switching disabled, or mode <code>normal</code>, the text is unchanged. <code>lowercase</code> downcases all-uppercase text. <code>interchange</code> swaps all-uppercase and all-lowercase text, leaving mixed-case text unchanged.</p>
+</div>
+<div class="paragraph">
+<p>This processing applies to the retrieved name text, so displayed results depend on session configuration. Call-stack handles are runtime addresses rather than persistent object identifiers.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="verification"><a class="anchor" href="#verification"></a>3. Verification</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>dbms_utility</code> regression group covers basic exceptions, nested calls, functions and anonymous blocks, rethrowing, package members and schema-qualified names, nested exception context restoration, error-number mapping, no-exception results, call-stack structure, and combined use of all three functions.</p>
+</div>
+<div class="paragraph">
+<p>Current master cases also verify qualified package member names in a non-<code>public</code> schema, checking for a missing package name or duplicate <code>PUBLIC</code> prefix. Because stack addresses vary, tests check headers, names, and frame counts rather than fixed addresses.</p>
+</div>
+<div class="paragraph">
+<p>From a configured, built, and installed current master source tree, run <code>make -C contrib/ivorysql_ora oracle-installcheck ORA_REGRESS=dbms_utility</code>. The target instance needs matching versions of PL/iSQL and <code>ivorysql_ora</code>.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="dbms_random.html">DBMS_RANDOM Package</a></span>
+  <span class="next"><a href="dbms_scheduler_impl.html">DBMS_SCHEDULER Package</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

@@ -835,7 +835,8 @@ make install USE_PGXS=1 PG_CONFIG=$PGHOME/bin/pg_config</code></pre>
 <li>
 <p>Modify <code>ivorysql.conf</code> to load the plugin and configure common parameters:
 ----
-shared_preload_libraries = 'pgaudit'   # Requires an instance restart
+# Keep the libraries IvorySQL loads by default and append pgaudit
+shared_preload_libraries = 'gb18030_2022, liboracle_parser, ivorysql_ora, pgaudit'   # Requires an instance restart
 pgaudit.log = 'read, write, ddl'       # Sample audit scope; adjust as needed
 ----</p>
 </li>

@@ -1014,6 +1014,23 @@ ivorysql=#</code></pre>
   For more options, refer to psql --help.</pre>
 </div>
 </div>
+<div class="sect2">
+<h3 id="connect-to-each-compatibility-mode"><a class="anchor" href="#connect-to-each-compatibility-mode"></a>3.1. Connect to each compatibility mode</h3>
+<div class="paragraph">
+<p>A cluster initialized with <code>initdb -m oracle</code> has two listeners. By default, port 5432 starts sessions in PostgreSQL compatibility mode and port 1521 starts sessions in Oracle compatibility mode. Use the Oracle port for Oracle SQL or PL/iSQL examples.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell"># Expected mode is pg
+psql -X -p 5432 -d ivorysql -c 'SHOW ivorysql.compatible_mode'
+
+# Expected mode is oracle
+psql -X -p 1521 -d ivorysql -c 'SHOW ivorysql.compatible_mode'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Use the configured <code>port</code> and <code>ivorysql.port</code> values if the server uses custom ports. A cluster initialized with <code>initdb -m pg</code> provides only the PostgreSQL listener.</p>
+</div>
 <div class="admonitionblock tip">
 <table>
 <tr>
@@ -1021,7 +1038,7 @@ ivorysql=#</code></pre>
 <i class="fa icon-tip" title="Tip"></i>
 </td>
 <td class="content">
-When running IvorySQL in Docker, additional parameters need to be added, like: psql -d ivorysql -U ivorysql -h 127.0.0.1 -p 5434
+The Docker example above maps the PostgreSQL listener to host port 5434. Connect with <code>psql -d ivorysql -U ivorysql -h 127.0.0.1 -p 5434</code>. To reach an Oracle-mode container&#8217;s Oracle listener from the host, publish the Oracle port as well.
 </td>
 </tr>
 </table>
@@ -1031,6 +1048,7 @@ When running IvorySQL in Docker, additional parameters need to be added, like: p
 </div>
 <div class="paragraph">
 <p>To explore additional installation methods, please refer to the <a href="../installation_guide.html" class="xref page">Installation</a>.</p>
+</div>
 </div>
 </div>
 </div>

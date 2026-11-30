@@ -1015,7 +1015,8 @@ make USE_PGXS=1 PG_CONFIG=${IVY_BIN_DIR}/pg_config install</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc">shared_preload_libraries = 'set_user'</code></pre>
+<pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc"># Keep the libraries IvorySQL loads by default and append set_user
+shared_preload_libraries = 'gb18030_2022, liboracle_parser, ivorysql_ora, set_user'</code></pre>
 </div>
 </div>
 </div>

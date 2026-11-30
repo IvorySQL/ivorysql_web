@@ -987,7 +987,17 @@ ERROR:  invalid input syntax for type numeric: "Test processed"</code></pre>
 <h3 id="输出绑定变量不允许重复绑定"><a class="anchor" href="#输出绑定变量不允许重复绑定"></a>3.6. 输出绑定变量不允许重复绑定</h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">-- 准备绑定变量
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">-- 创建带 OUT 参数和返回值的函数（供 INTO 子句使用）
+ivorysql=# CREATE OR REPLACE FUNCTION out_param_func(
+ivorysql(#   p_in IN VARCHAR2,
+ivorysql(#   p_out OUT VARCHAR2
+ivorysql(# ) RETURN NUMBER IS
+ivorysql-# BEGIN
+ivorysql-#   p_out := p_in || ' processed';
+ivorysql-#   RETURN LENGTH(p_in);
+ivorysql-# END;
+ivorysql-# /
+-- 准备绑定变量
 ivorysql=# VARIABLE dup_var VARCHAR2(100);
 -- 尝试重复绑定（会报错）
 ivorysql=# CALL out_param_func('Test', :dup_var) INTO :dup_var;

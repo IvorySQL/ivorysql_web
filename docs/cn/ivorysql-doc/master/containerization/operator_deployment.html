@@ -896,7 +896,7 @@ spec:
 <p>还发生了什么？IVYO 从 <code>metadata.name</code> 读取值，为 Ivory 集群命名为 <code>hippo</code>。此外，IVYO 通过查看 <code>spec.image</code> 和 <code>spec.backups.pgbackrest.image</code> 的值，分别确定了 Ivory 和 pgBackRest 使用的容器镜像。<code>spec.postgresVersion</code> 的值也很重要，它帮助 IVYO 跟踪你使用的 Ivory 主版本。</p>
 </div>
 <div class="paragraph">
-<p>IVYO 通过清单中的 <code>spec.instances</code> 部分知道要创建多少个 Ivory 实例。虽然 <code>name</code> 是可选的，但我们选择将其命名为 <code>instance1</code>。我们也可以在集群初始化期间创建多个副本和实例，但稍后在我们讨论 <a href="https://github.com/IvonySQL/ivory-operator/blob/master/docs/content/tutorial/high-availability.md">如何扩展并创建高可用 Ivory 集群</a> 时会详细介绍。</p>
+<p>IVYO 通过清单中的 <code>spec.instances</code> 部分知道要创建多少个 Ivory 实例。虽然 <code>name</code> 是可选的，但我们选择将其命名为 <code>instance1</code>。我们也可以在集群初始化期间创建多个副本和实例，但稍后在我们讨论 <a href="https://github.com/IvorySQL/ivory-operator/blob/master/docs/content/tutorial/high-availability.md">如何扩展并创建高可用 Ivory 集群</a> 时会详细介绍。</p>
 </div>
 <div class="paragraph">
 <p><code>ivorycluster</code> 自定义资源中非常重要的一部分是 <code>dataVolumeClaimSpec</code> 部分。它描述了 Ivory 实例将使用的存储，建模自 <a href="https://kubernetes.io/docs/concepts/storage/persistent-volumes/">Persistent Volume Claim</a>。如果你没有提供 <code>spec.instances.dataVolumeClaimSpec.storageClassName</code>，则将使用 Kubernetes 环境中的默认存储类。</p>
@@ -2978,7 +2978,7 @@ spec:
 <h2 id="监控"><a class="anchor" href="#监控"></a>10. 监控</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>虽然拥有 <a href="https://github.com/IvorySQL/ivory-operator/blob/master/docs/content/tutorial/high-availability.md">高可用性</a> 和 <a href="https://github.com/Ivory-operator/blob/master/docs/content/tutorial/disaster-recovery.md">灾难恢复</a> 系统可以在您的 IvorySQL 集群出现问题时提供帮助，但监控可以帮助您预防问题的发生。此外，监控可以帮助您诊断和解决可能导致性能下降的问题，而不是停机。</p>
+<p>虽然拥有 <a href="https://github.com/IvorySQL/ivory-operator/blob/master/docs/content/tutorial/high-availability.md">高可用性</a> 和 <a href="https://github.com/IvorySQL/ivory-operator/blob/master/docs/content/tutorial/disaster-recovery.md">灾难恢复</a> 系统可以在您的 IvorySQL 集群出现问题时提供帮助，但监控可以帮助您预防问题的发生。此外，监控可以帮助您诊断和解决可能导致性能下降的问题，而不是停机。</p>
 </div>
 <div class="paragraph">
 <p>让我们看看 IVYO 如何允许您在集群中启用监控。</p>

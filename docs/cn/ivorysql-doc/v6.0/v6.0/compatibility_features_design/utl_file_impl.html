@@ -193,9 +193,6 @@
     <a class="nav-link" href="../oracle_compatibility/compat_dynamic_performance_view.html">动态性能视图</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_xxx_cons_columns_view.adoc">约束列视图</a>
-  </li>
-  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../oracle_compatibility/compat_all_tab_columns_view.html">表列信息视图</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -248,9 +245,6 @@
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../oracle_compatibility/compat_lengthc_function.html">字符长度函数</a>
-  </li>
-  <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_dbtimezone_function.adoc">数据库时区函数</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="#v6.0/oracle_compatibility/compat_to_binary_float_function.adoc">二进制浮点转换函数</a>
@@ -564,9 +558,6 @@
     <a class="nav-link" href="dynamic_performance_view_impl.html">动态性能视图</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#v6.0/compatibility_features_design/xxx_cons_columns_view_impl.adoc">约束列视图</a>
-  </li>
-  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="all_tab_columns_view_impl.html">表列信息视图</a>
   </li>
   <li class="nav-item" data-depth="4">
@@ -774,20 +765,10 @@
 <h2 id="目的"><a class="anchor" href="#目的"></a>1. 目的</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>IvorySQL 实现 Oracle 的 <code>UTL_FILE</code> 包，提供服务端文本文件 I/O 能力，支持文件的打开、关闭、读写、刷新、位置定位、属性查询以及复制、删除和重命名。其公开 API、打开模式、行长限制、最多 50 个同时打开文件的上限以及异常命名均与 Oracle 保持一致。用户示例见 <a href="../oracle_compatibility/compat_utl_file.html" class="xref page">UTL_FILE 包</a>。</p>
+<p>IvorySQL 的 <code>UTL_FILE</code> 包提供服务端文件的打开、关闭、读写、刷新、定位、属性查询、复制、删除和重命名功能。它提供部分 Oracle 兼容接口，具体使用及兼容性边界见 <a href="compat_utl_file.adoc">UTL_FILE 包</a>。</p>
 </div>
 <div class="paragraph">
-<p>实现同时补齐了 PostgreSQL 内置文件函数不具备的两层安全机制：</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><code>sys.utl_file_directory</code> 注册表，以白名单方式限定可访问目录，对应 Oracle 的目录对象；</p>
-</li>
-<li>
-<p><code>utl_file.umask</code> GUC 参数，控制 <code>FOPEN</code> 创建文件的权限掩码。</p>
-</li>
-</ul>
+<p>文件由数据库服务进程访问。<code>sys.utl_file_directory</code> 登记允许访问的目录，<code>utl_file.umask</code> 控制 <code>FOPEN</code> 新建文件的权限掩码。</p>
 </div>
 </div>
 </div>
@@ -796,6 +777,9 @@
 <div class="sectionbody">
 <div class="sect2">
 <h3 id="代码组织与调用关系"><a class="anchor" href="#代码组织与调用关系"></a>2.1. 代码组织与调用关系</h3>
+<div class="paragraph">
+<p>下表路径均相对于 <code>contrib/ivorysql_ora/</code>。</p>
+</div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 50%;">
@@ -809,46 +793,50 @@
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>contrib/ivorysql_ora/src/builtin_packages/utl_file/utl_file&#8212;&#8203;1.0.sql</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">注册 C 入口 <code>sys.ora_utl_file_*</code>、复合类型（<code>ORA_UTL_FILE_FILE_TYPE</code>、<code>ora_utl_file_fgetattr_result</code>）、<code>sys.utl_file_directory</code> 表，以及 <code>UTL_FILE</code> 包说明与包体</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/builtin_packages/utl_file/utl_file&#8212;&#8203;1.0.sql</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">定义 <code>sys.ora_utl_file_*</code> 底层函数、<code>ora_utl_file_fgetattr_result</code> 复合类型、目录表和 <code>UTL_FILE</code> 包。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>contrib/ivorysql_ora/src/builtin_packages/utl_file/utl_file.c</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">C 实现：路径安全检查、句柄槽位管理、基于 stdio 的 I/O、umask GUC 钩子</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/builtin_packages/utl_file/utl_file.c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">实现路径检查、句柄槽位、stdio I/O、资源清理及 umask 钩子。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>contrib/ivorysql_ora/sql/utl_file.sql</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">回归用例</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sql/utl_file.sql</code>、<code>sql/utl_file_putf.sql</code> 及 <code>expected/</code> 下同名 <code>.out</code> 文件</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">包接口、句柄生命周期和多字节格式化写入的回归用例及预期结果。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>contrib/ivorysql_ora/expected/utl_file.out</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">预期结果</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Makefile</code>、<code>meson.build</code>、<code>ivorysql_ora_merge_sqls</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">新目录的构建集成与 SQL 合并</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Makefile</code>、<code>meson.build</code>、<code>ivorysql_ora_merge_sqls</code>、<code>gensql.pl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">编译共享库，并依据 SQL 路径清单和版本生成扩展安装脚本。</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/ivorysql_ora.c</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">在 <code>_PG_init</code> 中声明 <code>utl_file.umask</code> 自定义 GUC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">在 <code>_PG_init()</code> 中注册 <code>utl_file.umask</code>。</p></td>
 </tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p>主要调用关系如下（省略参数检查和错误分支）：</p>
+</div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">UTL_FILE.FOPEN(location, filename, open_mode, max_linesize)
-    → 包体: file.id := sys.ora_utl_file_fopen(location, filename, open_mode, max_linesize)
-    → ora_utl_file_fopen() → get_safe_path() → fopen() → reserve_slot()
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">UTL_FILE.FOPEN(...)
+    → sys.ora_utl_file_fopen(...)
+    → get_safe_path() → 临时切换 umask → fopen() → 恢复 umask → reserve_slot()
 UTL_FILE.PUT_LINE(file, buffer, autoflush)
     → sys.ora_utl_file_put_line(file.id, buffer, autoflush)
-    → ora_utl_file_put_line() → get_file_handle_from_slot() → fprintf()/fflush()
+    → do_put() → do_write() → 编码转换、长度检查、fwrite()
+    → put_lines() → fputc('\n') → 按 autoflush 决定是否 fflush()
 UTL_FILE.GET_LINE(file, buffer, len)
     → sys.ora_utl_file_get_line(file.id, len)
-    → ora_utl_file_get_line() → get_line()（文件末尾返回 NULL）</code></pre>
+    → get_line() → fgetc()/ungetc() → 编码校验和转换
+    → 返回 TEXT；若因 EOF 未读到任何字符，则抛出 NO_DATA_FOUND</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>包体中的 <code>UTL_FILE.<strong></code> 子程序只是薄封装：拆开复合文件句柄，把数字槽位 id 转发给 <code>sys.ora_utl_file_</strong></code> C 入口。<code>FOPEN_NCHAR</code>/<code>GET_LINE_NCHAR</code>/<code>PUT_LINE_NCHAR</code> 显式传入编码名 <code>UTF8</code>；不带编码参数的 <code>FOPEN</code> 使用数据库编码。</p>
+<p>公开句柄是包内记录 <code>UTL_FILE.FILE_TYPE</code>，包含 <code>id</code>、<code>datatype</code> 和 <code>byte_mode</code>；不存在 <code>sys.ora_utl_file_file_type</code> SQL 类型。包体将 <code>file.id</code> 转交底层函数，后者通过 C 入口或 SQL 包装重载完成操作。</p>
+</div>
+<div class="paragraph">
+<p><code>FOPEN</code> 使用数据库编码，<code>FOPEN_NCHAR</code> 在打开时显式传入 <code>'UTF8'</code>。实际编码保存在 C 槽位中，<code>GET_LINE_NCHAR</code>、<code>PUT_LINE_NCHAR</code> 不重新设置编码，也不检查记录的 <code>datatype</code>。<code>PUT_LINE_NCHAR</code> 固定启用刷新；当前没有实现字节打开模式。</p>
 </div>
 </div>
 <div class="sect2">
@@ -856,78 +844,87 @@ UTL_FILE.GET_LINE(file, buffer, len)
 <div class="sect3">
 <h4 id="目录注册表"><a class="anchor" href="#目录注册表"></a>2.2.1. 目录注册表</h4>
 <div class="paragraph">
-<p>访问被限制在注册于 <code>sys.utl_file_directory (dirname name PRIMARY KEY, dir TEXT)</code> 的目录内。先 <code>REVOKE ALL &#8230;&#8203; FROM PUBLIC</code> 再 <code>GRANT SELECT TO PUBLIC</code>，即只有超级用户能维护注册表，普通用户只读可见。</p>
+<p>安装脚本创建 <code>sys.utl_file_directory(dirname name PRIMARY KEY, dir TEXT)</code>，撤销 <code>PUBLIC</code> 的全部权限后授予 <code>SELECT</code>。表所有者、超级用户或获得相应表权限的角色可以维护登记。该表不提供按用户分别授予目录 <code>READ</code>/<code>WRITE</code> 的权限模型。</p>
 </div>
 <div class="paragraph">
-<p>所有把 <code>location</code> + <code>filename</code> 拼接为文件系统路径的操作都要经过 <code>get_safe_path()</code>：</p>
+<p>需要文件路径的操作均经过 <code>get_safe_path()</code>；复制和重命名分别检查源、目标路径：</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><code>safe_named_location()</code> 按 <code>dirname</code> 精确等值查找（有意不用 <code>LIKE</code>，避免 <code>_</code>/<code>%</code> 的特殊语义），命中则替换为注册路径。</p>
+<p><code>safe_named_location()</code> 按 <code>dirname</code> 等值查找别名，命中非空路径时替换，否则将 <code>location</code> 当作路径。</p>
 </li>
 <li>
-<p>拼出完整路径后先做 <code>canonicalize_path()</code> 规范化。</p>
+<p>拼接目录、<code>/</code> 和 <code>filename</code>，调用 <code>canonicalize_path()</code> 规范化。</p>
 </li>
 <li>
-<p><code>check_secure_locality()</code> 通过缓存的 SPI 查询，用带显式 <code>/</code> 处理的前缀比较验证规范化后的路径位于某个已注册目录之内：</p>
+<p><code>check_secure_locality()</code> 执行 SPI 查询，检查完整路径是否位于某个登记目录之下。</p>
 </li>
 </ol>
+</div>
+<div class="paragraph">
+<p>内部查询如下，<code>$1</code> 由 C 层绑定，不是可独立执行的无参数 SQL：</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">SELECT 1 FROM sys.utl_file_directory
-  WHERE CASE WHEN substring(dir from '.$') = '/' THEN
+WHERE CASE WHEN substring(dir from '.$') = '/' THEN
     substring($1, 1, length(dir)) = dir
-  ELSE
+ELSE
     substring($1, 1, length(dir) + 1) = dir || '/'
-  END</code></pre>
+END</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>没有任何注册目录命中时报 <code>INVALID_PATH</code>（<code>errdetail: File location is invalid.</code>，<code>errhint: locality is not found in sys.utl_file_directory table</code>）。由于检查在规范化后的完整路径上进行，<code>..</code> 之类的路径穿越在匹配前已被解析成真实路径，无法把写入范围偷渡到注册目录之外。</p>
+<p>等值比较避免 <code>_</code>、<code>%</code> 的通配语义，分隔符检查避免误匹配同名前缀的同级目录。SPI 缓存查询计划，每次仍查询登记表；无匹配行时抛出 <code>INVALID_PATH</code>。</p>
+</div>
+<div class="paragraph">
+<p>检查允许访问子目录，但只规范化路径字符串，不解析符号链接，不能视为文件系统沙箱。删除登记影响后续打开，已经打开的句柄不重新检查目录表。</p>
 </div>
 </div>
 <div class="sect3">
 <h4 id="utl_file-umask"><a class="anchor" href="#utl_file-umask"></a>2.2.2. utl_file.umask</h4>
 <div class="paragraph">
-<p><code>FOPEN</code> 创建的文件权限为 <code>fopen()</code> 的默认模式套用 <code>utl_file.umask</code> 掩码（默认 <code>0077</code>）。实现上在 <code>fopen()</code> 调用前后用 <code>umask()</code> 保存/恢复进程级掩码，不影响进程中的其他操作。</p>
-</div>
-<div class="paragraph">
-<p>该 GUC 以字符串类型声明，并挂载 check/assign 钩子：</p>
+<p><code>utl_file.umask</code> 是默认值为 <code>'0077'</code> 的字符串 GUC，声明为 <code>PGC_USERSET</code>，修改权限由 check 钩子限制：</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>check 钩子拒绝非八进制数字；在正常处理模式下要求超级用户，否则报 <code>ERCODE_INSUFFICIENT_PRIVILEGE</code>；</p>
+<p>check 钩子在正常处理模式且处于事务状态时要求超级用户；校验最多四位八进制数字，并将转换后的整数放入 <code>extra</code>。</p>
 </li>
 <li>
-<p>assign 钩子把字符串转成整数供 <code>FOPEN</code> 使用。</p>
+<p>assign 钩子从 <code>extra</code> 取整数，赋给内部掩码变量。</p>
 </li>
 </ul>
+</div>
+<div class="paragraph">
+<p><code>FOPEN</code>/<code>FOPEN_NCHAR</code> 在 <code>fopen()</code> 前保存并设置进程掩码，返回后恢复；已有文件权限不变。<code>FCOPY</code> 没有这段掩码切换，最终权限由后端原掩码及文件系统规则决定。</p>
 </div>
 </div>
 </div>
 <div class="sect2">
 <h3 id="句柄管理"><a class="anchor" href="#句柄管理"></a>2.3. 句柄管理</h3>
 <div class="paragraph">
-<p>句柄存放在 50 个固定槽位（<code>MAX_SLOTS</code>，与 Oracle 10g 一致）中，槽位记录 <code>FILE*</code>、<code>max_linesize</code> 和编码。<code>FOPEN</code> 分配槽位并把数字 id 存入复合文件句柄；超过上限时报 <code>ERRCODE_PROGRAM_LIMIT_EXCEEDED</code>。</p>
+<p>每个后端使用 50 个静态槽位，保存 <code>FILE *</code>、<code>max_linesize</code>、编码和 <code>uint32 id</code>。0 表示空闲槽位，id 由计数器生成，不能跨会话使用。</p>
 </div>
 <div class="paragraph">
-<p>实现有意不使用 PostgreSQL 的 <code>AllocateFile</code>：它会在事务提交/中止时自动关闭文件，而 Oracle 兼容的句柄必须在 <code>COMMIT</code> 后继续存活。因此改用：</p>
+<p><code>FOPEN</code> 在 <code>fopen()</code> 之后分配槽位，耗尽时报 <code>54000 / program limit exceeded</code>，但文件可能已经创建或截断。<code>FCLOSE</code> 释放槽位并关闭流；<code>FCLOSE_ALL</code> 关闭全部槽位。关闭后旧句柄的 <code>IS_OPEN</code> 返回 <code>FALSE</code>。</p>
+</div>
+<div class="paragraph">
+<p>为使句柄在 <code>COMMIT</code> 后仍可使用，实现未采用事务结束时自动关闭流的 <code>AllocateFile</code>。首次成功打开后注册两类回调：</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><code>ResourceOwner</code> 释放回调，在事务中止或会话结束时关闭句柄；</p>
+<p>资源释放回调只在 <code>RESOURCE_RELEASE_AFTER_LOCKS</code>、<code>isTopLevel = TRUE</code> 且 <code>isCommit = FALSE</code> 时关闭当前会话全部槽位，包括此前已提交事务留下的句柄。提交和内部异常块的子事务回滚不会触发这一关闭。</p>
 </li>
 <li>
-<p><code>before_shmem_exit</code> 钩子做最终兜底，即使后端异常退出也能刷缓冲并关闭文件。</p>
+<p><code>before_shmem_exit</code> 回调在正常退出流程中关闭文件，但不保证崩溃、立即退出或 <code>SIGKILL</code> 时也能运行。</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>由此得到文档所述的生命周期：<code>IS_OPEN</code> 在 <code>COMMIT</code> 后仍为 <code>TRUE</code>，<code>ROLLBACK</code> 后变为 <code>FALSE</code>，会话退出后所有句柄消失。<code>FCLOSE_ALL</code> 关闭本会话持有的全部槽位。</p>
+<p>关闭流可能刷新缓冲数据。文件操作不参与数据库事务回滚，<code>ROLLBACK</code> 不会恢复被截断的文件，也不会撤销写入、删除或重命名。</p>
 </div>
 </div>
 <div class="sect2">
@@ -935,33 +932,36 @@ UTL_FILE.GET_LINE(file, buffer, len)
 <div class="ulist">
 <ul>
 <li>
-<p>全部文本 I/O 走 stdio，并在打开时记录编码，<code>GET_LINE</code>/<code>PUT_LINE</code> 由此在数据库编码与文件编码之间转换。</p>
+<p><code>GET_LINE</code> 逐字节读取并识别 LF、CRLF、CR，校验编码后转换到数据库编码。单次上限为 <code>min(len, max_linesize)</code>；<code>len</code> 为空时使用 <code>max_linesize</code>，有效长度范围为 1～32767。</p>
 </li>
 <li>
-<p><code>GET_LINE</code> 的返回量取 <code>len</code>、到下一行终止符的距离、<code>max_linesize</code> 三者的最小值——即 Oracle Operational Notes 的规则；行终止符本身不存入缓冲区，读空行得到空字符串。</p>
+<p>空行返回零长度文本；因 EOF 没有读到任何字符时，入口抛出 <code>ERROR / P0002 / no data found</code>，应捕获 <code>NO_DATA_FOUND</code> 结束循环。达到字节上限时未消费的换行留待下次读取，可能得到空字符串；截断多字节字符则可能报编码错误。</p>
 </li>
 <li>
-<p><code>GET_LINE</code> 每次最多读取 <code>max_linesize</code> 字节（<code>len</code> 参数可临时调低）；读到文件末尾时以 <code>LOG</code> 级别记录 <code>no data found</code> 并返回 <code>NULL</code>，调用方可以直接用 <code>WHILE line IS NOT NULL</code> 循环。<code>NO_DATA_FOUND</code> 因此体现在服务器日志中，而不是作为错误抛出。</p>
+<p><code>PUT</code>、<code>PUT_LINE</code> 按单次参数转换后的字节数检查长度，不跨调用累计；<code>PUT_LINE</code> 追加的换行不计入检查。<code>NEW_LINE</code> 不执行该长度检查，<code>PUT_RAW</code> 直接写 <code>BYTEA</code>，不转换编码，也不受 <code>max_linesize</code> 检查约束。</p>
 </li>
 <li>
-<p><code>PUTF</code> 实现 Oracle 的受限 <code>printf()</code> 格式：<code>\n</code> 替换为平台行终止符，<code>%s</code> 依次消耗参数（多余的格式符与 <code>NULL</code> 参数都渲染为空字符串），<code>%%</code> 为 IvorySQL 扩展、输出字面量 <code>%</code>。<code>CHECK_LENGTH</code> 守卫在累计输出超过 <code>max_linesize</code> 时立即抛出 <code>VALUE_ERROR</code>（"buffer is too short"）。</p>
+<p><code>PUTF</code> 按文件编码扫描完整字符，支持 <code>%s</code>、<code>%%</code> 和反斜杠加 <code>n</code>。单次输出按字节累计并包含换行，超限报 <code>VALUE_ERROR</code>，已写出的前缀可能保留；多字节扫描和边界由 <code>utl_file_putf</code> 回归覆盖。</p>
 </li>
 <li>
-<p><code>FSEEK</code> 支持绝对偏移（<code>SEEK_SET</code>，先 <code>rewind</code>）与相对偏移（<code>SEEK_CUR</code>，可为负）；两个参数都为 <code>NULL</code> 时位置重置为 0。非法组合报 <code>INVALID_OFFSET</code>。</p>
+<p><code>FSEEK</code> 要求至少一个偏移，绝对偏移优先。刷新并测量文件长度、恢复原位置后，检查目标在 <code>[0, 文件长度]</code> 内，再用 <code>SEEK_SET</code> 定位；参数越界报 <code>INVALID_OFFSET</code>。<code>FGETPOS</code> 返回 32 位 <code>INTEGER</code>。</p>
 </li>
 <li>
-<p><code>FFLUSH</code> 显式对流执行 <code>fflush()</code>，这是让缓冲写入对并发打开的读句柄可见的关键。</p>
+<p><code>FFLUSH</code> 调用 <code>fflush()</code> 将 stdio 缓冲交给操作系统，不调用 <code>fsync()</code>，不能保证物理介质持久化。</p>
 </li>
 <li>
-<p><code>FGETATTR</code> 通过复合类型返回 <code>(fexists, file_length, block_size)</code>；<code>file_length</code> 以 <code>numeric</code> 承载以对应 Oracle 的 <code>NUMBER</code>。</p>
+<p><code>FGETATTR</code> 通过复合类型返回属性，长度由 <code>st_size</code> 转换为 numeric，块大小取 <code>st_blksize</code>。<code>stat()</code> 失败统一返回 <code>FALSE, NULL, NULL</code>，不只代表文件不存在。</p>
 </li>
 <li>
-<p><code>FCOPY</code> 支持按行区间复制（<code>start_line</code> 必须为正）；<code>FRENAME</code> 在 <code>overwrite = TRUE</code> 之前拒绝覆盖目标文件（<code>WRITE_ERROR: Destination file already exists</code>）。</p>
+<p><code>FCOPY</code> 用 <code>fgets()</code>、<code>strlen()</code> 和 <code>fwrite()</code> 按 LF 分行复制，目标先创建或截断，不适合含 NUL 的数据。<code>FREMOVE</code> 调用 <code>unlink()</code>；<code>FRENAME</code> 禁止覆盖时先检查目标，再调用 <code>rename()</code>，不提供并发下的原子“不覆盖”保证。</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>Oracle 兼容异常（<code>INVALID_FILEHANDLE</code>、<code>INVALID_MAXLINESIZE</code>、<code>INVALID_MODE</code>、<code>INVALID_OFFSET</code>、<code>INVALID_OPERATION</code>、<code>INVALID_PATH</code>、<code>READ_ERROR</code>、<code>VALUE_ERROR</code>、<code>WRITE_ERROR</code>）以 <code>ERRCODE_RAISE_EXCEPTION</code> 抛出、以 Oracle 异常名作为 <code>SQLERRM</code>，因此 <code>WHEN OTHERS</code> + <code>SQLERRM</code> 可以复现 Oracle 的错误处理风格。Oracle 定义的异常集合更大（还包括 <code>ACCESS_DENIED</code>、<code>CHARSETMISMATCH</code>、<code>DELETE_FAILED</code>、<code>FILE_OPEN</code>、<code>INTERNAL_ERROR</code>、<code>INVALID_FILENAME</code>、<code>RENAME_FAILED</code>）；实现未针对这些条件做专门识别，底层操作系统错误会以上表中最接近的名称抛出，<code>DETAIL</code> 字段中带 <code>strerror(errno)</code> 文本。</p>
+<p><code>INVALID_FILEHANDLE</code>、<code>INVALID_MAXLINESIZE</code>、<code>INVALID_MODE</code>、<code>INVALID_OFFSET</code>、<code>INVALID_OPERATION</code>、<code>INVALID_PATH</code>、<code>READ_ERROR</code>、<code>VALUE_ERROR</code>、<code>WRITE_ERROR</code> 都是 <code>P0001</code> 错误消息，不是包异常声明。应在 <code>WHEN OTHERS</code> 中检查 <code>SQLSTATE</code>、<code>SQLERRM</code>，不能假定预定义 <code>WHEN VALUE_ERROR</code> 能捕获同名消息。</p>
+</div>
+<div class="paragraph">
+<p><code>IO_EXCEPTION()</code> 将 <code>EACCES</code>、<code>ENAMETOOLONG</code>、<code>ENOENT</code>、<code>ENOTDIR</code> 映射为 <code>INVALID_PATH</code>，其他 errno 映射为 <code>INVALID_OPERATION</code>，详情取 <code>strerror(errno)</code>。未专门实现 <code>ACCESS_DENIED</code>、<code>CHARSETMISMATCH</code> 等异常；还可能发生 NULL 参数、编码或权限错误。</p>
 </div>
 </div>
 </div>
@@ -971,21 +971,29 @@ UTL_FILE.GET_LINE(file, buffer, len)
 <div class="sectionbody">
 <div class="sect2">
 <h3 id="未注册的目录"><a class="anchor" href="#未注册的目录"></a>3.1. 未注册的目录</h3>
+<div class="paragraph">
+<p>在 Oracle 兼容端口连接的 IvorySQL <code>psql</code> 中执行。示例假定以下绝对路径不在任何登记目录下，路径检查会在操作系统打开文件之前失败。</p>
+</div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
-    f sys.ora_utl_file_file_type;
+    f UTL_FILE.FILE_TYPE;
 BEGIN
-    f := UTL_FILE.FOPEN('wrong_directory', 'regress.txt', 'A', 1024);
+    f := UTL_FILE.FOPEN('/tmp/utl_file_impl_unregistered_20261203',
+                        'missing.txt', 'R');
 END;
-/
--- ERROR:  INVALID_PATH
--- DETAIL:  File location is invalid.
--- HINT:  locality is not found in sys.utl_file_directory table</code></pre>
+/</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>目录未在 <code>sys.utl_file_directory</code> 中注册时，路径检查在打开文件之前报错。示例假设 <code>wrong_directory</code> 未注册，也不是已注册目录下的有效路径。</p>
+<p>预期错误如下（省略调用栈）：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">ERROR:  INVALID_PATH
+DETAIL:  File location is invalid.
+HINT:  locality is not found in sys.utl_file_directory table</code></pre>
+</div>
 </div>
 </div>
 </div>
@@ -994,10 +1002,24 @@ END;
 <h2 id="回归验证"><a class="anchor" href="#回归验证"></a>4. 回归验证</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p><code>utl_file</code> 回归组覆盖：对未注册目录执行 <code>FOPEN</code>（<code>INVALID_PATH</code>）、<code>PUT_LINE</code>/<code>PUT</code>/<code>NEW_LINE</code>/<code>PUTF</code>/<code>GET_LINE</code> 的写入读回闭环（含按 <code>len</code> 截短的读取）、<code>FGETATTR</code>/<code>FCOPY</code>/<code>FREMOVE</code>/<code>FRENAME</code>、<code>FFLUSH</code> 可见性屏障与 <code>FSEEK</code>/<code>FGETPOS</code> 的绝对/相对定位、配合 <code>FCLOSE_ALL</code> 的异常处理，以及 <code>COMMIT</code>/<code>ROLLBACK</code> 跨越下的句柄生命周期。</p>
+<p><code>utl_file</code> 覆盖路径、读写、属性和文件管理、刷新、定位边界、EOF、NCHAR 及句柄生命周期；<code>utl_file_putf</code> 补充多字节编码、格式替换和长度边界。当前实例上的两组回归均已通过。</p>
 </div>
 <div class="paragraph">
-<p>在已完成配置构建的 IvorySQL 源码树中执行 <code>make -C contrib/ivorysql_ora oracle-installcheck ORA_REGRESS=utl_file</code> 即可验证本测试组。目标实例需安装匹配版本的 <code>ivorysql_ora</code> 扩展。</p>
+<p>以下命令从包含 <code>IvorySQL/</code> 和 <code>inst/</code> 的目录执行。先通过 PG 端口创建独立数据库，再通过 Oracle 端口测试，避免建库与连接名称的大小写差异；测试数据库须具备匹配的扩展。数据库名需未被占用，端口和安装路径按环境调整。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">./inst/bin/createdb -h 127.0.0.1 -p 5432 -U highgo \
+  -T template0 -E UTF8 utl_file_impl_check_20261203
+mkdir -p /tmp/utl_file_impl_check_20261203
+LD_LIBRARY_PATH=/home/highgo/6.0/inst/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH} \
+make -C IvorySQL/contrib/ivorysql_ora oracle-installcheck \
+  ORA_REGRESS='utl_file utl_file_putf' TAP_TESTS= \
+  ORACLE_REGRESS_OPTS='--host=127.0.0.1 --port=1521 --user=highgo --dbname=utl_file_impl_check_20261203 --use-existing --outputdir=/tmp/utl_file_impl_check_20261203'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>ORACLE_REGRESS_OPTS</code> 传递 Oracle 回归选项，<code>TAP_TESTS=</code> 避免额外执行 TAP。原始用例使用数据目录中的固定文件名，应在专用测试实例运行或先确认文件名未占用；结束后只清理本次生成的文件和数据库。</p>
 </div>
 </div>
 </div>

@@ -193,9 +193,6 @@
     <a class="nav-link" href="compat_dynamic_performance_view.html">动态性能视图</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_xxx_cons_columns_view.adoc">约束列视图</a>
-  </li>
-  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="compat_all_tab_columns_view.html">表列信息视图</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -248,9 +245,6 @@
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="compat_lengthc_function.html">字符长度函数</a>
-  </li>
-  <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_dbtimezone_function.adoc">数据库时区函数</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="#v6.0/oracle_compatibility/compat_to_binary_float_function.adoc">二进制浮点转换函数</a>
@@ -564,9 +558,6 @@
     <a class="nav-link" href="../compatibility_features_design/dynamic_performance_view_impl.html">动态性能视图</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#v6.0/compatibility_features_design/xxx_cons_columns_view_impl.adoc">约束列视图</a>
-  </li>
-  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../compatibility_features_design/all_tab_columns_view_impl.html">表列信息视图</a>
   </li>
   <li class="nav-item" data-depth="4">
@@ -769,698 +760,855 @@
 <article class="doc">
 <h1 class="page">UTL_FILE 包</h1>
 <div class="sect1">
-<h2 id="目的"><a class="anchor" href="#目的"></a>1. 目的</h2>
+<h2 id="概述与适用范围"><a class="anchor" href="#概述与适用范围"></a>1. 概述与适用范围</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p><code>UTL_FILE</code> 包用于在 PL/iSQL 中读写服务器上的文本文件，也提供查询文件属性、复制、删除和重命名文件的过程。<code>FOPEN</code> 返回 <code>sys.ORA_UTL_FILE_FILE_TYPE</code> 类型的句柄，后续读写和关闭操作使用该句柄。</p>
+<p><code>UTL_FILE</code> 用于在 PL/iSQL 中操作数据库服务器上的文件，提供文本读写、文件定位、属性查询、复制、删除和重命名等功能。文件由数据库服务进程访问，路径指向服务器文件系统，而不是客户端文件系统。</p>
+</div>
+<div class="paragraph">
+<p>示例使用 Linux、UTF8 数据库和 IvorySQL 自带的 <code>psql</code>，通过 Oracle 兼容端口执行。不能将 Oracle 的完整接口、异常集合或边界行为直接作为本实现的保证。</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="功能说明"><a class="anchor" href="#功能说明"></a>2. 功能说明</h2>
+<h2 id="使用前提"><a class="anchor" href="#使用前提"></a>2. 使用前提</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="安全前提"><a class="anchor" href="#安全前提"></a>2.1. 安全前提</h3>
+<h3 id="目录登记与权限"><a class="anchor" href="#目录登记与权限"></a>2.1. 目录登记与权限</h3>
 <div class="paragraph">
-<p><code>UTL_FILE</code> 使用 <code>sys.utl_file_directory</code> 表限制可访问的目录。使用文件操作前，需要先在表中注册目录。</p>
+<p>安装 <code>ivorysql_ora</code> 时已经创建 <code>sys.utl_file_directory</code>，应用不需要重新创建此表。表包含 <code>dirname name PRIMARY KEY</code> 和 <code>dir text</code> 两列，分别保存目录别名和服务器上的目录路径。</p>
 </div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE TABLE sys.utl_file_directory(
-    dirname name PRIMARY KEY,
-    dir TEXT
-);</code></pre>
+<div class="paragraph">
+<p>默认向 <code>PUBLIC</code> 授予该表的 <code>SELECT</code> 权限，未授予写权限。目录登记由表所有者、超级用户或另行获得相应表权限的角色执行；并非只有超级用户才能修改目录登记。登记目录不会创建操作系统目录，也不会改变操作系统权限。</p>
 </div>
+<div class="paragraph">
+<p>路径解析规则如下：</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>普通用户对该表只有 <code>SELECT</code> 权限；新增、删除注册目录需要超级用户权限。对应 Oracle 中仅默认授予 <code>SYS</code>、<code>SYSTEM</code> 的 <code>CREATE DIRECTORY</code> 权限。</p>
+<p><code>location</code> 首先按 <code>dirname</code> 查找目录别名；没有匹配别名时，按路径处理。别名按保存的字符串匹配，示例统一使用小写。</p>
 </li>
 <li>
-<p>使用前先注册目录，之后通过 <code>dirname</code> 名称引用：</p>
+<p>将目录与 <code>filename</code> 拼接并执行路径规范化后，检查完整文件路径是否以某个已登记的 <code>dir</code> 加目录分隔符为前缀。建议将 <code>dir</code> 登记为规范化的绝对路径。</p>
+</li>
+<li>
+<p>此检查允许访问已登记目录下的子目录。子目录必须事先存在，不需要再次登记；<code>filename</code> 也可以包含子目录部分。相似名称的同级目录不因字符串前缀相同而获得访问权。</p>
+</li>
+<li>
+<p><code>..</code> 规范化后的最终路径仍须位于某个已登记目录内。实现使用路径字符串检查，没有通过 <code>realpath()</code> 解析符号链接，因此不能将登记表视为隔离符号链接目标的文件系统沙箱。</p>
+</li>
+<li>
+<p>不展开环境变量或 <code>~</code>。最终能否读写还受数据库运行用户的文件系统权限限制。</p>
 </li>
 </ul>
 </div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">-- 将数据目录注册为名为 'data_directory' 的目录对象
-INSERT INTO sys.utl_file_directory(dirname, dir)
-VALUES ('data_directory', current_setting('data_directory'));</code></pre>
-</div>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><code>location</code> 参数既可以是已注册的 <code>dirname</code>，也可以是原始路径。原始路径会先做规范化，并且必须落在某个已注册目录之内（前缀匹配），否则报 <code>INVALID_PATH</code>。</p>
-</li>
-<li>
-<p>与 Oracle 一致，<strong>已注册目录的子目录不会自动获得访问权</strong>，必须以完整路径单独注册。</p>
-</li>
-<li>
-<p>文件权限掩码：<code>FOPEN</code> 创建的文件受 <code>utl_file.umask</code> 参数控制（默认 <code>0077</code>）。仅超级用户可以修改该参数，取值必须为 3–4 位八进制数字：</p>
-</li>
-</ul>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SET utl_file.umask = '0022';
-SHOW utl_file.umask;</code></pre>
-</div>
+<div class="paragraph">
+<p>登记表不是按数据库用户分别授予目录 <code>READ</code>/<code>WRITE</code> 权限的模型。不要将数据库数据目录登记为一般应用的文件工作目录；本文使用独立示例目录。</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="函数与过程一览"><a class="anchor" href="#函数与过程一览"></a>2.2. 函数与过程一览</h3>
+<h3 id="文件句柄"><a class="anchor" href="#文件句柄"></a>2.2. 文件句柄</h3>
+<div class="paragraph">
+<p>在 PL/iSQL 中使用包内类型 <code>UTL_FILE.FILE_TYPE</code> 声明变量。<code>FOPEN</code> 和 <code>FOPEN_NCHAR</code> 返回该类型。不要自行创建或引用 <code>sys.ORA_UTL_FILE_FILE_TYPE</code>，当前安装没有这一 SQL 类型。</p>
+</div>
+<div class="paragraph">
+<p>包内记录包含 <code>id INTEGER</code>、<code>datatype INTEGER</code>、<code>byte_mode BOOLEAN</code>。这些字段供实现使用，应用应将整个记录作为句柄传递，不应修改或保存其字段来重建句柄。句柄仅在创建它的数据库会话中有效，每个会话最多同时保留 50 个打开的文件句柄。</p>
+</div>
+<div class="paragraph">
+<p><code>IS_OPEN</code> 查询该句柄是否仍在当前会话的打开文件表中。<code>FCLOSE</code> 关闭单个句柄；<code>FCLOSE_ALL()</code> 关闭当前会话的全部文件句柄。两种关闭操作之后，<code>IS_OPEN</code> 都返回 <code>FALSE</code>。再次读写或关闭已经关闭的句柄会报 <code>INVALID_FILEHANDLE</code>。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="文件创建权限"><a class="anchor" href="#文件创建权限"></a>2.3. 文件创建权限</h3>
+<div class="paragraph">
+<p><code>FOPEN</code> 和 <code>FOPEN_NCHAR</code> 创建新文件时临时使用 <code>utl_file.umask</code>，默认值为 <code>'0077'</code>。在普通 Linux 权限模型下，新文件通常为 <code>0600</code>，属主为数据库运行用户；最终权限还可能受文件系统 ACL 等因素影响。打开已有文件不改变其权限。</p>
+</div>
+<div class="paragraph">
+<p>当前设置检查要求超级用户权限，支持 1～4 位八进制数字，例如 <code>'77'</code>、<code>'077'</code>、<code>'0077'</code>，不是只能使用 3～4 位。建议使用明确的四位形式。<code>FCOPY</code> 的目标文件由另一个 <code>fopen()</code> 路径创建，没有应用 <code>utl_file.umask</code> 的临时切换，不能假定其权限与 <code>FOPEN</code> 新建文件相同。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="接口说明"><a class="anchor" href="#接口说明"></a>3. 接口说明</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>以下为包的公开接口。除标明返回值的函数外，其余均为过程。字符串参数为 <code>VARCHAR2</code>，<code>GET_LINE</code>、<code>GET_LINE_NCHAR</code> 的输出缓冲区及 <code>PUT_LINE_NCHAR</code> 的输入缓冲区为 <code>TEXT</code>。文件参数均为 <code>UTL_FILE.FILE_TYPE</code>。</p>
+</div>
+<div class="sect2">
+<h3 id="打开关闭刷新与定位"><a class="anchor" href="#打开关闭刷新与定位"></a>3.1. 打开、关闭、刷新与定位</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 40%;">
-<col style="width: 20%;">
-<col style="width: 40%;">
+<col style="width: 41.6666%;">
+<col style="width: 58.3334%;">
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-left valign-top">调用</th>
-<th class="tableblock halign-left valign-top">返回类型</th>
+<th class="tableblock halign-left valign-top">接口</th>
 <th class="tableblock halign-left valign-top">说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FOPEN(location, filename, open_mode [, max_linesize])</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ORA_UTL_FILE_FILE_TYPE</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">打开文件用于输入或输出。<code>open_mode</code> 为单字符：<code>R</code>（读）、<code>W</code>（写，截断）、<code>A</code>（追加）。<code>max_linesize</code> 默认 1024，范围 1–32767</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FOPEN(location, filename, open_mode, max_linesize DEFAULT 1024) RETURN UTL_FILE.FILE_TYPE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">以数据库字符集读写文本。<code>max_linesize</code> 为 <code>INTEGER</code>，有效范围为 1～32767；省略时取 1024，显式传入 <code>NULL</code> 会报错。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FOPEN_NCHAR(location, filename, open_mode [, max_linesize])</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ORA_UTL_FILE_FILE_TYPE</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">以 Unicode 模式打开文件用于输入或输出，文件以 UTF-8 而非数据库字符集读写。参数同 <code>FOPEN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FOPEN_NCHAR(location, filename, open_mode, max_linesize DEFAULT 1024) RETURN UTL_FILE.FILE_TYPE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">文件编码固定为 UTF8，读写时与数据库字符集转换。其余参数规则同 <code>FOPEN</code>。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IS_OPEN(file)</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BOOLEAN</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">测试句柄是否指向一个已打开但尚未关闭的文件</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IS_OPEN(file) RETURN BOOLEAN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">判断句柄是否仍处于打开状态。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FCLOSE(file)</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">关闭文件句柄标识的已打开文件</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FCLOSE(file IN OUT)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">关闭文件并释放句柄槽位。包体不清空调用方记录中的字段，但句柄已经失效。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FCLOSE_ALL</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">关闭当前会话打开的所有文件句柄；属应急清理过程，例如 PL/iSQL 程序因异常退出时使用</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FCLOSE_ALL()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">关闭当前会话全部打开文件，释放所有槽位。</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>FFLUSH(file)</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">把所有待写入数据物理写入文件；适用于文件尚未关闭就需要读取的场景（如调试信息）</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">调用 C 标准库 <code>fflush()</code>，将用户态写缓冲提交给操作系统。不调用 <code>fsync()</code>，不保证数据已经持久化到物理介质。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FGETPOS(file)</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INTEGER</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">返回文件内当前的相对偏移位置（字节）；<code>0</code> 表示文件开头</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FGETPOS(file) RETURN INTEGER</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">返回从文件开头计算的当前字节偏移，文件开头为 0。接口返回 32 位 <code>INTEGER</code>，不适合作为大于其可表示范围的文件偏移接口。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FSEEK(file [, absolute_offset [, relative_offset]])</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">按指定字节数向前或向后调整文件指针。<code>absolute_offset</code> 为相对文件开头的字节位置；<code>relative_offset</code> 相对当前位置向前（正数）或向后（负数）移动；两者都省略时 IvorySQL 将位置重置为 0</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GET_LINE(file, buffer OUT, [len])</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">读取文本到 <code>buffer</code>，遇到行终止符（不含终止符本身）、文件末尾或 <code>len</code> 字节三者中先到者即停止。<code>len</code> 默认取 <code>max_linesize</code>；两者都指定时以较小值为准。读到文件末尾返回 <code>NULL</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GET_LINE_NCHAR(file, buffer OUT, [len])</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">从 <code>FOPEN_NCHAR</code> 打开的文件中按 Unicode 读取文本</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NEW_LINE(file [, lines])</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">写入一个或多个操作系统相关的行终止符（默认 1）。与 <code>PUT</code> 分开的原因是行终止符是平台相关的字符序列</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUT(file, buffer)</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">把 <code>buffer</code> 中的字符串写入文件，不追加行终止符；需要用 <code>NEW_LINE</code> 或 <code>PUT_LINE</code> 结束一行</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUTF(file, format [, arg1..arg5])</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">带格式的 <code>PUT</code>，类似功能受限的 <code>printf()</code>。<code>format</code> 中的 <code>%s</code> 依次被 <code>arg1</code>–<code>arg5</code> 替换，<code>\n</code> 替换为平台行终止符，<code>%%</code> 表示字面量 <code>%</code>（IvorySQL 扩展）。<code>%s</code> 多于参数时以空字符串替换</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUT_LINE(file, buffer [, autoflush])</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">写入一行并追加平台相关的行终止符；<code>autoflush = TRUE</code> 时写完立即把缓冲区刷到磁盘</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUT_LINE_NCHAR(file, buffer)</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">向 <code>FOPEN_NCHAR</code> 打开的文件写入 Unicode 行；追加行终止符</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUT_RAW(file, buffer [, autoflush])</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">把 <code>BYTEA</code> 值（对应 Oracle 的 <code>RAW</code>）写入文件，不追加行终止符；<code>autoflush = TRUE</code> 时写完即刷新</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FCOPY(src_location, src_filename, dest_location, dest_file [, start_line [, end_line]])</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">把文件的连续部分复制到新建文件。默认复制整个文件；<code>start_line</code>（默认 1）与 <code>end_line</code>（默认为文件末尾）可选地选取源文件中间的一段。源文件以读模式打开，目标文件以写模式打开</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FREMOVE(location, filename)</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">删除磁盘文件（需具备足够权限）；文件与目录权限由操作系统校验</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRENAME(src_location, src_filename, dest_location, dest_filename [, overwrite])</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">把文件重命名为新名称，类似 UNIX 的 <code>mv</code> 命令。<code>overwrite</code> 默认 <code>FALSE</code>；目标文件已存在且 <code>overwrite</code> 为 <code>FALSE</code> 时报 <code>WRITE_ERROR</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FGETATTR(location, filename, fexists OUT, file_length OUT, block_size OUT)</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">读取并返回磁盘文件属性：是否存在、字节长度（文件不存在时为 <code>NULL</code>）、文件系统块大小（文件不存在时为 <code>NULL</code>）</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FSEEK(file IN OUT, absolute_offset DEFAULT NULL, relative_offset DEFAULT NULL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">偏移参数为 <code>INTEGER</code>。绝对偏移从文件开头计算，相对偏移从当前位置计算；两者均非空时使用绝对偏移，两者均为空时报 <code>INVALID_OFFSET</code>。</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>与 Oracle 相比尚未实现：<code>GET_RAW</code>、<code>PUT_NCHAR</code>、<code>PUTF_NCHAR</code>，以及字节模式（<code>rb</code>/<code>wb</code>/<code>ab</code>）打开。</p>
-</div>
-<div class="paragraph">
-<p>文件句柄类型与 Oracle 私有 <code>FILE_TYPE</code> 记录逐字段对应；用户不应引用或修改其内容：</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE TYPE sys.ORA_UTL_FILE_FILE_TYPE AS(id INTEGER, datatype INTEGER, byte_mode BOOLEAN);</code></pre>
-</div>
-</div>
-</div>
-<div class="sect2">
-<h3 id="调用方式"><a class="anchor" href="#调用方式"></a>2.3. 调用方式</h3>
-<div class="paragraph">
-<p><code>UTL_FILE</code> 的子程序通常在 PL/iSQL 匿名块中调用：</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
-    f     sys.ora_utl_file_file_type;
-    line  TEXT;
-BEGIN
-    f := UTL_FILE.FOPEN('data_directory', 'regress.txt', 'W');
-
-    UTL_FILE.PUT_LINE(f, 'abc');
-    UTL_FILE.PUT_LINE(f, '-----');
-    UTL_FILE.FCLOSE(f);
-
-    f := UTL_FILE.FOPEN('data_directory', 'regress.txt', 'R');
-    UTL_FILE.GET_LINE(f, line);
-    WHILE line IS NOT NULL LOOP
-        RAISE NOTICE '&gt;&gt;%&lt;&lt;', line;
-        UTL_FILE.GET_LINE(f, line);
-    END LOOP;
-    UTL_FILE.FCLOSE(f);
-END;
-/</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>在 Oracle 兼容模式（<code>ivorysql.compatible_mode = oracle</code>）下可直接使用。与 Oracle 相同，文件位置与文件名作为独立字符串传入，以便对位置做注册表校验；两者拼在一起必须在操作系统上是合法的文件名。</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="打开模式"><a class="anchor" href="#打开模式"></a>2.4. 打开模式</h3>
-<div class="paragraph">
-<p>遵循 Oracle <code>FOPEN</code> 的定义：</p>
+<p>打开模式仅接受单个字符，且不区分大小写：</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 20%;">
-<col style="width: 40%;">
-<col style="width: 40%;">
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">模式</th>
-<th class="tableblock halign-left valign-top">说明</th>
-<th class="tableblock halign-left valign-top">备注</th>
+<th class="tableblock halign-left valign-top">行为</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>R</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">读文本</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">文件必须已存在</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>R</code> / <code>r</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">只读，文件必须已存在。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>W</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">写文本并截断</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">文件不存在则创建，已存在则清空</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>W</code> / <code>w</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">只写；已有文件立即截断，不存在则创建。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>A</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">追加文本</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">写入内容添加到文件末尾；文件不存在时会创建，与 Oracle「append 模式下文件不存在则以写模式创建」的说明一致</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>A</code> / <code>a</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">追加写入；不存在则创建。即使先执行定位，后续追加写入仍由操作系统追加模式控制。</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>模式参数不区分大小写（<code>'r'</code>、<code>'w'</code>、<code>'a'</code> 均可），其他取值报 <code>INVALID_MODE</code>。Oracle 还支持字节模式 <code>rb</code>、<code>wb</code>、<code>ab</code>，IvorySQL 暂不支持。</p>
+<p>不支持 <code>rb</code>、<code>wb</code>、<code>ab</code> 或 <code>r+</code> 等模式。</p>
+</div>
+<div class="paragraph">
+<p><code>FSEEK</code> 的有效目标范围是 <code>[0, 文件长度]</code>，允许恰好定位到 EOF。负的绝对偏移、相对移动到文件开头之前、移动到 EOF 之后都会报 <code>INVALID_OFFSET</code>，不会将位置自动截断到文件边界。上述参数越界错误不改变当前位置。</p>
+</div>
+<div class="paragraph">
+<p>定位前实现会刷新流并测量文件长度，因此可以定位到当前句柄尚未显式刷新但已写入的内容范围内。回到文件开头应调用 <code>FSEEK(f, 0)</code>，不能省略两个偏移。</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="操作规则"><a class="anchor" href="#操作规则"></a>2.5. 操作规则</h3>
+<h3 id="文本读写与原始字节写入"><a class="anchor" href="#文本读写与原始字节写入"></a>3.2. 文本读写与原始字节写入</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 41.6666%;">
+<col style="width: 58.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">接口</th>
+<th class="tableblock halign-left valign-top">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GET_LINE(file, buffer OUT TEXT, len DEFAULT NULL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">读取文本片段并移除所遇到的行终止符。<code>len</code> 为 <code>INTEGER</code>，非空时必须在 1～32767 范围内；省略或为 <code>NULL</code> 时使用打开文件时的 <code>max_linesize</code>。读到 EOF 且没有读取任何字符时抛出 <code>NO_DATA_FOUND</code>。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GET_LINE_NCHAR(file, buffer OUT TEXT, len DEFAULT NULL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">与 <code>GET_LINE</code> 使用相同的读取实现；实际文件编码取自打开句柄时保存的编码。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUT(file, buffer)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">写入文本，不追加换行。按转换到文件编码后的字节数检查本次输入长度。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUT_LINE(file, buffer, autoflush DEFAULT FALSE)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">写入文本后追加一个行终止符。<code>autoflush</code> 为 <code>BOOLEAN</code>，为 <code>TRUE</code> 时调用刷新；显式 <code>NULL</code> 按 <code>FALSE</code> 处理。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUT_LINE_NCHAR(file, buffer TEXT)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">写入文本、追加行终止符并刷新。包体固定将 <code>autoflush</code> 设为 <code>TRUE</code>，接口没有第三个参数。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NEW_LINE(file, lines DEFAULT 1)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">写入 <code>lines</code> 个行终止符。<code>lines</code> 为 <code>INTEGER</code>；省略或为 <code>NULL</code> 时写一个，0 或负数时不写入。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUTF(file, format, arg1 DEFAULT NULL, arg2 DEFAULT NULL, arg3 DEFAULT NULL, arg4 DEFAULT NULL, arg5 DEFAULT NULL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">格式化写入，不自动追加换行。支持 <code>%s</code>、<code>%%</code> 和格式串中的反斜杠加 <code>n</code> 两个字符，详见下文。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUT_RAW(file, buffer BYTEA, autoflush DEFAULT FALSE)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">直接写入 <code>BYTEA</code> 数据，不进行字符集转换，也不追加换行。为 <code>TRUE</code> 时刷新。当前实现不按 <code>max_linesize</code> 检查这次写入长度。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="读取边界"><a class="anchor" href="#读取边界"></a>3.2.1. 读取边界</h4>
 <div class="paragraph">
-<p>使用文件句柄时需要注意以下限制：</p>
+<p>每次 <code>GET_LINE</code> 最多读取 <code>min(len, max_linesize)</code> 个文件编码的字节；<code>len</code> 为空时上限为 <code>max_linesize</code>。遇到 LF、CRLF 或单独 CR 时结束本次读取，返回值不含该终止符。</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><strong>GET_LINE 实际返回的字节数</strong>取三者的最小值：<code>GET_LINE</code> 的 <code>len</code> 参数、到下一个行终止符之间的字节数、<code>FOPEN</code> 指定的 <code>max_linesize</code>。行终止符本身不会读入缓冲区，因此读空行得到空字符串。</p>
+<p>读到空行会返回零长度 <code>TEXT</code>。本文实测环境中它不是 <code>NULL</code>；循环应通过捕获 <code>NO_DATA_FOUND</code> 判断结束，不应依靠 <code>line IS NULL</code>。</p>
 </li>
 <li>
-<p><strong>max_linesize</strong> 取值范围 1–32767，未指定时默认 1024。<code>GET_LINE</code> 的 <code>len</code> 参数遵循相同范围；<code>max_linesize</code> 与 <code>len</code> 取值不同时以较小者为准。</p>
+<p>文件最后一段没有换行时，先返回该段文本；下一次读取才抛出 <code>NO_DATA_FOUND</code>。空文件第一次读取就抛出该异常。</p>
 </li>
 <li>
-<p><strong>字符集</strong>：<code>FOPEN</code> 打开的文件预期使用数据库字符集编码，<code>FOPEN_NCHAR</code> 打开的文件预期使用 UTF-8 编码。以非预期字符集读文件时结果不可预测。</p>
+<p>长行不会仅因超过本次上限就报 <code>READ_ERROR</code>，而是分次返回。若达到字节上限时恰好尚未消费换行符，下一次调用会读取这个换行符并返回空字符串。下文提供此边界的实测示例。</p>
 </li>
 <li>
-<p><strong>连续 PUT 的总写入量</strong>在两次刷新之间不应超过行限制；超出 <code>max_linesize</code> 报 <code>VALUE_ERROR</code>（"buffer is too short"）。</p>
-</li>
-<li>
-<p><strong>同时打开文件数上限</strong>：每个会话最多同时打开 50 个文件（与 Oracle 相同），超过后 <code>FOPEN</code> 报 "program limit exceeded" 错误。</p>
-</li>
-<li>
-<p>文件位置与文件名参数中不能使用操作系统相关的参数（如 UNIX 环境变量）。</p>
+<p>长度单位是字节，不是字符。若上限将 UTF8 等多字节字符截断，字符集校验可能报编码错误。不要用过小的 <code>len</code> 拆分多字节字符。</p>
 </li>
 </ul>
 </div>
 </div>
+<div class="sect3">
+<h4 id="写入长度与格式化"><a class="anchor" href="#写入长度与格式化"></a>3.2.2. 写入长度与格式化</h4>
+<div class="paragraph">
+<p><code>max_linesize</code> 在当前实现中不是跨调用累计的逻辑行长度限制：</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>PUT</code>、<code>PUT_LINE</code> 和 <code>PUT_LINE_NCHAR</code> 分别检查单次文本参数编码后的字节数；<code>PUT_LINE</code> 和 <code>PUT_LINE_NCHAR</code> 自动追加的换行不计入该检查。</p>
+</li>
+<li>
+<p>连续多次 <code>PUT</code> 的长度不累计，刷新也不承担重置累计长度的功能。因此，多次合法调用可以写出长于 <code>max_linesize</code> 的一行。</p>
+</li>
+<li>
+<p><code>PUTF</code> 检查一次调用生成的总字节数，包含替换参数和生成的换行；遇到换行不会重新计数。超限报 <code>VALUE_ERROR</code>，此前已经写出的部分可能保留。</p>
+</li>
+<li>
+<p><code>NEW_LINE</code> 不进行上述长度检查，<code>PUT_RAW</code> 也不受该检查约束。</p>
+</li>
+<li>
+<p><code>PUT</code>、<code>PUT_LINE</code>、<code>PUT_LINE_NCHAR</code> 和 <code>PUT_RAW</code> 的缓冲区，以及 <code>PUTF</code> 的格式串，不能显式为 <code>NULL</code>。</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><code>PUTF</code> 的 <code>%s</code> 按顺序使用最多五个参数，参数缺省或为 <code>NULL</code> 时写入空内容；第六个及以后的 <code>%s</code> 也不写入内容。<code>%%</code> 写入一个 <code>%</code>。格式串中的反斜杠加 <code>n</code> 会写入换行；替换参数中的这两个字符不会再次作为格式指令解释。它不是完整的 <code>printf()</code>：不支持 <code>%d</code>、宽度或精度等格式；当前实现会吞掉 <code>%d</code> 这样的未知 ASCII 百分号双字符组合，应用应只使用明确支持的指令。</p>
+</div>
+<div class="paragraph">
+<p>文本输出通过 C 文本流写入 <code>\n</code>，本文 Linux 示例的文件换行为 LF。<code>PUT_RAW</code> 虽直接写字节，仍使用 <code>FOPEN</code> 的文本流，不能据此认为实现已经支持跨平台二进制打开模式。</p>
+</div>
+<div class="paragraph">
+<p><code>FOPEN_NCHAR</code> 选择 UTF8 文件编码，但 <code>GET_LINE_NCHAR</code> 和 <code>PUT_LINE_NCHAR</code> 本身不重新选择编码。包体没有检查句柄的 <code>datatype</code> 是否与 NCHAR/普通接口匹配，混用不会专门抛出 <code>CHARSETMISMATCH</code>；应用仍应按成套接口使用。</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="文件管理"><a class="anchor" href="#文件管理"></a>3.3. 文件管理</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 41.6666%;">
+<col style="width: 58.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">接口</th>
+<th class="tableblock halign-left valign-top">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FCOPY(location, filename, dest_dir, dest_file, start_line DEFAULT 1, end_line DEFAULT 2147483647)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">按文本行复制，行号为 <code>INTEGER</code>，从 1 开始，包含起止行。省略或显式 <code>NULL</code> 时使用各自默认值；非正数报错。目标文件以写模式打开，已有内容会被截断。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FREMOVE(location, filename)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">删除指定文件，底层调用 <code>unlink()</code>。删除不存在文件会报错。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRENAME(src_location, src_filename, dest_location, dest_filename, overwrite DEFAULT FALSE)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">重命名或移动文件，底层调用 <code>rename()</code>。<code>overwrite</code> 为 <code>BOOLEAN</code>，省略或为 <code>NULL</code> 时按 <code>FALSE</code> 处理；此时目标已存在报 <code>WRITE_ERROR</code>。为 <code>TRUE</code> 时允许替换已有目标，仍受操作系统规则限制。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FGETATTR(location, filename, fexists OUT BOOLEAN, file_length OUT NUMBER, block_size OUT INTEGER)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">通过 <code>stat()</code> 获取属性，<code>file_length</code> 是字节数，<code>block_size</code> 是系统返回的 <code>st_blksize</code>。不能把块大小固定写成 4096。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>FCOPY</code> 按 LF 分行，保留所复制的文本内容，不进行字符集转换，不适合作为含 NUL 字节数据的二进制复制接口。<code>start_line</code> 超过文件行数或大于 <code>end_line</code> 时，目标文件仍会被创建或截断，复制结果为空；不要使用相同的源文件和目标文件。复制仍在写入的源文件之前，应先刷新或关闭写句柄。</p>
+</div>
+<div class="paragraph">
+<p><code>FGETATTR</code> 在路径登记检查通过后，如果 <code>stat()</code> 失败，会返回 <code>FALSE, NULL, NULL</code>。这既可能表示不存在，也可能表示权限等原因导致无法取得属性；不能仅凭 <code>fexists = FALSE</code> 断定文件不存在。未通过目录检查仍会抛出 <code>INVALID_PATH</code>。</p>
+</div>
+</div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="语法示例"><a class="anchor" href="#语法示例"></a>3. 语法示例</h2>
+<h2 id="可运行示例"><a class="anchor" href="#可运行示例"></a>4. 可运行示例</h2>
 <div class="sectionbody">
+<div class="sect2">
+<h3 id="准备示例目录与连接"><a class="anchor" href="#准备示例目录与连接"></a>4.1. 准备示例目录与连接</h3>
 <div class="paragraph">
-<p>逐行写入并读回文件：</p>
+<p>以下示例按本节顺序执行。以数据库服务的操作系统用户在服务器上创建独立目录，再用有目录表写权限的数据库用户连接。这里展示的 <code>1521</code> 是本次验证实例的 Oracle 兼容端口；其他环境应使用各自的端口、数据库名和用户。</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
-    f    sys.ora_utl_file_file_type;
-    line TEXT;
-    i    INTEGER;
-BEGIN
-    f := UTL_FILE.FOPEN('data_directory', 'regress.txt', 'W');
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">mkdir -p /tmp/ivorysql_utl_file_demo
+/home/highgo/6.0/inst/bin/psql -X -h 127.0.0.1 -p 1521 -U highgo -d postgres</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>后续代码在上述 <code>psql</code> 会话中执行。使用 <code>/</code> 单独一行结束 PL/iSQL 匿名块。若从 PostgreSQL 兼容端口连接，仅设置服务器的 <code>ivorysql.compatible_mode</code> 不足以保证客户端正确切分匿名块，还需同步 <code>psql</code> 的解析器；这里直接使用 Oracle 兼容端口。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">\set ON_ERROR_STOP on
+SET client_min_messages = notice;
+SET standard_conforming_strings = on;
+SHOW ivorysql.compatible_mode;
+SHOW server_encoding;
+SHOW utl_file.umask;
 
+INSERT INTO sys.utl_file_directory(dirname, dir)
+VALUES ('utl_file_demo', '/tmp/ivorysql_utl_file_demo');</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>本次验证的查询值依次为 <code>oracle</code>、<code>UTF8</code>、<code>0077</code>。若已存在同名登记，应先核实其用途，避免改写其他应用的目录。</p>
+</div>
+<div class="paragraph">
+<p>以下每个功能示例自行创建并删除其文件，依赖的共同准备只有上述目录登记。示例输出只列出 <code>NOTICE</code>，省略 <code>psql</code> 的行号前缀和命令完成标记。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="文本写入追加格式化及逐行读取"><a class="anchor" href="#文本写入追加格式化及逐行读取"></a>4.2. 文本写入、追加、格式化及逐行读取</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    f UTL_FILE.FILE_TYPE;
+    line TEXT;
+    n INTEGER := 0;
+BEGIN
+    f := UTL_FILE.FOPEN('utl_file_demo', 'text.txt', 'W');
     UTL_FILE.PUT_LINE(f, 'abc');
-    UTL_FILE.PUT_LINE(f, '123'::numeric);
     UTL_FILE.NEW_LINE(f, 2);
     UTL_FILE.PUT(f, 'a');
     UTL_FILE.PUT(f, 'b');
     UTL_FILE.NEW_LINE(f);
-    UTL_FILE.PUTF(f, '[1=%s, 2=%s]', 'one', 'two');
-    UTL_FILE.NEW_LINE(f);
+    UTL_FILE.PUTF(f, 'name=%s; ratio=100%%\n', 'IvorySQL');
     UTL_FILE.FCLOSE(f);
 
-    f := UTL_FILE.FOPEN('data_directory', 'regress.txt', 'R');
-    i := 1;
-    UTL_FILE.GET_LINE(f, line);
-    WHILE line IS NOT NULL LOOP
-        RAISE NOTICE '[%] &gt;&gt;%&lt;&lt;', i, line;
-        UTL_FILE.GET_LINE(f, line);
-        i := i + 1;
+    f := UTL_FILE.FOPEN('utl_file_demo', 'text.txt', 'A');
+    UTL_FILE.PUT_LINE(f, 'tail');
+    UTL_FILE.FCLOSE(f);
+
+    f := UTL_FILE.FOPEN('utl_file_demo', 'text.txt', 'R');
+    LOOP
+        BEGIN
+            UTL_FILE.GET_LINE(f, line);
+        EXCEPTION WHEN NO_DATA_FOUND THEN
+            EXIT;
+        END;
+        n := n + 1;
+        RAISE NOTICE '[%] &gt;&gt;%&lt;&lt;', n, line;
     END LOOP;
     UTL_FILE.FCLOSE(f);
-
-    EXCEPTION
-        WHEN OTHERS THEN
-            RAISE NOTICE 'exception: %', sqlerrm;
-            UTL_FILE.FCLOSE_ALL();
+    RAISE NOTICE 'is_open = %', UTL_FILE.IS_OPEN(f);
+    UTL_FILE.FREMOVE('utl_file_demo', 'text.txt');
+EXCEPTION WHEN OTHERS THEN
+    UTL_FILE.FCLOSE_ALL();
+    RAISE;
 END;
 /</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>输出：</p>
+<p>输出中包含两个空行记录：</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">NOTICE:  [1] &gt;&gt;abc&lt;&lt;
-NOTICE:  [2] &gt;&gt;123&lt;&lt;
+NOTICE:  [2] &gt;&gt;&lt;&lt;
 NOTICE:  [3] &gt;&gt;&lt;&lt;
 NOTICE:  [4] &gt;&gt;ab&lt;&lt;
-NOTICE:  [5] &gt;&gt;[1=one, 2=two]&lt;&lt;</code></pre>
+NOTICE:  [5] &gt;&gt;name=IvorySQL; ratio=100%&lt;&lt;
+NOTICE:  [6] &gt;&gt;tail&lt;&lt;
+NOTICE:  is_open = f</code></pre>
 </div>
 </div>
+</div>
+<div class="sect2">
+<h3 id="长度上限与换行符边界"><a class="anchor" href="#长度上限与换行符边界"></a>4.3. 长度上限与换行符边界</h3>
 <div class="paragraph">
-<p>使用 <code>PUTF</code> 写入格式化文本：</p>
+<p>本例连续写入两个三字节字符串，证明写入检查不跨 <code>PUT</code> 累计。读取时指定 <code>len = 32767</code>，但打开句柄的 <code>max_linesize = 3</code> 仍限制每次读取最多三个字节。</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
-    my_world VARCHAR2 := 'Zork';
-    f        sys.ora_utl_file_file_type;
+    f UTL_FILE.FILE_TYPE;
+    line TEXT;
 BEGIN
-    f := UTL_FILE.FOPEN('data_directory', 'zork.txt', 'W');
-    UTL_FILE.PUTF(f, 'Hello, world!\nI come from %s with %s.\n',
-                  my_world,
-                  'greetings for all earthlings');
+    f := UTL_FILE.FOPEN('utl_file_demo', 'length.txt', 'W', 3);
+    UTL_FILE.PUT(f, 'abc');
+    UTL_FILE.PUT(f, 'def');
+    UTL_FILE.NEW_LINE(f);
     UTL_FILE.FCLOSE(f);
-END;
-/</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>文件属性、复制、删除与重命名：</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
-    fexists     BOOLEAN;
-    file_length NUMBER;
-    block_size  INTEGER;
-BEGIN
-    UTL_FILE.FCOPY('data_directory', 'regress.txt', 'data_directory', 'regress2.txt');
-    UTL_FILE.FGETATTR('data_directory', 'regress2.txt', fexists, file_length, block_size);
-    RAISE NOTICE 'fexists = %, file_length = %, block_size = %', fexists, file_length, block_size;
 
-    UTL_FILE.FREMOVE('data_directory', 'regress2.txt');
-    UTL_FILE.FGETATTR('data_directory', 'regress2.txt', fexists, file_length, block_size);
-    RAISE NOTICE 'fexists = %', fexists;
-
-    UTL_FILE.FRENAME('data_directory', 'regress.txt', 'data_directory', 'regress2.txt', TRUE);
-END;
-/</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>输出：</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">NOTICE:  fexists = t, file_length = 24, block_size = 4096
-NOTICE:  fexists = f</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><code>max_linesize</code> 和 <code>len</code> 的用法：<code>GET_LINE</code> 请求的字节数超过 <code>FOPEN</code> 的 <code>max_linesize</code>，实际返回字节数以较小值为上限：</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
-    v1 TEXT;
-    f1 sys.ora_utl_file_file_type;
-BEGIN
-    -- MAX_LINESIZE（256）小于 GET_LINE 的长度请求（32767），
-    -- 因此返回字节数为 256 以内（若提前遇到行终止符则更少）。
-    f1 := UTL_FILE.FOPEN('data_directory', 'u12345.tmp', 'R', 256);
-    UTL_FILE.GET_LINE(f1, v1, 32767);
-    UTL_FILE.FCLOSE(f1);
-
-    -- FOPEN 的 MAX_LINESIZE 为空时默认 1024，
-    -- 因此返回字节数为 1024 以内（若提前遇到行终止符则更少）。
-    f1 := UTL_FILE.FOPEN('data_directory', 'u12345.tmp', 'R');
-    UTL_FILE.GET_LINE(f1, v1, 32767);
-    UTL_FILE.FCLOSE(f1);
-
-    -- GET_LINE 未指定字节数时默认取 FOPEN 的 MAX_LINESIZE，
-    -- 后者为空时同样默认 1024。
-    f1 := UTL_FILE.FOPEN('data_directory', 'u12345.tmp', 'R');
-    UTL_FILE.GET_LINE(f1, v1);
-    UTL_FILE.FCLOSE(f1);
-END;
-/</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><code>FFLUSH</code>、<code>FSEEK</code> 与 <code>FGETPOS</code> 配合可实现「先写后读」：缓冲区中的数据只有经过 <code>FFLUSH</code> 后对其他句柄可见，<code>FSEEK</code> 可以跳转到记录下来的偏移位置：</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
-    f       sys.ora_utl_file_file_type;
-    f1      sys.ora_utl_file_file_type;
-    line    TEXT;
-    line2_pos INTEGER;
-BEGIN
-    f  := UTL_FILE.FOPEN('data_directory', 'regressflush.txt', 'W');
-    f1 := UTL_FILE.FOPEN('data_directory', 'regressflush.txt', 'R');
-
-    FOR i IN 1..5 LOOP
-        UTL_FILE.PUT_LINE(f, 'line ' || i::text);
+    f := UTL_FILE.FOPEN('utl_file_demo', 'length.txt', 'R', 3);
+    FOR i IN 1..3 LOOP
+        UTL_FILE.GET_LINE(f, line, 32767);
+        RAISE NOTICE '[%] text=[%], bytes=%, pos=%',
+            i, line, octet_length(line), UTL_FILE.FGETPOS(f);
     END LOOP;
+    BEGIN
+        UTL_FILE.GET_LINE(f, line);
+    EXCEPTION WHEN NO_DATA_FOUND THEN
+        RAISE NOTICE 'EOF: SQLSTATE=%, SQLERRM=%', SQLSTATE, SQLERRM;
+    END;
+    UTL_FILE.FCLOSE(f);
+    UTL_FILE.FREMOVE('utl_file_demo', 'length.txt');
+EXCEPTION WHEN OTHERS THEN
+    UTL_FILE.FCLOSE_ALL();
+    RAISE;
+END;
+/</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Linux 上输出：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">NOTICE:  [1] text=[abc], bytes=3, pos=3
+NOTICE:  [2] text=[def], bytes=3, pos=6
+NOTICE:  [3] text=[], bytes=0, pos=7
+NOTICE:  EOF: SQLSTATE=P0002, SQLERRM=no data found</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="刷新绝对定位和相对定位"><a class="anchor" href="#刷新绝对定位和相对定位"></a>4.4. 刷新、绝对定位和相对定位</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    writer UTL_FILE.FILE_TYPE;
+    reader UTL_FILE.FILE_TYPE;
+    line TEXT;
+    second_pos INTEGER;
+BEGIN
+    writer := UTL_FILE.FOPEN('utl_file_demo', 'seek.txt', 'W');
+    reader := UTL_FILE.FOPEN('utl_file_demo', 'seek.txt', 'R');
+    UTL_FILE.PUT_LINE(writer, 'one');
+    UTL_FILE.PUT_LINE(writer, 'two');
+    UTL_FILE.FFLUSH(writer);
 
-    UTL_FILE.FFLUSH(f);            -- 使缓冲数据对读句柄可见
+    UTL_FILE.FSEEK(reader, 0);
+    UTL_FILE.GET_LINE(reader, line);
+    second_pos := UTL_FILE.FGETPOS(reader);
+    RAISE NOTICE 'first=%, second_pos=%', line, second_pos;
 
-    UTL_FILE.FSEEK(f1);            -- 读位置重置到 0
-    UTL_FILE.GET_LINE(f1, line);
-    line2_pos := UTL_FILE.FGETPOS(f1);  -- 记下第 2 行的偏移
+    UTL_FILE.FSEEK(reader, second_pos);
+    UTL_FILE.GET_LINE(reader, line);
+    RAISE NOTICE 'absolute=%', line;
 
-    WHILE line IS NOT NULL LOOP
-        RAISE NOTICE '&gt;&gt;%&lt;&lt;', line;
-        UTL_FILE.GET_LINE(f1, line);
-    END LOOP;
-
-    UTL_FILE.FSEEK(f1, line2_pos, NULL); -- 绝对定位回第 2 行
-    UTL_FILE.GET_LINE(f1, line);
-    RAISE NOTICE '&gt;&gt;%&lt;&lt;', line;
-
-    UTL_FILE.FSEEK(f1, NULL, -7);        -- 相对定位回退一条记录
-    UTL_FILE.GET_LINE(f1, line);
-    RAISE NOTICE '&gt;&gt;%&lt;&lt;', line;
+    UTL_FILE.FSEEK(reader, NULL, -4);
+    UTL_FILE.GET_LINE(reader, line);
+    RAISE NOTICE 'relative=%', line;
 
     UTL_FILE.FCLOSE_ALL();
+    RAISE NOTICE 'writer_open=%, reader_open=%',
+        UTL_FILE.IS_OPEN(writer), UTL_FILE.IS_OPEN(reader);
+    UTL_FILE.FREMOVE('utl_file_demo', 'seek.txt');
+EXCEPTION WHEN OTHERS THEN
+    UTL_FILE.FCLOSE_ALL();
+    RAISE;
 END;
 /</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>已知字节偏移时，可以用 <code>FSEEK</code> 回到之前的位置。在到达指定字节数之前先到达文件开头时，文件指针落在文件开头；先到达文件末尾时则报 <code>INVALID_OFFSET</code>。</p>
+<p>本例的 <code>-4</code> 对应 Linux 上 <code>two</code> 加一个 LF 的四字节长度；应用应按实际记录字节长度定位，不要使用字符数代替字节偏移。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">NOTICE:  first=one, second_pos=4
+NOTICE:  absolute=two
+NOTICE:  relative=two
+NOTICE:  writer_open=f, reader_open=f</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="属性查询按行复制重命名和删除"><a class="anchor" href="#属性查询按行复制重命名和删除"></a>4.5. 属性查询、按行复制、重命名和删除</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    f UTL_FILE.FILE_TYPE;
+    ex BOOLEAN;
+    sz NUMBER;
+    bs INTEGER;
+BEGIN
+    f := UTL_FILE.FOPEN('utl_file_demo', 'source.txt', 'W');
+    UTL_FILE.PUT_LINE(f, 'alpha');
+    UTL_FILE.PUT_LINE(f, 'beta');
+    UTL_FILE.PUT_LINE(f, 'gamma');
+    UTL_FILE.FCLOSE(f);
+
+    UTL_FILE.FCOPY('utl_file_demo', 'source.txt',
+                   'utl_file_demo', 'copy.txt', 2, 3);
+    UTL_FILE.FGETATTR('utl_file_demo', 'copy.txt', ex, sz, bs);
+    RAISE NOTICE 'copy: exists=%, bytes=%', ex, sz;
+
+    UTL_FILE.FRENAME('utl_file_demo', 'copy.txt',
+                     'utl_file_demo', 'renamed.txt', TRUE);
+    UTL_FILE.FGETATTR('utl_file_demo', 'renamed.txt', ex, sz, bs);
+    RAISE NOTICE 'renamed: exists=%, bytes=%', ex, sz;
+
+    UTL_FILE.FREMOVE('utl_file_demo', 'renamed.txt');
+    UTL_FILE.FGETATTR('utl_file_demo', 'renamed.txt', ex, sz, bs);
+    RAISE NOTICE 'removed: exists=%, length_null=%, block_null=%',
+        ex, sz IS NULL, bs IS NULL;
+    UTL_FILE.FREMOVE('utl_file_demo', 'source.txt');
+EXCEPTION WHEN OTHERS THEN
+    UTL_FILE.FCLOSE_ALL();
+    RAISE;
+END;
+/</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Linux 上复制内容为 <code>beta</code>、<code>gamma</code> 两行，各自带 LF，总计 11 字节：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">NOTICE:  copy: exists=t, bytes=11
+NOTICE:  renamed: exists=t, bytes=11
+NOTICE:  removed: exists=f, length_null=t, block_null=t</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="utf8-文件读写"><a class="anchor" href="#utf8-文件读写"></a>4.6. UTF8 文件读写</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    f UTL_FILE.FILE_TYPE;
+    line TEXT;
+BEGIN
+    f := UTL_FILE.FOPEN_NCHAR('utl_file_demo', 'utf8.txt', 'W');
+    UTL_FILE.PUT_LINE_NCHAR(f, '你好，IvorySQL');
+    UTL_FILE.FCLOSE(f);
+
+    f := UTL_FILE.FOPEN_NCHAR('utl_file_demo', 'utf8.txt', 'R');
+    UTL_FILE.GET_LINE_NCHAR(f, line);
+    RAISE NOTICE 'text=%, bytes=%', line, octet_length(line);
+    UTL_FILE.FCLOSE(f);
+    UTL_FILE.FREMOVE('utl_file_demo', 'utf8.txt');
+EXCEPTION WHEN OTHERS THEN
+    UTL_FILE.FCLOSE_ALL();
+    RAISE;
+END;
+/</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>在 UTF8 数据库中输出：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">NOTICE:  text=你好，IvorySQL, bytes=17</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="写入-bytea"><a class="anchor" href="#写入-bytea"></a>4.7. 写入 BYTEA</h3>
+<div class="paragraph">
+<p>本例写入的五个字节为 <code>41 42 0a 43 44</code>，即 <code>AB</code>、LF、<code>CD</code>，最后没有换行。因为内容是有效文本，所以可用 <code>GET_LINE</code> 验证；一般二进制内容不应通过文本接口读取。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    f UTL_FILE.FILE_TYPE;
+    line TEXT;
+BEGIN
+    f := UTL_FILE.FOPEN('utl_file_demo', 'raw.dat', 'W');
+    UTL_FILE.PUT_RAW(f, decode('41420a4344', 'hex'), TRUE);
+    UTL_FILE.FCLOSE(f);
+
+    f := UTL_FILE.FOPEN('utl_file_demo', 'raw.dat', 'R');
+    UTL_FILE.GET_LINE(f, line);
+    RAISE NOTICE 'first=%', line;
+    UTL_FILE.GET_LINE(f, line);
+    RAISE NOTICE 'last=%', line;
+    BEGIN
+        UTL_FILE.GET_LINE(f, line);
+    EXCEPTION WHEN NO_DATA_FOUND THEN
+        RAISE NOTICE 'EOF';
+    END;
+    UTL_FILE.FCLOSE(f);
+    UTL_FILE.FREMOVE('utl_file_demo', 'raw.dat');
+EXCEPTION WHEN OTHERS THEN
+    UTL_FILE.FCLOSE_ALL();
+    RAISE;
+END;
+/</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">NOTICE:  first=AB
+NOTICE:  last=CD
+NOTICE:  EOF</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="捕获定位参数错误"><a class="anchor" href="#捕获定位参数错误"></a>4.8. 捕获定位参数错误</h3>
+<div class="paragraph">
+<p><code>INVALID_OFFSET</code> 是错误消息，不是包中声明的异常变量。用 <code>WHEN OTHERS</code> 捕获后，可检查 <code>SQLSTATE</code> 和 <code>SQLERRM</code>；不符合预期的错误应重新抛出。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    f UTL_FILE.FILE_TYPE;
+BEGIN
+    f := UTL_FILE.FOPEN('utl_file_demo', 'offset.txt', 'W');
+    UTL_FILE.PUT(f, 'abc');
+    UTL_FILE.FCLOSE(f);
+    f := UTL_FILE.FOPEN('utl_file_demo', 'offset.txt', 'R');
+    BEGIN
+        UTL_FILE.FSEEK(f);
+    EXCEPTION WHEN OTHERS THEN
+        IF SQLSTATE &lt;&gt; 'P0001' OR SQLERRM &lt;&gt; 'INVALID_OFFSET' THEN
+            RAISE;
+        END IF;
+        RAISE NOTICE 'error=%, pos=%', SQLERRM, UTL_FILE.FGETPOS(f);
+    END;
+    UTL_FILE.FCLOSE(f);
+    UTL_FILE.FREMOVE('utl_file_demo', 'offset.txt');
+EXCEPTION WHEN OTHERS THEN
+    UTL_FILE.FCLOSE_ALL();
+    RAISE;
+END;
+/</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">NOTICE:  error=INVALID_OFFSET, pos=0</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="提交回滚与文件内容"><a class="anchor" href="#提交回滚与文件内容"></a>4.9. 提交、回滚与文件内容</h3>
+<div class="paragraph">
+<p>句柄可以跨事务提交继续使用。顶层事务回滚或因未处理错误而中止时，资源清理回调会关闭当前会话全部打开的文件；在内部异常块捕获错误所引起的子事务回滚，不会触发这种全部关闭。正常后端退出也注册了文件清理回调，但不能将其视为进程崩溃时的持久化保证。</p>
+</div>
+<div class="paragraph">
+<p>文件操作不参与数据库事务回滚。关闭流可能将此前的缓冲写入提交给操作系统，因此 <code>ROLLBACK</code> 不会撤销已经写入的内容、恢复被截断的文件，或撤销删除及重命名。</p>
+</div>
+<div class="paragraph">
+<p>以下匿名块应直接在自动提交的顶层会话执行，不要用显式事务包裹，也不要给执行 <code>COMMIT</code>/<code>ROLLBACK</code> 的块加异常处理区。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    f UTL_FILE.FILE_TYPE;
+    line TEXT;
+BEGIN
+    f := UTL_FILE.FOPEN('utl_file_demo', 'transaction.txt', 'W');
+    UTL_FILE.PUT_LINE(f, 'kept');
+    COMMIT;
+    RAISE NOTICE 'after commit: open=%', UTL_FILE.IS_OPEN(f);
+    ROLLBACK;
+    RAISE NOTICE 'after rollback: open=%', UTL_FILE.IS_OPEN(f);
+
+    f := UTL_FILE.FOPEN('utl_file_demo', 'transaction.txt', 'R');
+    UTL_FILE.GET_LINE(f, line);
+    RAISE NOTICE 'content=%', line;
+    UTL_FILE.FCLOSE(f);
+    UTL_FILE.FREMOVE('utl_file_demo', 'transaction.txt');
+END;
+/</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">NOTICE:  after commit: open=t
+NOTICE:  after rollback: open=f
+NOTICE:  content=kept</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="清理目录登记"><a class="anchor" href="#清理目录登记"></a>4.10. 清理目录登记</h3>
+<div class="paragraph">
+<p>完成以上示例后，删除本节创建的登记。示例文件已由各自代码删除；若执行中断，先关闭文件，再检查独立示例目录中的残留文件。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DELETE FROM sys.utl_file_directory
+WHERE dirname = 'utl_file_demo'
+  AND dir = '/tmp/ivorysql_utl_file_demo';</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>确认目录为空后，可在服务器上移除目录：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">rmdir /tmp/ivorysql_utl_file_demo</code></pre>
+</div>
+</div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="异常"><a class="anchor" href="#异常"></a>4. 异常</h2>
+<h2 id="错误与兼容性边界"><a class="anchor" href="#错误与兼容性边界"></a>5. 错误与兼容性边界</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p><code>UTL_FILE</code> 抛出 Oracle 风格的异常，可用 <code>WHEN OTHERS</code> 捕获并通过 <code>SQLERRM</code> 查看。异常集合遵循 Oracle 的 <strong>UTL_FILE Exceptions</strong> 表：</p>
+<p>当前 C 实现使用以下错误消息。除 <code>NO_DATA_FOUND</code> 外，下表中的大写名称均通过通用 <code>raise_exception</code> SQLSTATE <code>P0001</code> 报出，不代表存在同名的包异常声明。</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 37.5%;">
-<col style="width: 62.5%;">
+<col style="width: 25%;">
+<col style="width: 16.6666%;">
+<col style="width: 58.3334%;">
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-left valign-top">异常</th>
-<th class="tableblock halign-left valign-top">说明</th>
+<th class="tableblock halign-left valign-top">错误消息或条件</th>
+<th class="tableblock halign-left valign-top">SQLSTATE</th>
+<th class="tableblock halign-left valign-top">典型触发原因</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_PATH</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">文件位置无效</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P0001</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">完整路径不在登记目录范围内，或操作系统返回文件不存在、无访问权限、路径组件不是目录等错误。</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_MODE</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FOPEN</code> 的 <code>open_mode</code> 参数无效</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_FILEHANDLE</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">文件句柄无效</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_OPERATION</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">文件无法按要求打开或操作，例如对以 <code>W</code>/<code>A</code> 模式打开的句柄执行读取</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>READ_ERROR</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">目标缓冲区过小，或读取过程中发生操作系统错误</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WRITE_ERROR</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">写入过程中发生操作系统错误；<code>FRENAME</code> 发现目标文件已存在且 <code>overwrite</code> 为 <code>FALSE</code> 时同样报此异常</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INTERNAL_ERROR</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">未指定的 PL/iSQL 错误</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CHARSETMISMATCH</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">文件用 <code>FOPEN_NCHAR</code> 打开，但后续 I/O 使用了 <code>PUTF</code>、<code>GET_LINE</code> 等非 NCHAR 函数</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FILE_OPEN</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">因文件处于打开状态导致请求的操作失败</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P0001</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">打开模式不是允许的单字符模式，例如 <code>rb</code>。</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_MAXLINESIZE</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FOPEN()</code> 的 <code>max_linesize</code> 取值无效，应在 1 到 32767 之间</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P0001</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>max_linesize</code> 或非空的 <code>GET_LINE.len</code> 不在 1～32767 范围内。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_FILENAME</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>filename</code> 参数无效</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_FILEHANDLE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P0001</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">句柄不在当前会话的有效槽位中，例如关闭后再次读取。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ACCESS_DENIED</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">访问文件位置的权限被拒绝</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_OPERATION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P0001</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">对只写句柄读取、对只读句柄写入，或其他未映射为路径错误的操作系统失败。</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_OFFSET</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">触发原因：<code>absolute_offset &lt; 0</code>，或偏移导致定位越过文件末尾</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P0001</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">两个定位偏移均为空，或目标偏移越界。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DELETE_FAILED</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">请求的文件删除操作失败</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>READ_ERROR</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P0001</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">底层读取失败且未被映射为 <code>INVALID_OPERATION</code>；不能简单解释为文本行超过长度上限。</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RENAME_FAILED</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">请求的文件重命名操作失败</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NO_DATA_FOUND</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">预定义异常；见下文文件末尾行为说明</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WRITE_ERROR</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P0001</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">底层写入、刷新或关闭失败；或禁止覆盖时重命名目标已经存在。</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>VALUE_ERROR</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">预定义异常；写入数据超过 <code>max_linesize</code> 时抛出</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P0001</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">单次受检查的文本写入超出长度预算，附带 <code>buffer is too short</code>。不要假定它能由预定义的 <code>WHEN VALUE_ERROR</code> 捕获。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NO_DATA_FOUND</code> / <code>no data found</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P0002</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">读取时因 EOF 未获得任何字符；可以用 <code>WHEN NO_DATA_FOUND</code> 捕获。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>null value not allowed</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>22004</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">必需参数为 <code>NULL</code>，例如显式传入空的 <code>max_linesize</code> 或写入缓冲区。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>program limit exceeded</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>54000</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">尝试获得第 51 个同时打开的文件句柄。</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p><code>UTL_FILE</code> 的过程也可能抛出其他预定义 PL/iSQL 异常。</p>
+<p>还可能出现 <code>22023</code> 参数错误（例如 <code>FCOPY</code> 的非正行号）、字符集转换或校验错误，以及数据库对象权限错误。诊断时应同时查看 <code>SQLSTATE</code>、<code>SQLERRM</code> 和服务器返回的 <code>DETAIL</code>。</p>
 </div>
 <div class="paragraph">
-<p>文件末尾行为：Oracle 中 <code>GET_LINE</code> 读过文件末尾时抛出 <code>NO_DATA_FOUND</code>；IvorySQL 改为以 <code>LOG</code> 级别记录（<code>no data found</code>）并返回 <code>NULL</code>，因此 <code>WHILE line IS NOT NULL</code> 循环写法可以直接使用：</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
-    f    sys.ora_utl_file_file_type;
-    line TEXT;
-BEGIN
-    f := UTL_FILE.FOPEN('data_directory', 'regress.txt', 'R');
-    UTL_FILE.GET_LINE(f, line);
-    WHILE line IS NOT NULL LOOP
-        RAISE NOTICE '&gt;&gt;%&lt;&lt;', line;
-        UTL_FILE.GET_LINE(f, line);
-    END LOOP;
-    UTL_FILE.FCLOSE(f);
-END;
-/</code></pre>
-</div>
+<p>当前包没有声明 Oracle 文档中常见的 <code>ACCESS_DENIED</code>、<code>DELETE_FAILED</code>、<code>RENAME_FAILED</code>、<code>FILE_OPEN</code>、<code>CHARSETMISMATCH</code>、<code>INVALID_FILENAME</code>、<code>INTERNAL_ERROR</code> 等专用异常，不能将它们列为已实现的包异常集合。删除或重命名失败一般按底层错误映射为 <code>INVALID_PATH</code> 或 <code>INVALID_OPERATION</code>。</p>
 </div>
 <div class="paragraph">
-<p>错误处理示例：</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
-    f sys.ora_utl_file_file_type;
-BEGIN
-    -- 'wrong_directory' 未注册，报 INVALID_PATH
-    f := UTL_FILE.FOPEN('wrong_directory', 'regress.txt', 'A', 1024);
-END;
-/</code></pre>
-</div>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">ERROR:  INVALID_PATH
-DETAIL:  File location is invalid.
-HINT:  locality is not found in sys.utl_file_directory table</code></pre>
-</div>
+<p>尚未提供的公开子程序包括 <code>GET_RAW</code>、<code>PUT_NCHAR</code>、<code>PUTF_NCHAR</code>；也未提供字节打开模式。迁移代码时，还应重点复核目录授权、单次与累计长度、NCHAR 混用、关闭后的句柄状态以及文件操作不随事务回滚等行为。</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="与-oracle-的差异"><a class="anchor" href="#与-oracle-的差异"></a>5. 与 Oracle 的差异</h2>
+<h2 id="核验依据"><a class="anchor" href="#核验依据"></a>6. 核验依据</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>与 Oracle 的主要差异如下：</p>
+<p>本次核验日期为 2026-12-03。实际实例报告版本为 <code>PostgreSQL 19.0 (IvorySQL 6.0)</code>，安装的 <code>ivorysql_ora</code> 扩展版本为 <code>1.1</code>。以上全部可执行 SQL 示例均从本文提取，在该实例的 Oracle 兼容端口以 <code>ON_ERROR_STOP</code> 执行，并核对所列输出。</p>
 </div>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 66.6667%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">方面</th>
-<th class="tableblock halign-left valign-top">IvorySQL 行为</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">目录对象</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">使用 <code>sys.utl_file_directory</code> 表替代 Oracle 的 <code>CREATE DIRECTORY</code>/<code>ALL_DIRECTORIES</code>；同时接受位于已注册目录之下的原始路径</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">文件末尾</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GET_LINE</code> 读到 EOF 返回 <code>NULL</code>；Oracle 抛出 <code>NO_DATA_FOUND</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">字节模式</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">不支持 <code>rb</code>/<code>wb</code>/<code>ab</code> 打开模式，传入报 <code>INVALID_MODE</code>。句柄类型中保留 <code>byte_mode</code> 字段供将来使用</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">缺失的子程序</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GET_RAW</code>、<code>PUT_NCHAR</code>、<code>PUTF_NCHAR</code> 尚未实现</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FSEEK</code> 两个偏移均为 <code>NULL</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">重置文件位置为 0；Oracle 抛出 <code>INVALID_OFFSET</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUTF</code> 格式串</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">支持 <code>%%</code> 表示字面量 <code>%</code>（IvorySQL 扩展）；没有对应参数的 <code>%s</code> 替换为空字符串，与 Oracle 一致</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FCLOSE_ALL</code> 与 <code>IS_OPEN</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FCLOSE_ALL</code> 之后 <code>IS_OPEN</code> 在 IvorySQL 中返回 <code>FALSE</code>；Oracle 对未改动的句柄仍返回 <code>TRUE</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">异常集合</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">实现中未专门识别的异常（<code>ACCESS_DENIED</code>、<code>DELETE_FAILED</code>、<code>RENAME_FAILED</code>、<code>FILE_OPEN</code>、<code>CHARSETMISMATCH</code>、<code>INVALID_FILENAME</code>、<code>INTERNAL_ERROR</code>）会以最接近的 Oracle 异常抛出，通常是 <code>INVALID_PATH</code>/<code>INVALID_OPERATION</code>/<code>READ_ERROR</code>/<code>WRITE_ERROR</code>，<code>DETAIL</code> 中带操作系统错误文本</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">文件属主</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">UNIX 上 <code>FOPEN</code> 创建的文件属主为数据库服务器运行用户，与 Oracle 一致；权限按 <code>utl_file.umask</code> 掩码设置</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="sect1">
-<h2 id="事务与会话生命周期"><a class="anchor" href="#事务与会话生命周期"></a>6. 事务与会话生命周期</h2>
-<div class="sectionbody">
 <div class="paragraph">
-<p>文件句柄在 <code>COMMIT</code> 后仍然有效；事务回滚或会话结束时自动关闭，避免缓冲数据静默丢失：</p>
+<p>对应源码位于：</p>
 </div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">BEGIN
-    f := UTL_FILE.FOPEN('data_directory','regress.txt','A',1024);
-    RAISE NOTICE 'is_open = %', UTL_FILE.IS_OPEN(f);   -- t
-    COMMIT;
-    RAISE NOTICE 'is_open = %', UTL_FILE.IS_OPEN(f);   -- t
-    ROLLBACK;
-    RAISE NOTICE 'is_open = %', UTL_FILE.IS_OPEN(f);   -- f
-END;
-/</code></pre>
+<div class="ulist">
+<ul>
+<li>
+<p><code>contrib/ivorysql_ora/src/builtin_packages/utl_file/utl_file&#8212;&#8203;1.0.sql</code>：包类型、公开签名、默认值、包装过程及目录表初始权限。</p>
+</li>
+<li>
+<p><code>contrib/ivorysql_ora/src/builtin_packages/utl_file/utl_file.c</code>：路径检查、文件槽位、读写与定位、错误映射和资源清理。</p>
+</li>
+<li>
+<p><code>contrib/ivorysql_ora/src/ivorysql_ora.c</code>：<code>utl_file.umask</code> 配置注册。</p>
+</li>
+<li>
+<p><code>contrib/ivorysql_ora/sql/utl_file.sql</code>、<code>contrib/ivorysql_ora/sql/utl_file_putf.sql</code>：现有回归用例，作为核对线索；本文示例另外在运行实例上执行验证。</p>
+</li>
+</ul>
 </div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="实现说明"><a class="anchor" href="#实现说明"></a>7. 实现说明</h2>
-<div class="sectionbody">
 <div class="paragraph">
-<p>安全模型、句柄管理与内部实现见 <a href="../compatibility_features_design/utl_file_impl.html" class="xref page">UTL_FILE 实现设计</a>。</p>
+<p>除正文示例外，还验证了子目录访问、同级目录与越界路径拒绝、空文件 EOF、无效模式、显式 <code>NULL</code> 参数、长度上下界、多字节字符截断、普通/NCHAR 接口混用、定位边界、只读/只写句柄误用、重复关闭、50 个句柄上限及 <code>PUT_RAW</code> 的长度行为。</p>
 </div>
 </div>
 </div>

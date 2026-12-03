@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DBMS_SCHEDULER Implementation :: IvorySQL Document Site</title>
+    <link rel="canonical" href="https://docs.ivorysql.org/ivorysql-doc/v6.0/compatibility_features_design/dbms_scheduler_impl.html">
+    <link rel="prev" href="dbms_utility_impl.html">
+    <link rel="next" href="dbms_transaction_impl.html">
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://docs.ivorysql.org">IvorySQL Document Site</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://www.ivorysql.org/">Home</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="ivorysql-doc" data-version="v6.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../welcome.html">IvorySQL</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../about_ivorysql.html">About</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../welcome.html">Welcome</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../release_notes.html">Release</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Get Started</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/quick_start.html">Quick Start</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Deploy</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation_guide.html">Installation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cluster_setup.html">Cluster</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Oracle Compatibility</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_case_conversion.html">Case conversion</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_like_operator.html">LIKE operator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/anonymous_block.html">anonymous block</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_function_procedure.html">functions and stored procedures</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/builtin_types_functions.html">Built-in data types and built-in functions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/port_ip.html">ports and IP</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/xml_functions.html">XML Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/sequence.html">sequence</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/package.html">Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/invisible_column.html">Invisible Columns</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_rowid.html">RowID Column</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_out_parameter.html">OUT Parameter</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_type_rowtype.html">%Type &amp; %Rowtype</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_nls_parameter.html">NLS Parameters</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_force_view.html">Force View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_nested_function.html">Nested Subfunctions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_sys_guid.html">sys_guid Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_empty_string_to_null.html">Empty String to NULL</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_call_into.html">CALL INTO</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_read_only_view.html">Read Only View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/with_function_procedure.html">WITH FUNCTION/PROCEDURE</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_create_index_online.html">ONLINE Parameter for CREATE INDEX</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_stragg.html">STRAGG function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_alter_index_unusable.html">Alter Index Unusable</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbtimezone.html">dbtimezone</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_user_defined_exception.html">User-defined Exception</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR Loop Implicit Record Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_autonomous_transaction.html">Autonomous Transaction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_rownum_pseudocolumn.html">ROWNUM Pseudocolumn</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_identifier_hash_support.html">Identifier Hash Character Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_alter_index_rebuild.html">ALTER INDEX REBUILD</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_reset_package_api.html">Reset Package API</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_type_is_record.html">TYPE IS RECORD Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/to_number_scientific_notation.html">TO_NUMBER Scientific Notation Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_modify_column_compatibility.html">MODIFY Column Compatibility</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dynamic_performance_view.html">Dynamic Performance View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_all_tab_columns_view.html">ALL_TAB_COLUMNS View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_raw.html">UTL_RAW Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_url.html">UTL_URL Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_file.html">UTL_FILE Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_match.html">UTL_MATCH Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/utl_encode.html">UTL_ENCODE Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_lock.html">DBMS_LOCK Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_output.html">DBMS_OUTPUT Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/dbms_random.html">DBMS_RANDOM Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_utility.html">DBMS_UTILITY Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_scheduler.html">DBMS_SCHEDULER Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_transaction.html">DBMS_TRANSACTION Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_ascii_function.html">ASCII Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_listagg_function.html">LISTAGG Aggregate Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#oracle_compatibility/compat_rawtohex_function.adoc">RAWTOHEX Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/nanvl.html">NANVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_lnnvl_function.html">LNNVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_lengthc_function.html">LENGTHC Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">TO_BINARY_FLOAT Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">TO_BINARY_DOUBLE Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_create_type_as_object.html">TYPE AS OBJECT</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Real-time Query Analytics</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../realtime_query.html">Quick Start</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">ivy_duckdb</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../htap/ivy_duckdb/user_guide.html">Use Cases and User Guide</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../htap/ivy_duckdb/design.html">Technical Design</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">ivy_mooncake</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../htap/ivy_mooncake/user_guide.html">Use Cases and User Guide</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../htap/ivy_mooncake/design.html">Technical Design</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Containerization and Cloud Service</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Containerization</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/k8s_deployment.html">K8S deployment</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/operator_deployment.html">Operator deployment</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/docker_podman_deployment.html">Docker &amp; Podman deployment</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/docker_swarm_compose_deployment.html">Docker Swarm &amp; Docker Compose deployment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Cloud Service Platform</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../cloud_platform/ivorysql_cloud_installation.html">IvorySQL Cloud Installation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../cloud_platform/ivorysql_cloud_usage.html">IvorySQL Cloud Usage</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL Ecosystem</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cpu_os_adaptation/cpu_architecture_adaptation.html">CPU Architecture Adaption</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cpu_os_adaptation/os_architecture_adaptation.html">Operating System Adaption</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Eco Component Adaption</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/ecosystem_overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/postgis.html">postgis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgddl.html">pgddl(DDL Extractor)</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_cron.html">pg_cron</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgsql_http.html">pgsql-http</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/plpgsql_check.html">plpgsql_check</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgroonga.html">pgroonga</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgaudit.html">pgaudit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgrouting.html">pgrouting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/system_stats.html">system_stats</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/wal2json.html">wal2json</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_stat_monitor.html">pg_stat_monitor</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_partman.html">pg_partman</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgbouncer.html">pgbouncer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/age.html">age</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_curl.html">pg_curl</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_textsearch.html">pg_textsearch</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_hint_plan.html">pg_hint_plan</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/redis_fdw.html">redis_fdw</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_show_plans.html">pg_show_plans</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_bigm.html">pg_bigm</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_profile.html">pg_profile</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_repack.html">pg_repack</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgdog.html">PgDog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_readonly.html">pg_readonly</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/zhparser.html">zhparser</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgbackrest.html">pgBackRest</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/set_user.html">set_user</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_jieba.html">pg_jieba</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_track_settings.html">pg_track_settings</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Monitor and O&amp;M</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/daily_monitoring.html">Monitoring</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/daily_maintenance.html">Maintenance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operation_guide.html">Operation Management</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data Migration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../migration_guide.html">Migration</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL Developers</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/contribution_guide.html">Contribution Guide</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../developer_guide.html">Developer</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL Architecture Design</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Query Processing</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/dual_parser.html">Dual Parser</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Compatibility Framework</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/framework_design.html">Ivorysql frame design</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/guc_framework.html">GUC Framework</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/dual_mode_design.html">Dual-mode design</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/initdb_process.html">initdb Process</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Compatibility Features</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="like_operator.html">like</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="rowid.html">RowID</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="out_parameter.html">OUT Parameter</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="type_rowtype.html">%Type &amp; %Rowtype</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="nls_parameter.html">NLS Parameters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="function_procedure.html">Function and stored procedure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="nested_function.html">Nested Subfunctions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="force_view.html">Force View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="case_conversion.html">Case Conversion</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sys_guid_function.html">sys_guid Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="empty_string_to_null.html">Empty String to NULL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="call_into.html">CALL INTO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="read_only_view.html">Read Only View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="with_function_procedure_impl.html">WITH FUNCTION/PROCEDURE</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="create_index_online.html">ONLINE Parameter for CREATE INDEX</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="alter_index_unusable_impl.html">Alter Index Unusable</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="user_defined_exception.html">User-defined Exception</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR Loop Implicit Record Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="autonomous_transaction_impl.html">Autonomous Transaction</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="rownum_pseudocolumn_impl.html">ROWNUM Pseudocolumn</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="identifier_hash_support_impl.html">Identifier Hash Character Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="alter_index_rebuild_impl.html">ALTER INDEX REBUILD</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="reset_package_api_impl.html">Reset Package API</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="type_is_record_impl.html">TYPE IS RECORD Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/to_number_scientific_notation.html">TO_NUMBER Scientific Notation Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="modify_column_compatibility_impl.html">MODIFY Column Compatibility</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dynamic_performance_view_impl.html">Dynamic Performance View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="all_tab_columns_view_impl.html">ALL_TAB_COLUMNS View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_raw_impl.html">UTL_RAW Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#compatibility_features_design/utl_url_impl.adoc">UTL_URL Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_file_impl.html">UTL_FILE Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_match_impl.html">UTL_MATCH Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_encode.html">UTL_ENCODE Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_lock_impl.html">DBMS_LOCK Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_output_impl.html">DBMS_OUTPUT Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_random.html">DBMS_RANDOM Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_utility_impl.html">DBMS_UTILITY Package</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="dbms_scheduler_impl.html">DBMS_SCHEDULER Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_transaction_impl.html">DBMS_TRANSACTION Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="create_type_as_object.html">TYPE AS OBJECT</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Built-in Functions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/sys_context.html">sys_context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/userenv.html">userenv</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/rawtohex.html">rawtohex</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/stragg.html">stragg</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/dbtimezone_impl.html">dbtimezone</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/vsize.html">vsize</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#compatibility_features_design/ascii_function_impl.adoc">ASCII Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="listagg_function_impl.html">LISTAGG Aggregate Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#compatibility_features_design/rawtohex_function_impl.adoc">RAWTOHEX Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/nanvl.html">NANVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lnnvl_function_impl.html">LNNVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lengthc_function_impl.html">LENGTHC Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">TO_BINARY_FLOAT Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">TO_BINARY_DOUBLE Function</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../gb18030.html">GB18030 Character Set</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Reference</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools_reference.html">Tool Reference</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/asciidoc_syntax_reference.html">asciidoc grammar quick reference</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">FAQ</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/faq.html">FAQ</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">IvorySQL</span>
+    <span class="version">v6.0</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../../master/welcome.html">IvorySQL</a>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../master/welcome.html">master</a>
+        </li>
+        <li class="version is-current">
+          <a href="../welcome.html">v6.0</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.6/welcome.html">v5.6</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.4/welcome.html">v5.4</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.3/welcome.html">v5.3</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.1/welcome.html">v5.1</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.0/v5.0/welcome.html">v5.0</a>
+        </li>
+        <li class="version">
+          <a href="../../v4.6/v4.6/welcome.html">v4.6</a>
+        </li>
+        <li class="version">
+          <a href="../../v1.23/v1.23/welcome.html">v1.23</a>
+        </li>
+        <li class="version">
+          <a href="../../v1.22/v1.22/welcome.html">v1.22</a>
+        </li>
+        <li class="version">
+          <a href="../../v1.17/v1.17/welcome.html">v1.17</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../welcome.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../welcome.html">IvorySQL</a></li>
+    <li>IvorySQL Architecture Design</li>
+    <li>Compatibility Features</li>
+    <li><a href="dbms_scheduler_impl.html">DBMS_SCHEDULER Package</a></li>
+  </ul>
+</nav>
+  <div class="page-versions">
+  <button class="version-menu-toggle" title="switch to Chinese">EN</button>
+  <div class="version-menu">
+    <a class="version is-current" href="">EN</a>
+    <a class="version" href="../../../../cn/ivorysql-doc/v6.0/compatibility_features_design/dbms_scheduler_impl.html">CN</a>
+  </div>
+  </div>
+  <div class="edit-this-page"><a href="https://github.com/IvorySQL/ivorysql_docs/edit/v6.0/EN/modules/ROOT/pages/compatibility_features_design/dbms_scheduler_impl.adoc">Edit this Page</a></div>
+  </div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">DBMS_SCHEDULER Implementation</h1>
+<div class="sect1">
+<h2 id="purpose"><a class="anchor" href="#purpose"></a>1. Purpose</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>DBMS_SCHEDULER</code> package in <code>ivorysql_ora</code> manages jobs, evaluates calendars, and executes jobs synchronously or on a background schedule. For configuration and examples, see <a href="../oracle_compatibility/compat_dbms_scheduler.html" class="xref page">DBMS_SCHEDULER Package</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="implementation"><a class="anchor" href="#implementation"></a>2. Implementation</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="metadata-design"><a class="anchor" href="#metadata-design"></a>2.1. Metadata Design</h3>
+<div class="paragraph">
+<p>PL/iSQL package procedures call the <code>sys.ora_dbms_scheduler_*</code> C functions, which use SPI to access the current database&#8217;s <code>sys</code> schema. Jobs, programs, and schedules each use an owner and object name as their primary key and share a namespace per owner. Unquoted object names are converted to uppercase.</p>
+</div>
+<div class="paragraph">
+<p>Column types are shown as stored in an Oracle-compatible instance. The installation SQL declares time-zone-aware columns as <code>timestamptz</code>, which maps to <code>oratimestamptz</code> in this mode.</p>
+</div>
+<div class="paragraph">
+<p>The package checks object ownership and manages job references to programs and schedules. Forcing the drop of a referenced program or schedule disables dependent jobs. The base tables grant no access to <code>PUBLIC</code>. Query the dictionary views listed in the usage guide.</p>
+</div>
+<div class="sect3">
+<h4 id="scheduler_jobs"><a class="anchor" href="#scheduler_jobs"></a>2.1.1. <code>scheduler_jobs</code></h4>
+<div class="paragraph">
+<p>Stores inline jobs and jobs that reference a named program and schedule. A table constraint requires exactly one of these forms. A unique index covers <code>job_id</code>, and a partial index on <code>next_run_date</code> covers enabled jobs.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Column</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job_owner</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Owning role. Together with <code>job_name</code>, forms the primary key.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job_name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Job name.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job_id</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bigint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unique job identifier generated by <code>scheduler_job_id_seq</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job_type</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inline job type, either <code>PLSQL_BLOCK</code> or <code>STORED_PROCEDURE</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job_action</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Executable text or stored procedure name for an inline job.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>number_of_arguments</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>integer</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inline job argument count, from 0 to 255, defaulting to 0. Named-program jobs use the program&#8217;s count.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>program_owner</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Owning role of the referenced program.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>program_name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the referenced program.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schedule_owner</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Owning role of the referenced schedule.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schedule_name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the referenced schedule.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>start_date</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oratimestamptz</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Start time for an inline job.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>repeat_interval</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Repeat rule for an inline job.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>end_date</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oratimestamptz</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">End time for an inline job.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>next_run_date</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oratimestamptz</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Next scheduled run time.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job_class</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Job class argument stored for Oracle compatibility.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>auto_drop</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Automatic deletion flag stored for Oracle compatibility. Defaults to <code>TRUE</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>comments</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Job comments.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the job participates in background scheduling. Defaults to <code>FALSE</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>state</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Job state. Allowed values are <code>DISABLED</code>, <code>SCHEDULED</code>, <code>RUNNING</code>, <code>SUCCEEDED</code>, <code>FAILED</code>, and <code>COMPLETED</code>. Defaults to <code>DISABLED</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>run_count</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bigint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Run count, initially zero.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>failure_count</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bigint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Failure count used to enforce the consecutive-failure limit for background jobs. Initially zero.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>last_start_date</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oratimestamptz</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Start time of the latest run recorded in the job statistics.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>last_end_date</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oratimestamptz</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">End time of the latest run recorded in the job statistics.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="scheduler_programs"><a class="anchor" href="#scheduler_programs"></a>2.1.2. <code>scheduler_programs</code></h4>
+<div class="paragraph">
+<p>Stores actions that multiple jobs can reference.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Column</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>program_owner</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Owning role. Together with <code>program_name</code>, forms the primary key.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>program_name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Program name.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>program_type</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Program type, either <code>PLSQL_BLOCK</code> or <code>STORED_PROCEDURE</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>program_action</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Executable text or stored procedure name.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>number_of_arguments</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>integer</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Program argument count, from 0 to 255, defaulting to 0.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether jobs can execute the program. Defaults to <code>FALSE</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>comments</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Program comments.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="scheduler_program_args"><a class="anchor" href="#scheduler_program_args"></a>2.1.3. <code>scheduler_program_args</code></h4>
+<div class="paragraph">
+<p>Stores program argument definitions. The primary key combines program owner, program name, and argument position. Deleting a program cascades to its arguments. A unique index covers non-null argument names within each program.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Column</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>program_owner</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Owning role of the associated program.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>program_name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the associated program.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>argument_position</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>integer</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One-based argument position. The table allows positions 1–255, and the package also checks the program&#8217;s declared argument count.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>argument_name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional argument name.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>argument_type</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Declared SQL type name of the argument.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>default_value</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Text representation of the argument&#8217;s default value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>has_default</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether a default was specified. Defaults to <code>FALSE</code> and distinguishes an omitted default from an explicit <code>NULL</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>out_argument</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output argument flag. Defaults to <code>FALSE</code>. The package accepts input arguments only.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="scheduler_schedules"><a class="anchor" href="#scheduler_schedules"></a>2.1.4. <code>scheduler_schedules</code></h4>
+<div class="paragraph">
+<p>Stores timing and recurrence rules that multiple jobs can reference.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Column</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schedule_owner</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Owning role. Together with <code>schedule_name</code>, forms the primary key.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schedule_name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedule name.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>start_date</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oratimestamptz</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedule start time and calendar anchor.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>repeat_interval</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Calendar expression for recurrence.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>end_date</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oratimestamptz</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Latest run time allowed by the schedule.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>comments</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedule comments.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="scheduler_job_args"><a class="anchor" href="#scheduler_job_args"></a>2.1.5. <code>scheduler_job_args</code></h4>
+<div class="paragraph">
+<p>Stores argument values explicitly set on jobs. The primary key combines job owner, job name, and argument position. Deleting a job cascades to its arguments.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Column</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job_owner</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Owning role of the associated job.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job_name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the associated job.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>argument_position</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>integer</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One-based argument position, from 1 to 255.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>argument_value</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Text representation of the job argument value. May be <code>NULL</code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="scheduler_job_run_details"><a class="anchor" href="#scheduler_job_run_details"></a>2.1.6. <code>scheduler_job_run_details</code></h4>
+<div class="paragraph">
+<p>Stores one record per run and indexes job owner and name. The job identifier has no foreign key constraint, so history remains queryable after job deletion.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Column</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>log_id</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bigint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Log primary key generated by <code>scheduler_log_id_seq</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>log_date</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oratimestamptz</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Log creation time. Defaults to <code>now()</code> and is used to determine retention.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job_owner</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Job owner recorded for the run.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job_name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Job name recorded for the run.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job_id</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bigint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifier of the job associated with the run.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>status</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>r</code> means claimed or running, <code>s</code> succeeded, and <code>f</code> failed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>error_no</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>integer</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integer error code. A successful run records zero, and execution errors generally store PostgreSQL&#8217;s encoded SQLSTATE.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>error_message</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Diagnostic message for a failure or interruption.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>req_start_date</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oratimestamptz</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Requested start time. For a scheduled run, this is the original due time.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>actual_start_date</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oratimestamptz</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Recorded actual start time.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>worker_pid</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>integer</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PID of the process executing the run, exposed as <code>SLAVE_PID</code> in the dictionary views.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>worker_backend_start</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oratimestamptz</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Start time of the executing process. <code>STOP_JOB</code> checks both PID and start time to detect PID reuse.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>run_duration</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pg_catalog.interval</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Elapsed time of the run.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="scheduler-guc-design"><a class="anchor" href="#scheduler-guc-design"></a>2.2. Scheduler GUC Design</h3>
+<div class="paragraph">
+<p>During initialization, <code>ivorysql_ora</code> registers eight scheduler parameters through <code>IvorysqlOraDefineGucs()</code>. <code>PGC_POSTMASTER</code> settings take effect at server startup. <code>PGC_SIGHUP</code> settings can take effect on configuration reload. See the usage guide for defaults and ranges.</p>
+</div>
+<div class="sect3">
+<h4 id="postmaster-and-instance-launcher-parameters"><a class="anchor" href="#postmaster-and-instance-launcher-parameters"></a>2.2.1. Postmaster and Instance Launcher Parameters</h4>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>ivorysql.scheduler</code> (<code>PGC_POSTMASTER</code>)</dt>
+<dd>
+<p>The postmaster uses this setting during preloading to decide whether to register the launcher. A backend enabling a job also reads it to warn if background scheduling is disabled.</p>
+</dd>
+<dt class="hdlist1"><code>ivorysql.scheduler_databases</code> (<code>PGC_SIGHUP</code>)</dt>
+<dd>
+<p>The launcher starts or stops database schedulers based on this list. A backend enabling a job also checks whether the current database is listed.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect3">
+<h4 id="database-scheduler-parameters"><a class="anchor" href="#database-scheduler-parameters"></a>2.2.2. Database Scheduler Parameters</h4>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>ivorysql.scheduler_poll_interval</code> (<code>PGC_SIGHUP</code>)</dt>
+<dd>
+<p>Sets the maximum wait per scheduling cycle. An earlier job or purge deadline can wake the scheduler sooner.</p>
+</dd>
+<dt class="hdlist1"><code>ivorysql.scheduler_max_job_workers</code> (<code>PGC_POSTMASTER</code>)</dt>
+<dd>
+<p>Sets the number of job worker slots per database and caps concurrent dispatches.</p>
+</dd>
+<dt class="hdlist1"><code>ivorysql.scheduler_log_history</code> (<code>PGC_SIGHUP</code>)</dt>
+<dd>
+<p>Sets how many days to retain finished run records. Zero removes all finished records when automatic purging runs.</p>
+</dd>
+<dt class="hdlist1"><code>ivorysql.scheduler_purge_schedule</code> (<code>PGC_SIGHUP</code>)</dt>
+<dd>
+<p>Calculates the next automatic purge time from a calendar expression. An empty string disables automatic purging. The scheduler logs invalid expressions and uses the default schedule.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect3">
+<h4 id="job-worker-parameters"><a class="anchor" href="#job-worker-parameters"></a>2.2.3. Job Worker Parameters</h4>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>ivorysql.scheduler_job_timeout</code> (<code>PGC_SIGHUP</code>)</dt>
+<dd>
+<p>Arms a timeout before the job action starts and cancels execution when it expires. Zero disables the timeout.</p>
+</dd>
+<dt class="hdlist1"><code>ivorysql.scheduler_max_failures</code> (<code>PGC_SIGHUP</code>)</dt>
+<dd>
+<p>Checks the consecutive failure count when updating background job statistics and disables the job at the limit. Zero disables the limit.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="three-tier-background-process-architecture"><a class="anchor" href="#three-tier-background-process-architecture"></a>2.3. Three-Tier Background Process Architecture</h3>
+<div class="paragraph">
+<p>The scheduler uses PostgreSQL background workers. The tree shows which process registers or dispatches the next tier.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Instance launcher      SchedulerLauncherMain
+└─ Database scheduler  SchedulerDatabaseWorkerMain
+   └─ Job worker       SchedulerJobWorkerMain</pre>
+</div>
+</div>
+<div class="sect3">
+<h4 id="instance-launcher"><a class="anchor" href="#instance-launcher"></a>2.3.1. Instance Launcher</h4>
+<div class="paragraph">
+<p>The launcher polls worker status. It does not connect to a database.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>When scheduling is enabled and the server preloads <code>ivorysql_ora</code>, the server registers one launcher to start after recovery.</p>
+</li>
+<li>
+<p>Each cycle, the launcher starts or manages a scheduler for each database in <code>ivorysql.scheduler_databases</code> and stops schedulers for removed databases. It reports schedulers that stop on their own and retries them on configuration reload.</p>
+</li>
+<li>
+<p>It waits for a worker notification, a configuration reload signal, or a timeout of at most 10 seconds before starting the next cycle.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="database-scheduler"><a class="anchor" href="#database-scheduler"></a>2.3.2. Database Scheduler</h4>
+<div class="paragraph">
+<p>One scheduler per database combines polling with event-driven wakeups.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>It connects as the bootstrap superuser, checks that <code>ivorysql_ora</code> is installed, and closes out run records left behind before startup.</p>
+</li>
+<li>
+<p>Each cycle, it purges expired records for finished runs when the purge is due, then reclaims slots from exited job workers and closes out their unfinished run records.</p>
+</li>
+<li>
+<p>If worker slots are available, it selects enabled, due jobs whose state is other than <code>RUNNING</code>, ordered by <code>next_run_date</code>. It updates the next run time, marks the job <code>RUNNING</code>, and inserts a run log entry with status <code>r</code>. After committing, it starts a job worker for the run.</p>
+</li>
+<li>
+<p>Its maximum wait is <code>ivorysql.scheduler_poll_interval</code>, which defaults to 5 seconds. With a slot available, it can wake at the next job deadline. A purge deadline or a wakeup signal can also shorten the wait. A committed <code>ENABLE</code> attempts to wake it sooner.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><code>ivorysql.scheduler_max_job_workers</code> caps concurrency per database. Background runs of the same job never overlap. When a long run spans multiple scheduled times, the missed triggers collapse into one follow-up run.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="job-worker"><a class="anchor" href="#job-worker"></a>2.3.3. Job Worker</h4>
+<div class="paragraph">
+<p>Each dispatch starts one worker. It connects to the target database as the job owner, executes one run in Oracle compatibility mode, and exits without polling.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>In the first transaction, it writes its PID and start time to the run log and loads the job definition and arguments.</p>
+</li>
+<li>
+<p>In the second transaction, it executes the job action through SPI, with a timeout if <code>ivorysql.scheduler_job_timeout</code> is positive. It commits a successful run or rolls back a failed one.</p>
+</li>
+<li>
+<p>In a separate transaction, it records the outcome and updates job statistics, then exits.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="related-files-and-tests"><a class="anchor" href="#related-files-and-tests"></a>3. Related Files and Tests</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Paths are relative to <code>contrib/ivorysql_ora/</code>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">File</th>
+<th class="tableblock halign-left valign-top">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/builtin_packages/dbms_scheduler/dbms_scheduler&#8212;&#8203;1.0.sql</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Package specification and body, metadata tables, and dictionary views.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/builtin_packages/dbms_scheduler/dbms_scheduler.c</code> and <code>scheduler_calendar.c</code> in the same directory</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C implementation of the package procedures, calendar parsing, and next-run calculation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/builtin_packages/dbms_scheduler/scheduler_launcher.c</code> and <code>scheduler_worker.c</code> in the same directory</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Launcher, per-database schedulers, and job workers.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/guc/guc.c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scheduler parameter definitions, defaults, and configuration contexts.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sql/dbms_scheduler.sql</code>, <code>expected/dbms_scheduler.out</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SQL regression tests and expected results for interfaces, calendars, synchronous runs, ownership checks, and log purging.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>t/001_dbms_scheduler.pl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Background scheduling TAP coverage for repeats, overlap prevention, timeouts, job cancellation, restart recovery, and automatic purging.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="dbms_utility_impl.html">DBMS_UTILITY Package</a></span>
+  <span class="next"><a href="dbms_transaction_impl.html">DBMS_TRANSACTION Package</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

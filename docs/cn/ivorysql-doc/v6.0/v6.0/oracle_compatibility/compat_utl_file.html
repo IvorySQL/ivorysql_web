@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>UTL_FILE 包 :: IvorySQL文档中心</title>
+    <link rel="canonical" href="https://docs.ivorysql.org/ivorysql-doc/v6.0/v6.0/oracle_compatibility/compat_utl_file.html">
+    <link rel="prev" href="compat_utl_url.html">
+    <link rel="next" href="compat_utl_match.html">
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../../_/css/site.css">
+    <script>var uiRootPath = '../../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://docs.ivorysql.org">IvorySQL文档中心</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://www.ivorysql.org/">官方网站</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="ivorysql-doc" data-version="v6.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../welcome.html">文档中心</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../about_ivorysql.html">关于IvorySQL</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../welcome.html">欢迎</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../release_notes.html">发行说明</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">快速上手</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/quick_start.html">快速开始</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">安装部署</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation_guide.html">安装指南</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cluster_setup.html">集群搭建</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Oracle兼容功能</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_case_conversion.html">大小写转换</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_like_operator.html">LIKE操作符</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="anonymous_block.html">匿名块</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_function_procedure.html">函数与存储过程</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="builtin_types_functions.html">内置数据类型与内置函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="port_ip.html">端口与IP</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="xml_functions.html">XML函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="sequence.html">sequence</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="package.html">包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="invisible_column.html">不可见列</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_rowid.html">RowID</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_out_parameter.html">OUT 参数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_type_rowtype.html">%TYPE、%ROWTYPE</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_nls_parameter.html">NLS 参数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_force_view.html">Force View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_nested_function.html">嵌套子函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_sys_guid.html">sys_guid 函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_empty_string_to_null.html">空字符串转null</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_call_into.html">CALL INTO</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_read_only_view.html">视图只读</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="with_function_procedure.html">WITH FUNCTION/PROCEDURE</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_create_index_online.html">索引 ONLINE 参数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_stragg.html">STRAGG 函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_alter_index_unusable.html">禁用索引</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_dbtimezone.html">dbtimezone</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_user_defined_exception.html">用户自定义异常</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR循环隐式记录声明</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_autonomous_transaction.html">自治事务</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_rownum_pseudocolumn.html">ROWNUM伪列</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_identifier_hash_support.html">标识符支持#字符</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_alter_index_rebuild.html">索引重建</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_reset_package_api.html">包重置接口</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_authid_definer_transaction_control.adoc">DEFINER过程事务控制</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_type_is_record.html">包类型记录声明</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="to_number_scientific_notation.html">TO_NUMBER科学计数法</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_modify_column_compatibility.html">MODIFY列兼容</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_dynamic_performance_view.html">动态性能视图</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_xxx_cons_columns_view.adoc">约束列视图</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_all_tab_columns_view.html">表列信息视图</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_utl_raw.html">UTL_RAW包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_utl_url.html">UTL_URL包</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="compat_utl_file.html">UTL_FILE包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_utl_match.html">UTL_MATCH包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="utl_encode.html">UTL_ENCODE包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_dbms_lock.html">DBMS_LOCK包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_dbms_output.html">DBMS_OUTPUT包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="dbms_random.html">DBMS_RANDOM包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_dbms_utility.html">DBMS_UTILITY包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_dbms_scheduler.html">DBMS_SCHEDULER包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_dbms_transaction.html">DBMS_TRANSACTION包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_ascii_function.html">ASCII函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_listagg_function.html">LISTAGG聚合函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_rawtohex_function.adoc">RAW转十六进制函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="nanvl.html">NAN替换函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_lnnvl_function.html">LNNVL条件函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_lengthc_function.html">字符长度函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_dbtimezone_function.adoc">数据库时区函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_to_binary_float_function.adoc">二进制浮点转换函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_to_binary_double_function.adoc">双精度浮点转换函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="compat_create_type_as_object.html">类型对象</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">容器化与云服务</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">容器化指南</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/k8s_deployment.html">K8S部署</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/operator_deployment.html">Operator部署</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/docker_podman_deployment.html">Docker &amp; Podman部署</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/docker_swarm_compose_deployment.html">Docker Swarm &amp; Docker Compose部署</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">云服务平台指南</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../cloud_platform/ivorysql_cloud_installation.html">IvorySQL Cloud安装</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../cloud_platform/ivorysql_cloud_usage.html">IvorySQL Cloud使用</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL生态</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cpu_os_adaptation/cpu_architecture_adaptation.html">芯片架构适配</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cpu_os_adaptation/os_architecture_adaptation.html">操作系统适配</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">生态组件适配</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/ecosystem_overview.html">概述</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/postgis.html">postgis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgddl.html">pgddl(DDL Extractor)</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_cron.html">pg_cron</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgsql_http.html">pgsql-http</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/plpgsql_check.html">plpgsql_check</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgroonga.html">pgroonga</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgaudit.html">pgaudit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgrouting.html">pgrouting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/system_stats.html">system_stats</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/wal2json.html">wal2json</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_stat_monitor.html">pg_stat_monitor</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_partman.html">pg_partman</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgbouncer.html">pgbouncer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/age.html">age</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_curl.html">pg_curl</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_textsearch.html">pg_textsearch</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_hint_plan.html">pg_hint_plan</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/redis_fdw.html">redis_fdw</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_show_plans.html">pg_show_plans</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_bigm.html">pg_bigm</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_profile.html">pg_profile</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_repack.html">pg_repack</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgdog.html">PgDog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_readonly.html">pg_readonly</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/zhparser.html">zhparser</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgbackrest.html">pgBackRest</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/set_user.html">set_user</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_jieba.html">pg_jieba</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_track_settings.html">pg_track_settings</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">监控运维</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/daily_monitoring.html">日常监控</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/daily_maintenance.html">日常维护</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operation_guide.html">运维管理指南</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">数据迁移</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../migration_guide.html">迁移指南</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL开发者</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/contribution_guide.html">贡献指南</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../developer_guide.html">开发者指南</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL架构设计</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">查询处理</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../architecture/dual_parser.html">双parser</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">兼容框架</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../architecture/framework_design.html">框架设计</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../architecture/guc_framework.html">GUC框架</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../architecture/dual_mode_design.html">双模式设计</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../architecture/initdb_process.html">initdb过程</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">兼容特性</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/like_operator.html">like</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/rowid.html">RowID</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/out_parameter.html">OUT 参数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/type_rowtype.html">%TYPE、%ROWTYPE</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/nls_parameter.html">NLS 参数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/function_procedure.html">函数与存储过程</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/nested_function.html">嵌套子函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/force_view.html">Force View</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/case_conversion.html">大小写转换</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/sys_guid_function.html">sys_guid 函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/empty_string_to_null.html">空字符串转null</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/call_into.html">CALL INTO</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/read_only_view.html">视图只读</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/with_function_procedure_impl.html">WITH FUNCTION/PROCEDURE</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/create_index_online.html">索引 ONLINE 参数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/alter_index_unusable_impl.html">禁用索引</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/user_defined_exception.html">用户自定义异常</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR循环隐式记录声明</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/autonomous_transaction_impl.html">自治事务</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/rownum_pseudocolumn_impl.html">ROWNUM伪列</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/identifier_hash_support_impl.html">标识符支持#字符</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/alter_index_rebuild_impl.html">索引重建</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/reset_package_api_impl.html">包重置接口</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/authid_definer_transaction_control_impl.adoc">DEFINER过程事务控制</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/type_is_record_impl.html">包类型记录声明</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/to_number_scientific_notation.html">TO_NUMBER科学计数法</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/modify_column_compatibility_impl.html">MODIFY列兼容</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/dynamic_performance_view_impl.html">动态性能视图</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/xxx_cons_columns_view_impl.adoc">约束列视图</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/all_tab_columns_view_impl.html">表列信息视图</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/utl_raw_impl.html">UTL_RAW包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/utl_url_impl.adoc">UTL_URL包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/utl_file_impl.html">UTL_FILE包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/utl_match_impl.html">UTL_MATCH包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/utl_encode.html">UTL_ENCODE包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/dbms_lock_impl.html">DBMS_LOCK包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/dbms_output_impl.html">DBMS_OUTPUT包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/dbms_random.html">DBMS_RANDOM包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/dbms_utility_impl.html">DBMS_UTILITY包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/dbms_scheduler_impl.html">DBMS_SCHEDULER包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/dbms_transaction_impl.html">DBMS_TRANSACTION包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/create_type_as_object.html">类型对象</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">内置函数</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/sys_context.html">sys_context</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/userenv.html">userenv</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/rawtohex.html">rawtohex</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/stragg.html">stragg</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/dbtimezone_impl.html">dbtimezone</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/vsize.html">vsize</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/ascii_function_impl.adoc">ASCII函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/listagg_function_impl.html">LISTAGG聚合函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/rawtohex_function_impl.adoc">RAW转十六进制函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/nanvl.html">NAN替换函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/lnnvl_function_impl.html">LNNVL条件函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../compatibility_features_design/lengthc_function_impl.html">字符长度函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/to_binary_float_function_impl.adoc">二进制浮点转换函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/to_binary_double_function_impl.adoc">双精度浮点转换函数</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../gb18030.html">国标GB18030</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">参考指南</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools_reference.html">工具参考</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/asciidoc_syntax_reference.html">asciidoc语法快速参考</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pg_reference/pg_parameters_reference.html">PG参数参考手册</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pg_reference/pg_functions_reference.html">PG函数参考手册</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">常见问题解答</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/faq.html">FAQ</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">文档中心</span>
+    <span class="version">v6.0</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../../../master/welcome.html">文档中心</a>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../master/welcome.html">master</a>
+        </li>
+        <li class="version is-current">
+          <a href="../welcome.html">v6.0</a>
+        </li>
+        <li class="version">
+          <a href="../../../v5.6/welcome.html">v5.6</a>
+        </li>
+        <li class="version">
+          <a href="../../../v5.4/welcome.html">v5.4</a>
+        </li>
+        <li class="version">
+          <a href="../../../v5.3/welcome.html">v5.3</a>
+        </li>
+        <li class="version">
+          <a href="../../../v5.1/welcome.html">v5.1</a>
+        </li>
+        <li class="version">
+          <a href="../../../v5.0/v5.0/welcome.html">v5.0</a>
+        </li>
+        <li class="version">
+          <a href="../../../v4.6/v4.6/welcome.html">v4.6</a>
+        </li>
+        <li class="version">
+          <a href="../../../v1.23/v1.23/welcome.html">v1.23</a>
+        </li>
+        <li class="version">
+          <a href="../../../v1.22/v1.22/welcome.html">v1.22</a>
+        </li>
+        <li class="version">
+          <a href="../../../v1.17/v1.17/welcome.html">v1.17</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../welcome.html">文档中心</a></li>
+    <li>Oracle兼容功能</li>
+    <li><a href="compat_utl_file.html">UTL_FILE包</a></li>
+  </ul>
+</nav>
+  <div class="page-versions">
+  <button class="version-menu-toggle" title="switch to English">CN</button>
+  <div class="version-menu">
+    <a class="version is-current" href="">CN</a>
+    <a class="version" href="../../../../en/ivorysql-doc/v6.0/v6.0/oracle_compatibility/compat_utl_file.html">EN</a>
+  </div>
+  </div>
+  <div class="edit-this-page"><a href="https://github.com/IvorySQL/ivorysql_docs/edit/v6.0/CN/modules/ROOT/pages/v6.0/oracle_compatibility/compat_utl_file.adoc">编辑此页面</a></div>
+  </div>
+  <div class="content">
+<aside class="toc sidebar" data-title="目录" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">UTL_FILE 包</h1>
+<div class="sect1">
+<h2 id="目的"><a class="anchor" href="#目的"></a>1. 目的</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>UTL_FILE</code> 包用于在 PL/iSQL 中读写服务器上的文本文件，也提供查询文件属性、复制、删除和重命名文件的过程。<code>FOPEN</code> 返回 <code>sys.ORA_UTL_FILE_FILE_TYPE</code> 类型的句柄，后续读写和关闭操作使用该句柄。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="功能说明"><a class="anchor" href="#功能说明"></a>2. 功能说明</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="安全前提"><a class="anchor" href="#安全前提"></a>2.1. 安全前提</h3>
+<div class="paragraph">
+<p><code>UTL_FILE</code> 使用 <code>sys.utl_file_directory</code> 表限制可访问的目录。使用文件操作前，需要先在表中注册目录。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE TABLE sys.utl_file_directory(
+    dirname name PRIMARY KEY,
+    dir TEXT
+);</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>普通用户对该表只有 <code>SELECT</code> 权限；新增、删除注册目录需要超级用户权限。对应 Oracle 中仅默认授予 <code>SYS</code>、<code>SYSTEM</code> 的 <code>CREATE DIRECTORY</code> 权限。</p>
+</li>
+<li>
+<p>使用前先注册目录，之后通过 <code>dirname</code> 名称引用：</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">-- 将数据目录注册为名为 'data_directory' 的目录对象
+INSERT INTO sys.utl_file_directory(dirname, dir)
+VALUES ('data_directory', current_setting('data_directory'));</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>location</code> 参数既可以是已注册的 <code>dirname</code>，也可以是原始路径。原始路径会先做规范化，并且必须落在某个已注册目录之内（前缀匹配），否则报 <code>INVALID_PATH</code>。</p>
+</li>
+<li>
+<p>与 Oracle 一致，<strong>已注册目录的子目录不会自动获得访问权</strong>，必须以完整路径单独注册。</p>
+</li>
+<li>
+<p>文件权限掩码：<code>FOPEN</code> 创建的文件受 <code>utl_file.umask</code> 参数控制（默认 <code>0077</code>）。仅超级用户可以修改该参数，取值必须为 3–4 位八进制数字：</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SET utl_file.umask = '0022';
+SHOW utl_file.umask;</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="函数与过程一览"><a class="anchor" href="#函数与过程一览"></a>2.2. 函数与过程一览</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">调用</th>
+<th class="tableblock halign-left valign-top">返回类型</th>
+<th class="tableblock halign-left valign-top">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FOPEN(location, filename, open_mode [, max_linesize])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ORA_UTL_FILE_FILE_TYPE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">打开文件用于输入或输出。<code>open_mode</code> 为单字符：<code>R</code>（读）、<code>W</code>（写，截断）、<code>A</code>（追加）。<code>max_linesize</code> 默认 1024，范围 1–32767</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FOPEN_NCHAR(location, filename, open_mode [, max_linesize])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ORA_UTL_FILE_FILE_TYPE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">以 Unicode 模式打开文件用于输入或输出，文件以 UTF-8 而非数据库字符集读写。参数同 <code>FOPEN</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IS_OPEN(file)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BOOLEAN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">测试句柄是否指向一个已打开但尚未关闭的文件</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FCLOSE(file)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">关闭文件句柄标识的已打开文件</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FCLOSE_ALL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">关闭当前会话打开的所有文件句柄；属应急清理过程，例如 PL/iSQL 程序因异常退出时使用</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FFLUSH(file)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">把所有待写入数据物理写入文件；适用于文件尚未关闭就需要读取的场景（如调试信息）</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FGETPOS(file)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INTEGER</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">返回文件内当前的相对偏移位置（字节）；<code>0</code> 表示文件开头</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FSEEK(file [, absolute_offset [, relative_offset]])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">按指定字节数向前或向后调整文件指针。<code>absolute_offset</code> 为相对文件开头的字节位置；<code>relative_offset</code> 相对当前位置向前（正数）或向后（负数）移动；两者都省略时 IvorySQL 将位置重置为 0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GET_LINE(file, buffer OUT, [len])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">读取文本到 <code>buffer</code>，遇到行终止符（不含终止符本身）、文件末尾或 <code>len</code> 字节三者中先到者即停止。<code>len</code> 默认取 <code>max_linesize</code>；两者都指定时以较小值为准。读到文件末尾返回 <code>NULL</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GET_LINE_NCHAR(file, buffer OUT, [len])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">从 <code>FOPEN_NCHAR</code> 打开的文件中按 Unicode 读取文本</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NEW_LINE(file [, lines])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">写入一个或多个操作系统相关的行终止符（默认 1）。与 <code>PUT</code> 分开的原因是行终止符是平台相关的字符序列</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUT(file, buffer)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">把 <code>buffer</code> 中的字符串写入文件，不追加行终止符；需要用 <code>NEW_LINE</code> 或 <code>PUT_LINE</code> 结束一行</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUTF(file, format [, arg1..arg5])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">带格式的 <code>PUT</code>，类似功能受限的 <code>printf()</code>。<code>format</code> 中的 <code>%s</code> 依次被 <code>arg1</code>–<code>arg5</code> 替换，<code>\n</code> 替换为平台行终止符，<code>%%</code> 表示字面量 <code>%</code>（IvorySQL 扩展）。<code>%s</code> 多于参数时以空字符串替换</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUT_LINE(file, buffer [, autoflush])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">写入一行并追加平台相关的行终止符；<code>autoflush = TRUE</code> 时写完立即把缓冲区刷到磁盘</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUT_LINE_NCHAR(file, buffer)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">向 <code>FOPEN_NCHAR</code> 打开的文件写入 Unicode 行；追加行终止符</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUT_RAW(file, buffer [, autoflush])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">把 <code>BYTEA</code> 值（对应 Oracle 的 <code>RAW</code>）写入文件，不追加行终止符；<code>autoflush = TRUE</code> 时写完即刷新</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FCOPY(src_location, src_filename, dest_location, dest_file [, start_line [, end_line]])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">把文件的连续部分复制到新建文件。默认复制整个文件；<code>start_line</code>（默认 1）与 <code>end_line</code>（默认为文件末尾）可选地选取源文件中间的一段。源文件以读模式打开，目标文件以写模式打开</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FREMOVE(location, filename)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">删除磁盘文件（需具备足够权限）；文件与目录权限由操作系统校验</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRENAME(src_location, src_filename, dest_location, dest_filename [, overwrite])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">把文件重命名为新名称，类似 UNIX 的 <code>mv</code> 命令。<code>overwrite</code> 默认 <code>FALSE</code>；目标文件已存在且 <code>overwrite</code> 为 <code>FALSE</code> 时报 <code>WRITE_ERROR</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FGETATTR(location, filename, fexists OUT, file_length OUT, block_size OUT)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">读取并返回磁盘文件属性：是否存在、字节长度（文件不存在时为 <code>NULL</code>）、文件系统块大小（文件不存在时为 <code>NULL</code>）</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>与 Oracle 相比尚未实现：<code>GET_RAW</code>、<code>PUT_NCHAR</code>、<code>PUTF_NCHAR</code>，以及字节模式（<code>rb</code>/<code>wb</code>/<code>ab</code>）打开。</p>
+</div>
+<div class="paragraph">
+<p>文件句柄类型与 Oracle 私有 <code>FILE_TYPE</code> 记录逐字段对应；用户不应引用或修改其内容：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE TYPE sys.ORA_UTL_FILE_FILE_TYPE AS(id INTEGER, datatype INTEGER, byte_mode BOOLEAN);</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="调用方式"><a class="anchor" href="#调用方式"></a>2.3. 调用方式</h3>
+<div class="paragraph">
+<p><code>UTL_FILE</code> 的子程序通常在 PL/iSQL 匿名块中调用：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    f     sys.ora_utl_file_file_type;
+    line  TEXT;
+BEGIN
+    f := UTL_FILE.FOPEN('data_directory', 'regress.txt', 'W');
+
+    UTL_FILE.PUT_LINE(f, 'abc');
+    UTL_FILE.PUT_LINE(f, '-----');
+    UTL_FILE.FCLOSE(f);
+
+    f := UTL_FILE.FOPEN('data_directory', 'regress.txt', 'R');
+    UTL_FILE.GET_LINE(f, line);
+    WHILE line IS NOT NULL LOOP
+        RAISE NOTICE '&gt;&gt;%&lt;&lt;', line;
+        UTL_FILE.GET_LINE(f, line);
+    END LOOP;
+    UTL_FILE.FCLOSE(f);
+END;
+/</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>在 Oracle 兼容模式（<code>ivorysql.compatible_mode = oracle</code>）下可直接使用。与 Oracle 相同，文件位置与文件名作为独立字符串传入，以便对位置做注册表校验；两者拼在一起必须在操作系统上是合法的文件名。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="打开模式"><a class="anchor" href="#打开模式"></a>2.4. 打开模式</h3>
+<div class="paragraph">
+<p>遵循 Oracle <code>FOPEN</code> 的定义：</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">模式</th>
+<th class="tableblock halign-left valign-top">说明</th>
+<th class="tableblock halign-left valign-top">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>R</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">读文本</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">文件必须已存在</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>W</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">写文本并截断</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">文件不存在则创建，已存在则清空</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>A</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">追加文本</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">写入内容添加到文件末尾；文件不存在时会创建，与 Oracle「append 模式下文件不存在则以写模式创建」的说明一致</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>模式参数不区分大小写（<code>'r'</code>、<code>'w'</code>、<code>'a'</code> 均可），其他取值报 <code>INVALID_MODE</code>。Oracle 还支持字节模式 <code>rb</code>、<code>wb</code>、<code>ab</code>，IvorySQL 暂不支持。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="操作规则"><a class="anchor" href="#操作规则"></a>2.5. 操作规则</h3>
+<div class="paragraph">
+<p>使用文件句柄时需要注意以下限制：</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>GET_LINE 实际返回的字节数</strong>取三者的最小值：<code>GET_LINE</code> 的 <code>len</code> 参数、到下一个行终止符之间的字节数、<code>FOPEN</code> 指定的 <code>max_linesize</code>。行终止符本身不会读入缓冲区，因此读空行得到空字符串。</p>
+</li>
+<li>
+<p><strong>max_linesize</strong> 取值范围 1–32767，未指定时默认 1024。<code>GET_LINE</code> 的 <code>len</code> 参数遵循相同范围；<code>max_linesize</code> 与 <code>len</code> 取值不同时以较小者为准。</p>
+</li>
+<li>
+<p><strong>字符集</strong>：<code>FOPEN</code> 打开的文件预期使用数据库字符集编码，<code>FOPEN_NCHAR</code> 打开的文件预期使用 UTF-8 编码。以非预期字符集读文件时结果不可预测。</p>
+</li>
+<li>
+<p><strong>连续 PUT 的总写入量</strong>在两次刷新之间不应超过行限制；超出 <code>max_linesize</code> 报 <code>VALUE_ERROR</code>（"buffer is too short"）。</p>
+</li>
+<li>
+<p><strong>同时打开文件数上限</strong>：每个会话最多同时打开 50 个文件（与 Oracle 相同），超过后 <code>FOPEN</code> 报 "program limit exceeded" 错误。</p>
+</li>
+<li>
+<p>文件位置与文件名参数中不能使用操作系统相关的参数（如 UNIX 环境变量）。</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="语法示例"><a class="anchor" href="#语法示例"></a>3. 语法示例</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>逐行写入并读回文件：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    f    sys.ora_utl_file_file_type;
+    line TEXT;
+    i    INTEGER;
+BEGIN
+    f := UTL_FILE.FOPEN('data_directory', 'regress.txt', 'W');
+
+    UTL_FILE.PUT_LINE(f, 'abc');
+    UTL_FILE.PUT_LINE(f, '123'::numeric);
+    UTL_FILE.NEW_LINE(f, 2);
+    UTL_FILE.PUT(f, 'a');
+    UTL_FILE.PUT(f, 'b');
+    UTL_FILE.NEW_LINE(f);
+    UTL_FILE.PUTF(f, '[1=%s, 2=%s]', 'one', 'two');
+    UTL_FILE.NEW_LINE(f);
+    UTL_FILE.FCLOSE(f);
+
+    f := UTL_FILE.FOPEN('data_directory', 'regress.txt', 'R');
+    i := 1;
+    UTL_FILE.GET_LINE(f, line);
+    WHILE line IS NOT NULL LOOP
+        RAISE NOTICE '[%] &gt;&gt;%&lt;&lt;', i, line;
+        UTL_FILE.GET_LINE(f, line);
+        i := i + 1;
+    END LOOP;
+    UTL_FILE.FCLOSE(f);
+
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE NOTICE 'exception: %', sqlerrm;
+            UTL_FILE.FCLOSE_ALL();
+END;
+/</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>输出：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">NOTICE:  [1] &gt;&gt;abc&lt;&lt;
+NOTICE:  [2] &gt;&gt;123&lt;&lt;
+NOTICE:  [3] &gt;&gt;&lt;&lt;
+NOTICE:  [4] &gt;&gt;ab&lt;&lt;
+NOTICE:  [5] &gt;&gt;[1=one, 2=two]&lt;&lt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>使用 <code>PUTF</code> 写入格式化文本：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    my_world VARCHAR2 := 'Zork';
+    f        sys.ora_utl_file_file_type;
+BEGIN
+    f := UTL_FILE.FOPEN('data_directory', 'zork.txt', 'W');
+    UTL_FILE.PUTF(f, 'Hello, world!\nI come from %s with %s.\n',
+                  my_world,
+                  'greetings for all earthlings');
+    UTL_FILE.FCLOSE(f);
+END;
+/</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>文件属性、复制、删除与重命名：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    fexists     BOOLEAN;
+    file_length NUMBER;
+    block_size  INTEGER;
+BEGIN
+    UTL_FILE.FCOPY('data_directory', 'regress.txt', 'data_directory', 'regress2.txt');
+    UTL_FILE.FGETATTR('data_directory', 'regress2.txt', fexists, file_length, block_size);
+    RAISE NOTICE 'fexists = %, file_length = %, block_size = %', fexists, file_length, block_size;
+
+    UTL_FILE.FREMOVE('data_directory', 'regress2.txt');
+    UTL_FILE.FGETATTR('data_directory', 'regress2.txt', fexists, file_length, block_size);
+    RAISE NOTICE 'fexists = %', fexists;
+
+    UTL_FILE.FRENAME('data_directory', 'regress.txt', 'data_directory', 'regress2.txt', TRUE);
+END;
+/</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>输出：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">NOTICE:  fexists = t, file_length = 24, block_size = 4096
+NOTICE:  fexists = f</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>max_linesize</code> 和 <code>len</code> 的用法：<code>GET_LINE</code> 请求的字节数超过 <code>FOPEN</code> 的 <code>max_linesize</code>，实际返回字节数以较小值为上限：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    v1 TEXT;
+    f1 sys.ora_utl_file_file_type;
+BEGIN
+    -- MAX_LINESIZE（256）小于 GET_LINE 的长度请求（32767），
+    -- 因此返回字节数为 256 以内（若提前遇到行终止符则更少）。
+    f1 := UTL_FILE.FOPEN('data_directory', 'u12345.tmp', 'R', 256);
+    UTL_FILE.GET_LINE(f1, v1, 32767);
+    UTL_FILE.FCLOSE(f1);
+
+    -- FOPEN 的 MAX_LINESIZE 为空时默认 1024，
+    -- 因此返回字节数为 1024 以内（若提前遇到行终止符则更少）。
+    f1 := UTL_FILE.FOPEN('data_directory', 'u12345.tmp', 'R');
+    UTL_FILE.GET_LINE(f1, v1, 32767);
+    UTL_FILE.FCLOSE(f1);
+
+    -- GET_LINE 未指定字节数时默认取 FOPEN 的 MAX_LINESIZE，
+    -- 后者为空时同样默认 1024。
+    f1 := UTL_FILE.FOPEN('data_directory', 'u12345.tmp', 'R');
+    UTL_FILE.GET_LINE(f1, v1);
+    UTL_FILE.FCLOSE(f1);
+END;
+/</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>FFLUSH</code>、<code>FSEEK</code> 与 <code>FGETPOS</code> 配合可实现「先写后读」：缓冲区中的数据只有经过 <code>FFLUSH</code> 后对其他句柄可见，<code>FSEEK</code> 可以跳转到记录下来的偏移位置：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    f       sys.ora_utl_file_file_type;
+    f1      sys.ora_utl_file_file_type;
+    line    TEXT;
+    line2_pos INTEGER;
+BEGIN
+    f  := UTL_FILE.FOPEN('data_directory', 'regressflush.txt', 'W');
+    f1 := UTL_FILE.FOPEN('data_directory', 'regressflush.txt', 'R');
+
+    FOR i IN 1..5 LOOP
+        UTL_FILE.PUT_LINE(f, 'line ' || i::text);
+    END LOOP;
+
+    UTL_FILE.FFLUSH(f);            -- 使缓冲数据对读句柄可见
+
+    UTL_FILE.FSEEK(f1);            -- 读位置重置到 0
+    UTL_FILE.GET_LINE(f1, line);
+    line2_pos := UTL_FILE.FGETPOS(f1);  -- 记下第 2 行的偏移
+
+    WHILE line IS NOT NULL LOOP
+        RAISE NOTICE '&gt;&gt;%&lt;&lt;', line;
+        UTL_FILE.GET_LINE(f1, line);
+    END LOOP;
+
+    UTL_FILE.FSEEK(f1, line2_pos, NULL); -- 绝对定位回第 2 行
+    UTL_FILE.GET_LINE(f1, line);
+    RAISE NOTICE '&gt;&gt;%&lt;&lt;', line;
+
+    UTL_FILE.FSEEK(f1, NULL, -7);        -- 相对定位回退一条记录
+    UTL_FILE.GET_LINE(f1, line);
+    RAISE NOTICE '&gt;&gt;%&lt;&lt;', line;
+
+    UTL_FILE.FCLOSE_ALL();
+END;
+/</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>已知字节偏移时，可以用 <code>FSEEK</code> 回到之前的位置。在到达指定字节数之前先到达文件开头时，文件指针落在文件开头；先到达文件末尾时则报 <code>INVALID_OFFSET</code>。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="异常"><a class="anchor" href="#异常"></a>4. 异常</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>UTL_FILE</code> 抛出 Oracle 风格的异常，可用 <code>WHEN OTHERS</code> 捕获并通过 <code>SQLERRM</code> 查看。异常集合遵循 Oracle 的 <strong>UTL_FILE Exceptions</strong> 表：</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 37.5%;">
+<col style="width: 62.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">异常</th>
+<th class="tableblock halign-left valign-top">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_PATH</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">文件位置无效</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_MODE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FOPEN</code> 的 <code>open_mode</code> 参数无效</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_FILEHANDLE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">文件句柄无效</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_OPERATION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">文件无法按要求打开或操作，例如对以 <code>W</code>/<code>A</code> 模式打开的句柄执行读取</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>READ_ERROR</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">目标缓冲区过小，或读取过程中发生操作系统错误</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WRITE_ERROR</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">写入过程中发生操作系统错误；<code>FRENAME</code> 发现目标文件已存在且 <code>overwrite</code> 为 <code>FALSE</code> 时同样报此异常</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INTERNAL_ERROR</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">未指定的 PL/iSQL 错误</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CHARSETMISMATCH</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">文件用 <code>FOPEN_NCHAR</code> 打开，但后续 I/O 使用了 <code>PUTF</code>、<code>GET_LINE</code> 等非 NCHAR 函数</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FILE_OPEN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">因文件处于打开状态导致请求的操作失败</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_MAXLINESIZE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FOPEN()</code> 的 <code>max_linesize</code> 取值无效，应在 1 到 32767 之间</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_FILENAME</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>filename</code> 参数无效</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ACCESS_DENIED</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">访问文件位置的权限被拒绝</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>INVALID_OFFSET</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">触发原因：<code>absolute_offset &lt; 0</code>，或偏移导致定位越过文件末尾</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DELETE_FAILED</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">请求的文件删除操作失败</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RENAME_FAILED</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">请求的文件重命名操作失败</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NO_DATA_FOUND</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">预定义异常；见下文文件末尾行为说明</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VALUE_ERROR</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">预定义异常；写入数据超过 <code>max_linesize</code> 时抛出</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>UTL_FILE</code> 的过程也可能抛出其他预定义 PL/iSQL 异常。</p>
+</div>
+<div class="paragraph">
+<p>文件末尾行为：Oracle 中 <code>GET_LINE</code> 读过文件末尾时抛出 <code>NO_DATA_FOUND</code>；IvorySQL 改为以 <code>LOG</code> 级别记录（<code>no data found</code>）并返回 <code>NULL</code>，因此 <code>WHILE line IS NOT NULL</code> 循环写法可以直接使用：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    f    sys.ora_utl_file_file_type;
+    line TEXT;
+BEGIN
+    f := UTL_FILE.FOPEN('data_directory', 'regress.txt', 'R');
+    UTL_FILE.GET_LINE(f, line);
+    WHILE line IS NOT NULL LOOP
+        RAISE NOTICE '&gt;&gt;%&lt;&lt;', line;
+        UTL_FILE.GET_LINE(f, line);
+    END LOOP;
+    UTL_FILE.FCLOSE(f);
+END;
+/</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>错误处理示例：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">DECLARE
+    f sys.ora_utl_file_file_type;
+BEGIN
+    -- 'wrong_directory' 未注册，报 INVALID_PATH
+    f := UTL_FILE.FOPEN('wrong_directory', 'regress.txt', 'A', 1024);
+END;
+/</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">ERROR:  INVALID_PATH
+DETAIL:  File location is invalid.
+HINT:  locality is not found in sys.utl_file_directory table</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="与-oracle-的差异"><a class="anchor" href="#与-oracle-的差异"></a>5. 与 Oracle 的差异</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>与 Oracle 的主要差异如下：</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">方面</th>
+<th class="tableblock halign-left valign-top">IvorySQL 行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">目录对象</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">使用 <code>sys.utl_file_directory</code> 表替代 Oracle 的 <code>CREATE DIRECTORY</code>/<code>ALL_DIRECTORIES</code>；同时接受位于已注册目录之下的原始路径</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">文件末尾</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GET_LINE</code> 读到 EOF 返回 <code>NULL</code>；Oracle 抛出 <code>NO_DATA_FOUND</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">字节模式</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">不支持 <code>rb</code>/<code>wb</code>/<code>ab</code> 打开模式，传入报 <code>INVALID_MODE</code>。句柄类型中保留 <code>byte_mode</code> 字段供将来使用</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">缺失的子程序</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GET_RAW</code>、<code>PUT_NCHAR</code>、<code>PUTF_NCHAR</code> 尚未实现</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FSEEK</code> 两个偏移均为 <code>NULL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">重置文件位置为 0；Oracle 抛出 <code>INVALID_OFFSET</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PUTF</code> 格式串</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">支持 <code>%%</code> 表示字面量 <code>%</code>（IvorySQL 扩展）；没有对应参数的 <code>%s</code> 替换为空字符串，与 Oracle 一致</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FCLOSE_ALL</code> 与 <code>IS_OPEN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FCLOSE_ALL</code> 之后 <code>IS_OPEN</code> 在 IvorySQL 中返回 <code>FALSE</code>；Oracle 对未改动的句柄仍返回 <code>TRUE</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">异常集合</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">实现中未专门识别的异常（<code>ACCESS_DENIED</code>、<code>DELETE_FAILED</code>、<code>RENAME_FAILED</code>、<code>FILE_OPEN</code>、<code>CHARSETMISMATCH</code>、<code>INVALID_FILENAME</code>、<code>INTERNAL_ERROR</code>）会以最接近的 Oracle 异常抛出，通常是 <code>INVALID_PATH</code>/<code>INVALID_OPERATION</code>/<code>READ_ERROR</code>/<code>WRITE_ERROR</code>，<code>DETAIL</code> 中带操作系统错误文本</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">文件属主</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">UNIX 上 <code>FOPEN</code> 创建的文件属主为数据库服务器运行用户，与 Oracle 一致；权限按 <code>utl_file.umask</code> 掩码设置</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="事务与会话生命周期"><a class="anchor" href="#事务与会话生命周期"></a>6. 事务与会话生命周期</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>文件句柄在 <code>COMMIT</code> 后仍然有效；事务回滚或会话结束时自动关闭，避免缓冲数据静默丢失：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">BEGIN
+    f := UTL_FILE.FOPEN('data_directory','regress.txt','A',1024);
+    RAISE NOTICE 'is_open = %', UTL_FILE.IS_OPEN(f);   -- t
+    COMMIT;
+    RAISE NOTICE 'is_open = %', UTL_FILE.IS_OPEN(f);   -- t
+    ROLLBACK;
+    RAISE NOTICE 'is_open = %', UTL_FILE.IS_OPEN(f);   -- f
+END;
+/</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="实现说明"><a class="anchor" href="#实现说明"></a>7. 实现说明</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>安全模型、句柄管理与内部实现见 <a href="../compatibility_features_design/utl_file_impl.html" class="xref page">UTL_FILE 实现设计</a>。</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="compat_utl_url.html">UTL_URL包</a></span>
+  <span class="next"><a href="compat_utl_match.html">UTL_MATCH包</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+
+</footer>
+<script id="site-script" src="../../../../_/js/site.js" data-ui-root-path="../../../../_"></script>
+<script async src="../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../_/js/vendor/lunr.js"></script>
+<script src="../../../../_/js/vendor/lunr-languages.js"></script>
+<script src="../../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../../.." data-snippet-length="100" data-stylesheet="../../../../_/css/search.css"></script>
+<script async src="../../../../search-index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>功能概述 :: IvorySQL文档中心</title>
+    <link rel="canonical" href="https://docs.ivorysql.org/ivorysql-doc/v6.0/compatibility_features_design/alter_index_rebuild_impl.html">
+    <link rel="prev" href="identifier_hash_support_impl.html">
+    <link rel="next" href="reset_package_api_impl.html">
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://docs.ivorysql.org">IvorySQL文档中心</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://www.ivorysql.org/">官方网站</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="ivorysql-doc" data-version="v6.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../welcome.html">文档中心</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../about_ivorysql.html">关于IvorySQL</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../welcome.html">欢迎</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../release_notes.html">发行说明</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">快速上手</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/quick_start.html">快速开始</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">安装部署</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation_guide.html">安装指南</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cluster_setup.html">集群搭建</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Oracle兼容功能</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_case_conversion.html">大小写转换</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_like_operator.html">LIKE操作符</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/anonymous_block.html">匿名块</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_function_procedure.html">函数与存储过程</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/builtin_types_functions.html">内置数据类型与内置函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/port_ip.html">端口与IP</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/xml_functions.html">XML函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/sequence.html">sequence</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/package.html">包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/invisible_column.html">不可见列</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_rowid.html">RowID</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_out_parameter.html">OUT 参数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_type_rowtype.html">%TYPE、%ROWTYPE</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_nls_parameter.html">NLS 参数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_force_view.html">Force View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_nested_function.html">嵌套子函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_sys_guid.html">sys_guid 函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_empty_string_to_null.html">空字符串转null</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_call_into.html">CALL INTO</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_read_only_view.html">视图只读</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/with_function_procedure.html">WITH FUNCTION/PROCEDURE</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_create_index_online.html">索引 ONLINE 参数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_stragg.html">STRAGG 函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_alter_index_unusable.html">禁用索引</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbtimezone.html">dbtimezone</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_user_defined_exception.html">用户自定义异常</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR循环隐式记录声明</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_autonomous_transaction.html">自治事务</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_rownum_pseudocolumn.html">ROWNUM伪列</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_identifier_hash_support.html">标识符支持#字符</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_alter_index_rebuild.html">索引重建</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_reset_package_api.html">包重置接口</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">DEFINER过程事务控制</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_type_is_record.html">包类型记录声明</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/to_number_scientific_notation.html">TO_NUMBER科学计数法</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_modify_column_compatibility.html">MODIFY列兼容</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dynamic_performance_view.html">动态性能视图</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_all_tab_columns_view.html">表列信息视图</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_raw.html">UTL_RAW包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_url.html">UTL_URL包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_file.html">UTL_FILE包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_match.html">UTL_MATCH包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/utl_encode.html">UTL_ENCODE包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_lock.html">DBMS_LOCK包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_output.html">DBMS_OUTPUT包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/dbms_random.html">DBMS_RANDOM包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_utility.html">DBMS_UTILITY包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_scheduler.html">DBMS_SCHEDULER包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_transaction.html">DBMS_TRANSACTION包</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_ascii_function.html">ASCII函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_listagg_function.html">LISTAGG聚合函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#oracle_compatibility/compat_rawtohex_function.adoc">RAW转十六进制函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/nanvl.html">NAN替换函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_lnnvl_function.html">LNNVL条件函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_lengthc_function.html">字符长度函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">二进制浮点转换函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">双精度浮点转换函数</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_create_type_as_object.html">类型对象</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">实时查询分析</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../realtime_query.html">快速上手</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">ivy_duckdb</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../htap/ivy_duckdb/user_guide.html">使用场景与指南</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../htap/ivy_duckdb/design.html">技术设计</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">ivy_mooncake</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../htap/ivy_mooncake/user_guide.html">使用场景与指南</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../htap/ivy_mooncake/design.html">技术设计</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">容器化与云服务</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">容器化指南</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/k8s_deployment.html">K8S部署</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/operator_deployment.html">Operator部署</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/docker_podman_deployment.html">Docker &amp; Podman部署</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/docker_swarm_compose_deployment.html">Docker Swarm &amp; Docker Compose部署</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">云服务平台指南</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../cloud_platform/ivorysql_cloud_installation.html">IvorySQL Cloud安装</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../cloud_platform/ivorysql_cloud_usage.html">IvorySQL Cloud使用</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL生态</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cpu_os_adaptation/cpu_architecture_adaptation.html">芯片架构适配</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cpu_os_adaptation/os_architecture_adaptation.html">操作系统适配</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">生态组件适配</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/ecosystem_overview.html">概述</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/postgis.html">postgis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgddl.html">pgddl(DDL Extractor)</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_cron.html">pg_cron</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgsql_http.html">pgsql-http</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/plpgsql_check.html">plpgsql_check</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgroonga.html">pgroonga</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgaudit.html">pgaudit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgrouting.html">pgrouting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/system_stats.html">system_stats</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/wal2json.html">wal2json</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_stat_monitor.html">pg_stat_monitor</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_partman.html">pg_partman</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgbouncer.html">pgbouncer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/age.html">age</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_curl.html">pg_curl</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_textsearch.html">pg_textsearch</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_hint_plan.html">pg_hint_plan</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/redis_fdw.html">redis_fdw</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_show_plans.html">pg_show_plans</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_bigm.html">pg_bigm</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_profile.html">pg_profile</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_repack.html">pg_repack</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgdog.html">PgDog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_readonly.html">pg_readonly</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/zhparser.html">zhparser</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgbackrest.html">pgBackRest</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/set_user.html">set_user</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_jieba.html">pg_jieba</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_track_settings.html">pg_track_settings</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">监控运维</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/daily_monitoring.html">日常监控</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/daily_maintenance.html">日常维护</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operation_guide.html">运维管理指南</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">数据迁移</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../migration_guide.html">迁移指南</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL开发者</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/contribution_guide.html">贡献指南</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../developer_guide.html">开发者指南</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL架构设计</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">查询处理</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../architecture/dual_parser.html">双parser</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">兼容框架</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../architecture/framework_design.html">框架设计</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../architecture/guc_framework.html">GUC框架</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../architecture/dual_mode_design.html">双模式设计</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../architecture/initdb_process.html">initdb过程</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">兼容特性</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="like_operator.html">like</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="rowid.html">RowID</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="out_parameter.html">OUT 参数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="type_rowtype.html">%TYPE、%ROWTYPE</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="nls_parameter.html">NLS 参数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="function_procedure.html">函数与存储过程</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="nested_function.html">嵌套子函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="force_view.html">Force View</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="case_conversion.html">大小写转换</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="sys_guid_function.html">sys_guid 函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="empty_string_to_null.html">空字符串转null</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="call_into.html">CALL INTO</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="read_only_view.html">视图只读</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="with_function_procedure_impl.html">WITH FUNCTION/PROCEDURE</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="create_index_online.html">索引 ONLINE 参数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="alter_index_unusable_impl.html">禁用索引</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="user_defined_exception.html">用户自定义异常</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR循环隐式记录声明</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="autonomous_transaction_impl.html">自治事务</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="rownum_pseudocolumn_impl.html">ROWNUM伪列</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="identifier_hash_support_impl.html">标识符支持#字符</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="4">
+    <a class="nav-link" href="alter_index_rebuild_impl.html">索引重建</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="reset_package_api_impl.html">包重置接口</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">DEFINER过程事务控制</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="type_is_record_impl.html">包类型记录声明</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/to_number_scientific_notation.html">TO_NUMBER科学计数法</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="modify_column_compatibility_impl.html">MODIFY列兼容</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="dynamic_performance_view_impl.html">动态性能视图</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="all_tab_columns_view_impl.html">表列信息视图</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="utl_raw_impl.html">UTL_RAW包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#compatibility_features_design/utl_url_impl.adoc">UTL_URL包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="utl_file_impl.html">UTL_FILE包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="utl_match_impl.html">UTL_MATCH包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="utl_encode.html">UTL_ENCODE包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="dbms_lock_impl.html">DBMS_LOCK包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="dbms_output_impl.html">DBMS_OUTPUT包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="dbms_random.html">DBMS_RANDOM包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="dbms_utility_impl.html">DBMS_UTILITY包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="dbms_scheduler_impl.html">DBMS_SCHEDULER包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="dbms_transaction_impl.html">DBMS_TRANSACTION包</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="create_type_as_object.html">类型对象</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">内置函数</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/sys_context.html">sys_context</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/userenv.html">userenv</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/rawtohex.html">rawtohex</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/stragg.html">stragg</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/dbtimezone_impl.html">dbtimezone</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/vsize.html">vsize</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#compatibility_features_design/ascii_function_impl.adoc">ASCII函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="listagg_function_impl.html">LISTAGG聚合函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#compatibility_features_design/rawtohex_function_impl.adoc">RAW转十六进制函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../oracle_builtin_functions/nanvl.html">NAN替换函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="lnnvl_function_impl.html">LNNVL条件函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="lengthc_function_impl.html">字符长度函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">二进制浮点转换函数</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">双精度浮点转换函数</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../gb18030.html">国标GB18030</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">参考指南</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools_reference.html">工具参考</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/asciidoc_syntax_reference.html">asciidoc语法快速参考</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pg_reference/pg_parameters_reference.html">PG参数参考手册</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../pg_reference/pg_functions_reference.html">PG函数参考手册</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">常见问题解答</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/faq.html">FAQ</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">文档中心</span>
+    <span class="version">v6.0</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../../master/welcome.html">文档中心</a>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../master/welcome.html">master</a>
+        </li>
+        <li class="version is-current">
+          <a href="../welcome.html">v6.0</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.6/welcome.html">v5.6</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.4/welcome.html">v5.4</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.3/welcome.html">v5.3</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.1/welcome.html">v5.1</a>
+        </li>
+        <li class="version">
+          <a href="../../v5.0/v5.0/welcome.html">v5.0</a>
+        </li>
+        <li class="version">
+          <a href="../../v4.6/v4.6/welcome.html">v4.6</a>
+        </li>
+        <li class="version">
+          <a href="../../v1.23/v1.23/welcome.html">v1.23</a>
+        </li>
+        <li class="version">
+          <a href="../../v1.22/v1.22/welcome.html">v1.22</a>
+        </li>
+        <li class="version">
+          <a href="../../v1.17/v1.17/welcome.html">v1.17</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../welcome.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../welcome.html">文档中心</a></li>
+    <li>IvorySQL开发者</li>
+    <li>IvorySQL架构设计</li>
+    <li>兼容特性</li>
+    <li><a href="alter_index_rebuild_impl.html">索引重建</a></li>
+  </ul>
+</nav>
+  <div class="page-versions">
+  <button class="version-menu-toggle" title="switch to English">CN</button>
+  <div class="version-menu">
+    <a class="version is-current" href="">CN</a>
+    <a class="version" href="../../../../en/ivorysql-doc/v6.0/compatibility_features_design/alter_index_rebuild_impl.html">EN</a>
+  </div>
+  </div>
+  <div class="edit-this-page"><a href="https://github.com/IvorySQL/ivorysql_docs/edit/v6.0/CN/modules/ROOT/pages/compatibility_features_design/alter_index_rebuild_impl.adoc">编辑此页面</a></div>
+  </div>
+  <div class="content">
+<aside class="toc sidebar" data-title="目录" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page"><strong>功能概述</strong></h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>IvorySQL通过Oracle语法扩展、新的utility语句节点以及对现有 <code>REINDEX</code> 执行链路的复用，实现 <code>ALTER INDEX &#8230;&#8203; REBUILD</code>。功能支持普通和在线重建、重建时迁移表空间、按表分区名选择一个叶子索引分区，以及显式或自动控制非在线重建的并行度。</p>
+</div>
+<div class="paragraph">
+<p>基本用法如下：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SET ivorysql.compatible_mode = oracle;
+
+ALTER INDEX employee_name_idx REBUILD;
+ALTER INDEX employee_name_idx REBUILD ONLINE TABLESPACE fast_tbs;
+ALTER INDEX sales_id_idx REBUILD PARTITION sales_p1 PARALLEL 4;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="实现原理"><a class="anchor" href="#实现原理"></a>1. 实现原理</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="总体执行链路"><a class="anchor" href="#总体执行链路"></a>1.1. 总体执行链路</h3>
+<div class="paragraph">
+<p>索引重建的主要执行链路如下：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">Oracle lexer/parser
+  -&gt; OraAlterIndexRebuildStmt
+  -&gt; ProcessUtilitySlow
+  -&gt; ExecOraAlterIndexRebuild
+       -&gt; 解析DefElem选项并构造ReindexParams
+       -&gt; 无PARTITION: ReindexIndex
+       -&gt; 有PARTITION: 定位叶子索引
+            -&gt; ONLINE: ReindexRelationConcurrently
+            -&gt; 非ONLINE或临时索引: reindex_index
+  -&gt; index_build / 并发索引构建流程</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>实现尽量复用PostgreSQL已有的 <code>REINDEX</code> 基础设施，使对象解析、权限检查、锁、事件触发器、进度报告、表空间迁移和并发重建保持与现有路径一致。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="词法与语法分析"><a class="anchor" href="#词法与语法分析"></a>1.2. 词法与语法分析</h3>
+<div class="paragraph">
+<p>Oracle关键字表 <code>src/include/oracle_parser/ora_kwlist.h</code> 增加以下非保留关键字：</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>REBUILD</code>；</p>
+</li>
+<li>
+<p><code>ONLINE</code>；</p>
+</li>
+<li>
+<p><code>NOPARALLEL</code>。</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><code>src/backend/oracle_parser/ora_gram.y</code> 在Oracle版 <code>ALTER INDEX</code> 语法中增加：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">ALTER INDEX qualified_name REBUILD rebuild_index_opt_list</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>rebuild_index_opt_list</code> 允许选项为空，也允许多个选项以任意顺序出现。每个选项转换成一个 <code>DefElem</code>：</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>语法</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>DefElem名称与参数</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>说明</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ONLINE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>online = true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">进入并发重建路径</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TABLESPACE name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tablespace = name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">目标表空间名称</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PARTITION name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>partition = name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">目标表分区名称</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PARALLEL N</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>parallel = N</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">显式Oracle并行度</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PARALLEL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>parallel = 0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">自动选择并行度</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NOPARALLEL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>noparallel = true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">强制串行</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>语法动作直接检查 <code>PARALLEL N</code> 的N必须大于0，因此 <code>PARALLEL 0</code> 在解析阶段报告参数错误。</p>
+</div>
+<div class="paragraph">
+<p>该语法只加入Oracle解析器。PostgreSQL兼容解析器不通过这条规则识别 <code>ALTER INDEX &#8230;&#8203; REBUILD</code>。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="oraalterindexrebuildstmt语句节点"><a class="anchor" href="#oraalterindexrebuildstmt语句节点"></a>1.3. OraAlterIndexRebuildStmt语句节点</h3>
+<div class="paragraph">
+<p><code>src/include/nodes/parsenodes.h</code> 定义新的解析树节点：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-c hljs" data-lang="c">typedef struct OraAlterIndexRebuildStmt
+{
+    NodeTag     type;
+    RangeVar   *relation;
+    List       *options;
+} OraAlterIndexRebuildStmt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>relation</code> 保存目标索引的限定名称，<code>options</code> 保存语法阶段生成的 <code>DefElem</code> 列表。节点采用PostgreSQL节点定义机制，因此可以随utility解析树进入标准命令处理流程。</p>
+</div>
+<div class="paragraph">
+<p><code>src/backend/tcop/utility.c</code> 将该节点接入以下utility基础设施：</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>ClassifyUtilityCommandAsReadOnly</code>：与 <code>REINDEX</code> 相同，允许在只读事务中执行，但不允许在并行worker或恢复模式中执行；</p>
+</li>
+<li>
+<p><code>ProcessUtilitySlow</code>：调用 <code>ExecOraAlterIndexRebuild</code>，事件触发器命令收集由后续REINDEX路径完成；</p>
+</li>
+<li>
+<p><code>CreateCommandTag</code>：返回 <code>CMDTAG_ALTER_INDEX</code>，客户端完成标签显示为 <code>ALTER INDEX</code>；</p>
+</li>
+<li>
+<p><code>GetCommandLogLevel</code>：与 <code>REINDEX</code> 一样使用 <code>LOGSTMT_ALL</code> 分类。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="选项解析与reindexparams映射"><a class="anchor" href="#选项解析与reindexparams映射"></a>1.4. 选项解析与ReindexParams映射</h3>
+<div class="paragraph">
+<p>核心入口 <code>ExecOraAlterIndexRebuild</code> 位于 <code>src/backend/commands/indexcmds.c</code>。函数遍历 <code>OraAlterIndexRebuildStmt.options</code>，提取 <code>online</code>、<code>tablespacename</code>、<code>partitionname</code> 和并行控制参数。</p>
+</div>
+<div class="paragraph">
+<p>为了复用原有接口，函数构造一个 <code>REINDEX_OBJECT_INDEX</code> 类型的合成 <code>ReindexStmt</code>。该对象主要用于下层错误上下文和事件触发器收集；实际参数通过 <code>ReindexParams</code> 传递。</p>
+</div>
+<div class="paragraph">
+<p><code>ReindexParams</code> 在 <code>src/include/catalog/index.h</code> 中增加 <code>nworkers</code> 字段：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-c hljs" data-lang="c">int nworkers;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>其内部约定为：</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>值</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>含义</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">自动选择；普通 <code>REBUILD</code> 和不带数字的 <code>PARALLEL</code> 都使用此值</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">强制串行；来自 <code>NOPARALLEL</code> 或 <code>PARALLEL 1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&gt; 0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">显式请求的PostgreSQL后台工作进程数</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Oracle并行度N表示N个实际数据处理参与者。PostgreSQL构建索引时leader也参与处理，所以入口函数按下式转换：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">PARALLEL 1      -&gt; nworkers = -1
+PARALLEL N&gt;=2   -&gt; nworkers = N - 1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>执行阶段显式拒绝 <code>PARALLEL</code> 与 <code>NOPARALLEL</code> 的组合，也拒绝重复的 <code>PARALLEL</code> 或重复的 <code>NOPARALLEL</code>。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="online与事务控制"><a class="anchor" href="#online与事务控制"></a>1.5. ONLINE与事务控制</h3>
+<div class="paragraph">
+<p>指定 <code>ONLINE</code> 时，入口函数执行两项映射：</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>在 <code>ReindexParams.options</code> 中设置 <code>REINDEXOPT_CONCURRENTLY</code>；</p>
+</li>
+<li>
+<p>调用 <code>PreventInTransactionBlock</code>，要求语句位于显式事务块之外。</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>非分区目标随后由 <code>ReindexIndex</code> 分派到 <code>ReindexRelationConcurrently</code>。带 <code>PARTITION</code> 的目标在定位叶子索引后直接进入同一并发重建函数。该路径使用多事务并发重建机制，因此不能包含在用户事务块中。</p>
+</div>
+<div class="paragraph">
+<p>临时索引是例外。<code>ReindexIndex</code> 检测到临时持久性后会改走普通 <code>reindex_index</code>；PARTITION分支也以相同方式对临时索引退化处理。其他会话无法访问当前会话的临时表，所以不需要并发构建。</p>
+</div>
+<div class="paragraph">
+<p>并发重建函数不读取本功能新增的 <code>ReindexParams.nworkers</code>。因此 <code>ONLINE</code> 与 <code>PARALLEL</code> 或 <code>NOPARALLEL</code> 同时出现时，入口函数发出WARNING，继续在线重建并忽略并行提示。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tablespace解析与权限检查"><a class="anchor" href="#tablespace解析与权限检查"></a>1.6. TABLESPACE解析与权限检查</h3>
+<div class="paragraph">
+<p>入口函数使用 <code>get_tablespace_oid</code> 把表空间名称转换成OID。目标不是数据库默认表空间时，通过 <code>object_aclcheck</code> 检查当前用户是否具有 <code>ACL_CREATE</code> 权限。</p>
+</div>
+<div class="paragraph">
+<p>解析完成的OID写入 <code>ReindexParams.tablespaceOid</code>；未指定表空间时使用 <code>InvalidOid</code>。下层普通重建和并发重建继续复用原有REINDEX表空间移动逻辑。</p>
+</div>
+<div class="paragraph">
+<p>普通重建的 <code>reindex_index</code> 使用 <code>CheckRelationTableSpaceMove</code> 判断是否确实需要移动，并更新 <code>pg_class</code> 的表空间信息、安排旧存储在事务提交时删除，再为索引建立新的物理存储。系统关系的移动由原有检查拒绝。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="partition目标定位"><a class="anchor" href="#partition目标定位"></a>1.7. PARTITION目标定位</h3>
+<div class="paragraph">
+<p>指定 <code>PARTITION</code> 后，入口函数不直接调用根索引的 <code>ReindexIndex</code>，而是执行以下步骤：</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>通过 <code>RangeVarGetRelidExtended</code> 解析并锁定用户指定的根索引；</p>
+</li>
+<li>
+<p>检查根对象的 <code>relkind</code> 必须为 <code>RELKIND_PARTITIONED_INDEX</code>；</p>
+</li>
+<li>
+<p>使用 <code>find_inheritance_children</code> 取得根索引的直接子索引；</p>
+</li>
+<li>
+<p>对每个子索引调用 <code>IndexGetRelation</code>，取得该索引所属的表分区OID；</p>
+</li>
+<li>
+<p>使用 <code>get_rel_name</code> 取得表分区名，并与语句中的 <code>partitionname</code> 比较；</p>
+</li>
+<li>
+<p>找到后只重建该子索引；没有匹配项则报告分区不存在。</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>这里特意按照表分区名匹配，而不是按照索引分区名匹配，以兼容Oracle语法。例如根索引为 <code>sales_id_idx</code>、表分区为 <code>sales_p1</code> 时，语句使用 <code>PARTITION sales_p1</code>，即使叶子索引具有另一个内部名称也不受影响。</p>
+</div>
+<div class="paragraph">
+<p>选中的对象必须是可物理重建的直接叶子索引。当前查找不递归多级分区树，也只比较不带模式限定的关系名称。</p>
+</div>
+<div class="paragraph">
+<p>PARTITION路径复制已有参数并设置 <code>REINDEXOPT_REPORT_PROGRESS</code>。非临时在线目标调用 <code>ReindexRelationConcurrently</code>，其余目标调用 <code>reindex_index</code>。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="普通索引与分区根索引分派"><a class="anchor" href="#普通索引与分区根索引分派"></a>1.8. 普通索引与分区根索引分派</h3>
+<div class="paragraph">
+<p>未指定 <code>PARTITION</code> 时，入口函数把合成的 <code>ReindexStmt</code> 和 <code>ReindexParams</code> 传给现有 <code>ReindexIndex</code>：</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>普通索引：根据 <code>ONLINE</code> 和持久性选择并发或普通重建；</p>
+</li>
+<li>
+<p>分区根索引：调用已有 <code>ReindexPartitions</code>，遍历并重建叶子索引分区；</p>
+</li>
+<li>
+<p>普通非在线索引：设置 <code>REINDEXOPT_REPORT_PROGRESS</code> 后调用 <code>reindex_index</code>。</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>这使普通索引、唯一索引、约束索引和分区索引继续使用成熟的REINDEX检查与构建机制。<code>reindex_index</code> 生成新的索引物理存储，调用访问方法重新构建内容，并保持原索引的目录身份和约束关系。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="锁与权限处理"><a class="anchor" href="#锁与权限处理"></a>1.9. 锁与权限处理</h3>
+<div class="paragraph">
+<p>目标解析使用 <code>RangeVarCallbackForReindexIndex</code>。回调先确认对象是普通索引或分区索引，再通过 <code>IndexGetRelation</code> 找到所属表，并检查当前用户对表的 <code>ACL_MAINTAIN</code> 权限。</p>
+</div>
+<div class="paragraph">
+<p>为避免表和索引之间的死锁，回调先锁定所属表，再由 <code>RangeVarGetRelidExtended</code> 锁定索引。主要锁模式如下：</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>路径</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>所属表</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>目标索引</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">普通重建</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ShareLock</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AccessExclusiveLock</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">在线重建</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ShareUpdateExclusiveLock</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ShareUpdateExclusiveLock</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>进入普通 <code>reindex_index</code> 后会以 <code>AccessExclusiveLock</code> 打开物理叶子索引。在线路径则使用已有的并发索引重建协议，在不同事务阶段管理旧索引和新索引。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="并行度传递与索引构建"><a class="anchor" href="#并行度传递与索引构建"></a>1.10. 并行度传递与索引构建</h3>
+<div class="paragraph">
+<p><code>src/backend/catalog/index.c</code> 的 <code>reindex_index</code> 根据 <code>ReindexParams.nworkers</code> 决定如何调用 <code>index_build</code>：</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>nworkers == -1</code>：把 <code>parallel</code> 参数设为false，完全跳过并行估算；</p>
+</li>
+<li>
+<p><code>nworkers == 0</code>：允许并行，交给 <code>index_build</code> 自动调用规划器估算；</p>
+</li>
+<li>
+<p><code>nworkers &gt; 0</code>：先调用带显式覆盖值的 <code>plan_create_index_workers</code>，把结果写入 <code>IndexInfo.ii_ParallelWorkers</code>。</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><code>index_build</code> 增加 <code>ii_ParallelWorkers == 0</code> 条件。显式路径已经填入工作进程数时，不再进行第二次自动估算；自动路径仍按原有逻辑工作。</p>
+</div>
+<div class="paragraph">
+<p><code>plan_create_index_workers</code> 在 <code>src/backend/optimizer/plan/planner.c</code> 中增加 <code>override_workers</code> 参数。值大于0时，函数仍执行以下前置检查：</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>服务器必须运行在postmaster下，且 <code>max_parallel_maintenance_workers</code> 不能为0；</p>
+</li>
+<li>
+<p>目标不能是临时表；</p>
+</li>
+<li>
+<p>索引表达式和部分索引谓词必须并行安全。</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>检查通过后，显式工作进程数取：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">Min(override_workers, max_parallel_maintenance_workers)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>显式覆盖跳过自动估算中的表大小和32 MB内存上限启发式，与显式 <code>parallel_workers</code> 存储参数的优先行为一致。最终是否能够启动全部请求进程，还取决于系统全局并行worker资源。</p>
+</div>
+<div class="paragraph">
+<p>只有声明 <code>amcanbuildparallel</code> 的访问方法会进入显式并行规划。当前框架中B-tree、GIN和BRIN支持并行构建；不支持的访问方法保持串行。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="事件触发器命令标签与进度报告"><a class="anchor" href="#事件触发器命令标签与进度报告"></a>1.11. 事件触发器、命令标签与进度报告</h3>
+<div class="paragraph">
+<p>入口函数构造的合成 <code>ReindexStmt</code> 会沿重建调用链传递。普通 <code>reindex_index</code> 使用它调用 <code>EventTriggerCollectSimpleCommand</code>，从而复用REINDEX路径的事件触发器收集。</p>
+</div>
+<div class="paragraph">
+<p>utility层把外部命令标签设置为 <code>ALTER INDEX</code>，而不是 <code>REINDEX</code>。这使客户端命令完成信息与用户提交的语法保持一致。</p>
+</div>
+<div class="paragraph">
+<p>普通单索引和显式PARTITION路径设置 <code>REINDEXOPT_REPORT_PROGRESS</code>。下层通过 <code>pgstat_progress_start_command(PROGRESS_COMMAND_CREATE_INDEX, &#8230;&#8203;)</code> 报告进度，命令类型记录为REINDEX，可以从 <code>pg_stat_progress_create_index</code> 观察执行状态。分区根索引则沿用 <code>ReindexPartitions</code> 的进度处理。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="回归测试"><a class="anchor" href="#回归测试"></a>1.12. 回归测试</h3>
+<div class="paragraph">
+<p>Oracle兼容回归测试输入和预期输出位于：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">src/oracle_test/regress/sql/alter_index.sql
+src/oracle_test/regress/expected/alter_index.out</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>测试通过 <code>src/oracle_test/regress/parallel_schedule</code> 注册，覆盖以下内容：</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>普通索引、主键索引、唯一索引和分区根索引重建；</p>
+</li>
+<li>
+<p>普通索引及分区索引的 <code>ONLINE</code> 重建；</p>
+</li>
+<li>
+<p><code>ONLINE</code> 在显式事务块中报错，以及临时索引退化为普通重建；</p>
+</li>
+<li>
+<p><code>TABLESPACE</code> 迁移、目录状态和不存在的表空间；</p>
+</li>
+<li>
+<p>按表分区名重建叶子索引，以及不存在分区、普通索引和叶子索引的错误路径；</p>
+</li>
+<li>
+<p><code>ONLINE</code>、<code>TABLESPACE</code> 和 <code>PARTITION</code> 的不同顺序与组合；</p>
+</li>
+<li>
+<p>数据完整性、主键扫描和唯一约束在重建后保持有效；</p>
+</li>
+<li>
+<p><code>NOPARALLEL</code>、<code>PARALLEL 1</code>、显式并行度、自动并行度和GUC上限；</p>
+</li>
+<li>
+<p><code>PARALLEL</code>/<code>NOPARALLEL</code> 与 <code>ONLINE</code>、<code>TABLESPACE</code>、<code>PARTITION</code> 的组合；</p>
+</li>
+<li>
+<p><code>PARALLEL 0</code>、互斥并行选项和数据完整性错误路径。</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>提交 <code>2b1b5d550d434883bd5bbf264a54e16e7e32de94</code> 在显式并行测试中关闭 <code>log_temp_files</code> 输出，避免不同运行环境产生非确定性日志；提交 <code>2d05e63d1e5b30eab3ebfce6425ec586bcc1e8c7</code> 又补充了表空间目录断言、稳定的索引扫描计划以及分区和并行选项组合测试。</p>
+</div>
+<div class="paragraph">
+<p>可通过以下命令运行Oracle兼容回归测试：</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sh hljs" data-lang="sh">make oracle-check</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="当前实现边界"><a class="anchor" href="#当前实现边界"></a>1.13. 当前实现边界</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>语法只由Oracle解析器提供；</p>
+</li>
+<li>
+<p><code>PARTITION</code> 只搜索根索引的直接子索引，目标需要是可物理重建的叶子索引；</p>
+</li>
+<li>
+<p>分区匹配只比较表分区的关系名，不比较模式名，也不按索引分区名匹配；</p>
+</li>
+<li>
+<p><code>ONLINE</code> 使用已有并发重建路径，不能在显式事务块中执行；</p>
+</li>
+<li>
+<p><code>ONLINE</code> 路径不使用 <code>ReindexParams.nworkers</code>，所以会忽略 <code>PARALLEL</code> 和 <code>NOPARALLEL</code>；</p>
+</li>
+<li>
+<p><code>PARALLEL N</code> 只控制请求的参与度，GUC上限、访问方法能力、安全检查和可用worker资源仍可能降低实际并行度；</p>
+</li>
+<li>
+<p>显式并行度跳过自动估算的大小与内存启发式，但不会绕过临时表和表达式并行安全检查；</p>
+</li>
+<li>
+<p><code>nworkers</code> 复用 <code>ReindexParams</code> 向下传递；未设置该字段的原有调用方使用零初始化，保持原来的自动并行行为。</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="identifier_hash_support_impl.html">标识符支持#字符</a></span>
+  <span class="next"><a href="reset_package_api_impl.html">包重置接口</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/vendor/lunr-languages.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

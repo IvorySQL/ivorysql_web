@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Feature Overview :: IvorySQL Document Site</title>
+    <link rel="canonical" href="https://docs.ivorysql.org/ivorysql-doc/v6.0/v6.0/compatibility_features_design/alter_index_rebuild_impl.html">
+    <link rel="prev" href="identifier_hash_support_impl.html">
+    <link rel="next" href="reset_package_api_impl.html">
+    <meta name="generator" content="Antora 3.1.7">
+    <link rel="stylesheet" href="../../../../_/css/site.css">
+    <script>var uiRootPath = '../../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://docs.ivorysql.org">IvorySQL Document Site</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://www.ivorysql.org/">Home</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="ivorysql-doc" data-version="v6.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../welcome.html">IvorySQL</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../about_ivorysql.html">About</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../welcome.html">Welcome</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../release_notes.html">Release</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Get Started</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/quick_start.html">Quick Start</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Deploy</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation_guide.html">Installation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cluster_setup.html">Cluster</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Oracle Compatibility</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_case_conversion.html">Case conversion</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_like_operator.html">LIKE operator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/anonymous_block.html">anonymous block</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_function_procedure.html">functions and stored procedures</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/builtin_types_functions.html">Built-in data types and built-in functions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/port_ip.html">ports and IP</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/xml_functions.html">XML Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/sequence.html">sequence</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/package.html">Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/invisible_column.html">Invisible Columns</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_rowid.html">RowID Column</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_out_parameter.html">OUT Parameter</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_type_rowtype.html">%Type &amp; %Rowtype</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_nls_parameter.html">NLS Parameters</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_force_view.html">Force View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_nested_function.html">Nested Subfunctions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_sys_guid.html">sys_guid Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_empty_string_to_null.html">Empty String to NULL</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_call_into.html">CALL INTO</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_read_only_view.html">Read Only View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/with_function_procedure_en.html">WITH FUNCTION/PROCEDURE</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_create_index_online.html">ONLINE Parameter for CREATE INDEX</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_stragg.html">STRAGG function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_alter_index_unusable_en.html">Alter Index Unusable</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbtimezone_en.html">dbtimezone</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_user_defined_exception.html">User-defined Exception</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR Loop Implicit Record Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_autonomous_transaction.html">Autonomous Transaction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_rownum_pseudocolumn.html">ROWNUM Pseudocolumn</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_identifier_hash_support.html">Identifier Hash Character Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_alter_index_rebuild.html">ALTER INDEX REBUILD</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_reset_package_api.html">Reset Package API</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_authid_definer_transaction_control.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_type_is_record.html">TYPE IS RECORD Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/to_number_scientific_notation.html">TO_NUMBER Scientific Notation Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_modify_column_compatibility.html">MODIFY Column Compatibility</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dynamic_performance_view.html">Dynamic Performance View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_xxx_cons_columns_view.html">XXX_CONS_COLUMNS View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_all_tab_columns_view.adoc">ALL_TAB_COLUMNS View</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_raw.html">UTL_RAW Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_url.html">UTL_URL Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_file.html">UTL_FILE Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_utl_match.html">UTL_MATCH Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/utl_encode.html">UTL_ENCODE Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_lock.html">DBMS_LOCK Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_output.html">DBMS_OUTPUT Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/dbms_random.html">DBMS_RANDOM Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_utility.html">DBMS_UTILITY Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_scheduler.html">DBMS_SCHEDULER Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_dbms_transaction.html">DBMS_TRANSACTION Package</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_ascii_function.html">ASCII Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_listagg_function.html">LISTAGG Aggregate Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_rawtohex_function.adoc">RAWTOHEX Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/nanvl.html">NANVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_lnnvl_function.html">LNNVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_lengthc_function.html">LENGTHC Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_to_binary_float_function.adoc">TO_BINARY_FLOAT Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_to_binary_double_function.adoc">TO_BINARY_DOUBLE Function</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../oracle_compatibility/compat_create_type_as_object_en.html">TYPE AS OBJECT</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Containerization and Cloud Service</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Containerization</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/k8s_deployment.html">K8S deployment</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/operator_deployment.html">Operator deployment</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/docker_podman_deployment.html">Docker &amp; Podman deployment</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../containerization/docker_swarm_compose_deployment.html">Docker Swarm &amp; Docker Compose deployment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Cloud Service Platform</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../cloud_platform/ivorysql_cloud_installation.html">IvorySQL Cloud Installation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../cloud_platform/ivorysql_cloud_usage.html">IvorySQL Cloud Usage</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL Ecosystem</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cpu_os_adaptation/cpu_architecture_adaptation.html">CPU Architecture Adaption</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cpu_os_adaptation/os_architecture_adaptation.html">Operating System Adaption</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Eco Component Adaption</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/ecosystem_overview.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/postgis.html">postgis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgddl.html">pgddl(DDL Extractor)</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_cron.html">pg_cron</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgsql_http.html">pgsql-http</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/plpgsql_check.html">plpgsql_check</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgroonga.html">pgroonga</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgaudit.html">pgaudit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgrouting.html">pgrouting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/system_stats.html">system_stats</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/wal2json.html">wal2json</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_stat_monitor.html">pg_stat_monitor</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_partman.html">pg_partman</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgbouncer.html">pgbouncer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/age.html">age</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_curl.html">pg_curl</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_textsearch.html">pg_textsearch</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_hint_plan.html">pg_hint_plan</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/redis_fdw.html">redis_fdw</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_show_plans.html">pg_show_plans</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_bigm.html">pg_bigm</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_profile.html">pg_profile</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_repack.html">pg_repack</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgdog.html">PgDog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_readonly_en.html">pg_readonly</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/zhparser_en.html">zhparser</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgbackrest.html">pgBackRest</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/set_user.html">set_user</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_jieba.html">pg_jieba</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pg_track_settings.html">pg_track_settings</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/postgresql_anonymizer_en.html">postgresql_anonymizer</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Monitor and O&amp;M</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/daily_monitoring.html">Monitoring</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../getting-started/daily_maintenance.html">Maintenance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operation_guide.html">Operation Management</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data Migration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../migration_guide.html">Migration</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL Developers</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/contribution_guide.html">Contribution Guide</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../developer_guide.html">Developer</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">IvorySQL Architecture Design</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Query Processing</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/dual_parser.html">Dual Parser</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Compatibility Framework</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/framework_design.html">Ivorysql frame design</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/guc_framework.html">GUC Framework</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/dual_mode_design.html">Dual-mode design</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../architecture/initdb_process.html">initdb Process</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Compatibility Features</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="like_operator.html">like</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="rowid.html">RowID</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="out_parameter.html">OUT Parameter</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="type_rowtype.html">%Type &amp; %Rowtype</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="nls_parameter.html">NLS Parameters</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="function_procedure.html">Function and stored procedure</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="nested_function.html">Nested Subfunctions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="force_view.html">Force View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="case_conversion.html">Case Conversion</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sys_guid_function.html">sys_guid Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="empty_string_to_null.html">Empty String to NULL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="call_into.html">CALL INTO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="read_only_view.html">Read Only View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="with_function_procedure_impl_en.html">WITH FUNCTION/PROCEDURE</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="create_index_online.html">ONLINE Parameter for CREATE INDEX</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="alter_index_unusable_impl_en.html">Alter Index Unusable</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="user_defined_exception.html">User-defined Exception</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR Loop Implicit Record Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="autonomous_transaction_impl.html">Autonomous Transaction</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="rownum_pseudocolumn_impl.html">ROWNUM Pseudocolumn</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="identifier_hash_support_impl.html">Identifier Hash Character Support</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="alter_index_rebuild_impl.html">ALTER INDEX REBUILD</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="reset_package_api_impl.html">Reset Package API</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/authid_definer_transaction_control_impl.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="type_is_record_impl.html">TYPE IS RECORD Declaration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/to_number_scientific_notation.html">TO_NUMBER Scientific Notation Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="modify_column_compatibility_impl.html">MODIFY Column Compatibility</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dynamic_performance_view_impl.html">Dynamic Performance View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="xxx_cons_columns_view_impl.html">XXX_CONS_COLUMNS View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/all_tab_columns_view_impl.adoc">ALL_TAB_COLUMNS View</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_raw_impl.html">UTL_RAW Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/utl_url_impl.adoc">UTL_URL Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_file_impl.html">UTL_FILE Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_match_impl.html">UTL_MATCH Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="utl_encode.html">UTL_ENCODE Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_lock_impl.html">DBMS_LOCK Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_output_impl.html">DBMS_OUTPUT Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_random.html">DBMS_RANDOM Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_utility_impl.html">DBMS_UTILITY Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_scheduler_impl.html">DBMS_SCHEDULER Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dbms_transaction_impl.html">DBMS_TRANSACTION Package</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="create_type_as_object_en.html">TYPE AS OBJECT</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Built-in Functions</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/sys_context.html">sys_context</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/userenv.html">userenv</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/rawtohex.html">rawtohex</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/stragg.html">stragg</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/dbtimezone_impl_en.html">dbtimezone</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/vsize_en.html">vsize</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/ascii_function_impl.adoc">ASCII Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="listagg_function_impl.html">LISTAGG Aggregate Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/rawtohex_function_impl.adoc">RAWTOHEX Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../oracle_builtin_functions/nanvl.html">NANVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lnnvl_function_impl.html">LNNVL Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lengthc_function_impl.html">LENGTHC Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/to_binary_float_function_impl.adoc">TO_BINARY_FLOAT Function</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="#v6.0/compatibility_features_design/to_binary_double_function_impl.adoc">TO_BINARY_DOUBLE Function</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../gb18030.html">GB18030 Character Set</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Reference</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools_reference.html">Tool Reference</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/asciidoc_syntax_reference.html">asciidoc grammar quick reference</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">FAQ</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contribution/faq.html">FAQ</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">IvorySQL</span>
+    <span class="version">v6.0</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../../../master/welcome.html">IvorySQL</a>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../master/welcome.html">master</a>
+        </li>
+        <li class="version is-current">
+          <a href="../welcome.html">v6.0</a>
+        </li>
+        <li class="version">
+          <a href="../../../v5.6/welcome.html">v5.6</a>
+        </li>
+        <li class="version">
+          <a href="../../../v5.4/welcome.html">v5.4</a>
+        </li>
+        <li class="version">
+          <a href="../../../v5.3/welcome.html">v5.3</a>
+        </li>
+        <li class="version">
+          <a href="../../../v5.1/welcome.html">v5.1</a>
+        </li>
+        <li class="version">
+          <a href="../../../v5.0/v5.0/welcome.html">v5.0</a>
+        </li>
+        <li class="version">
+          <a href="../../../v4.6/v4.6/welcome.html">v4.6</a>
+        </li>
+        <li class="version">
+          <a href="../../../v1.23/v1.23/welcome.html">v1.23</a>
+        </li>
+        <li class="version">
+          <a href="../../../v1.22/v1.22/welcome.html">v1.22</a>
+        </li>
+        <li class="version">
+          <a href="../../../v1.17/v1.17/welcome.html">v1.17</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../welcome.html">IvorySQL</a></li>
+    <li>IvorySQL Architecture Design</li>
+    <li>Compatibility Features</li>
+    <li><a href="alter_index_rebuild_impl.html">ALTER INDEX REBUILD</a></li>
+  </ul>
+</nav>
+  <div class="page-versions">
+  <button class="version-menu-toggle" title="switch to Chinese">EN</button>
+  <div class="version-menu">
+    <a class="version is-current" href="">EN</a>
+    <a class="version" href="../../../../cn/ivorysql-doc/v6.0/v6.0/compatibility_features_design/alter_index_rebuild_impl.html">CN</a>
+  </div>
+  </div>
+  <div class="edit-this-page"><a href="https://github.com/IvorySQL/ivorysql_docs/edit/v6.0/EN/modules/ROOT/pages/v6.0/compatibility_features_design/alter_index_rebuild_impl.adoc">Edit this Page</a></div>
+  </div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page"><strong>Feature Overview</strong></h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>IvorySQL implements <code>ALTER INDEX &#8230;&#8203; REBUILD</code> through an Oracle syntax extension, a new utility statement node, and reuse of the existing <code>REINDEX</code> execution path. The feature supports regular and online rebuilds, moving an index to another tablespace while rebuilding, selecting a leaf index partition by table-partition name, and explicit or automatic parallelism for non-online rebuilds.</p>
+</div>
+<div class="paragraph">
+<p>Basic usage is as follows:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SET ivorysql.compatible_mode = oracle;
+
+ALTER INDEX employee_name_idx REBUILD;
+ALTER INDEX employee_name_idx REBUILD ONLINE TABLESPACE fast_tbs;
+ALTER INDEX sales_id_idx REBUILD PARTITION sales_p1 PARALLEL 4;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="implementation"><a class="anchor" href="#implementation"></a>1. Implementation</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="overall-execution-flow"><a class="anchor" href="#overall-execution-flow"></a>1.1. Overall Execution Flow</h3>
+<div class="paragraph">
+<p>The primary index-rebuild execution flow is:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">Oracle lexer/parser
+  -&gt; OraAlterIndexRebuildStmt
+  -&gt; ProcessUtilitySlow
+  -&gt; ExecOraAlterIndexRebuild
+       -&gt; parse DefElem options and construct ReindexParams
+       -&gt; without PARTITION: ReindexIndex
+       -&gt; with PARTITION: locate the leaf index
+            -&gt; ONLINE: ReindexRelationConcurrently
+            -&gt; non-ONLINE or temporary index: reindex_index
+  -&gt; index_build / concurrent index-build process</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The implementation reuses the existing PostgreSQL <code>REINDEX</code> infrastructure as much as possible. Object resolution, privilege checking, locking, event triggers, progress reporting, tablespace migration, and concurrent rebuilding therefore remain consistent with existing paths.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="lexical-and-syntax-analysis"><a class="anchor" href="#lexical-and-syntax-analysis"></a>1.2. Lexical and Syntax Analysis</h3>
+<div class="paragraph">
+<p>The Oracle keyword list in <code>src/include/oracle_parser/ora_kwlist.h</code> adds the following unreserved keywords:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>REBUILD</code>;</p>
+</li>
+<li>
+<p><code>ONLINE</code>;</p>
+</li>
+<li>
+<p><code>NOPARALLEL</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><code>src/backend/oracle_parser/ora_gram.y</code> adds the following production to the Oracle version of <code>ALTER INDEX</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">ALTER INDEX qualified_name REBUILD rebuild_index_opt_list</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>rebuild_index_opt_list</code> can be empty and allows multiple options in any order. Each option is converted into a <code>DefElem</code>:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Syntax</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>DefElem name and argument</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Description</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ONLINE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>online = true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enter the concurrent rebuild path</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TABLESPACE name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tablespace = name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target tablespace name</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PARTITION name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>partition = name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target table-partition name</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PARALLEL N</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>parallel = N</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Explicit Oracle parallel degree</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PARALLEL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>parallel = 0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Automatically select parallelism</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NOPARALLEL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>noparallel = true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Force serial execution</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The grammar action directly checks that N in <code>PARALLEL N</code> is greater than zero. Consequently, <code>PARALLEL 0</code> reports an invalid-parameter error during parsing.</p>
+</div>
+<div class="paragraph">
+<p>This production is added only to the Oracle parser. The PostgreSQL-compatible parser does not recognize <code>ALTER INDEX &#8230;&#8203; REBUILD</code> through this rule.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="oraalterindexrebuildstmt-statement-node"><a class="anchor" href="#oraalterindexrebuildstmt-statement-node"></a>1.3. OraAlterIndexRebuildStmt Statement Node</h3>
+<div class="paragraph">
+<p><code>src/include/nodes/parsenodes.h</code> defines a new parse-tree node:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-c hljs" data-lang="c">typedef struct OraAlterIndexRebuildStmt
+{
+    NodeTag     type;
+    RangeVar   *relation;
+    List       *options;
+} OraAlterIndexRebuildStmt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>relation</code> stores the qualified name of the target index, while <code>options</code> stores the list of <code>DefElem</code> nodes produced by the grammar. The node uses PostgreSQL&#8217;s node-definition mechanism and can therefore travel through the standard utility parse-tree processing flow.</p>
+</div>
+<div class="paragraph">
+<p><code>src/backend/tcop/utility.c</code> integrates the node into the following utility infrastructure:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>ClassifyUtilityCommandAsReadOnly</code>: like <code>REINDEX</code>, the command is allowed in a read-only transaction but not in a parallel worker or recovery mode;</p>
+</li>
+<li>
+<p><code>ProcessUtilitySlow</code>: calls <code>ExecOraAlterIndexRebuild</code>; event-trigger command collection is performed by the subsequent REINDEX path;</p>
+</li>
+<li>
+<p><code>CreateCommandTag</code>: returns <code>CMDTAG_ALTER_INDEX</code>, so the client completion tag is <code>ALTER INDEX</code>;</p>
+</li>
+<li>
+<p><code>GetCommandLogLevel</code>: classifies the command as <code>LOGSTMT_ALL</code>, like <code>REINDEX</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="option-parsing-and-reindexparams-mapping"><a class="anchor" href="#option-parsing-and-reindexparams-mapping"></a>1.4. Option Parsing and ReindexParams Mapping</h3>
+<div class="paragraph">
+<p>The main entry point, <code>ExecOraAlterIndexRebuild</code>, is in <code>src/backend/commands/indexcmds.c</code>. It iterates over <code>OraAlterIndexRebuildStmt.options</code> and extracts <code>online</code>, <code>tablespacename</code>, <code>partitionname</code>, and the parallel-control arguments.</p>
+</div>
+<div class="paragraph">
+<p>To reuse existing interfaces, the function constructs a synthetic <code>ReindexStmt</code> of type <code>REINDEX_OBJECT_INDEX</code>. Lower layers mainly use this object for error context and event-trigger collection; actual parameters are passed through <code>ReindexParams</code>.</p>
+</div>
+<div class="paragraph">
+<p><code>ReindexParams</code> in <code>src/include/catalog/index.h</code> adds an <code>nworkers</code> field:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-c hljs" data-lang="c">int nworkers;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Its internal convention is:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Value</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Meaning</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Automatic selection; both plain <code>REBUILD</code> and <code>PARALLEL</code> without a number use this value</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Force serial execution; produced by <code>NOPARALLEL</code> or <code>PARALLEL 1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&gt; 0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Explicit number of PostgreSQL background workers to request</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Oracle parallel degree N represents N active data-processing participants. Because the PostgreSQL leader also participates in an index build, the entry point applies this mapping:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">PARALLEL 1      -&gt; nworkers = -1
+PARALLEL N&gt;=2   -&gt; nworkers = N - 1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The execution stage explicitly rejects a combination of <code>PARALLEL</code> and <code>NOPARALLEL</code>, as well as repeated <code>PARALLEL</code> or repeated <code>NOPARALLEL</code> options.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="online-and-transaction-control"><a class="anchor" href="#online-and-transaction-control"></a>1.5. ONLINE and Transaction Control</h3>
+<div class="paragraph">
+<p>When <code>ONLINE</code> is specified, the entry point performs two mappings:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>It sets <code>REINDEXOPT_CONCURRENTLY</code> in <code>ReindexParams.options</code>.</p>
+</li>
+<li>
+<p>It calls <code>PreventInTransactionBlock</code>, requiring the command to run outside an explicit transaction block.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>For a non-partition target, <code>ReindexIndex</code> subsequently dispatches to <code>ReindexRelationConcurrently</code>. With <code>PARTITION</code>, the same concurrent rebuild function is called directly after locating the leaf index. This path uses a multi-transaction concurrent-rebuild mechanism and therefore cannot be enclosed in a user transaction block.</p>
+</div>
+<div class="paragraph">
+<p>Temporary indexes are an exception. When <code>ReindexIndex</code> detects temporary persistence, it switches to ordinary <code>reindex_index</code>; the PARTITION branch applies the same fallback. Other sessions cannot access the current session&#8217;s temporary table, so a concurrent build is unnecessary.</p>
+</div>
+<div class="paragraph">
+<p>The concurrent rebuild function does not read the newly added <code>ReindexParams.nworkers</code>. If <code>ONLINE</code> appears with <code>PARALLEL</code> or <code>NOPARALLEL</code>, the entry point issues a WARNING, continues the online rebuild, and ignores the parallel hint.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tablespace-resolution-and-privilege-checks"><a class="anchor" href="#tablespace-resolution-and-privilege-checks"></a>1.6. TABLESPACE Resolution and Privilege Checks</h3>
+<div class="paragraph">
+<p>The entry point converts the tablespace name to an OID with <code>get_tablespace_oid</code>. If the target is not the database default tablespace, <code>object_aclcheck</code> verifies that the current user has <code>ACL_CREATE</code> privilege.</p>
+</div>
+<div class="paragraph">
+<p>The resolved OID is stored in <code>ReindexParams.tablespaceOid</code>; <code>InvalidOid</code> is used when no tablespace is specified. Lower-level regular and concurrent rebuild paths continue to reuse the existing REINDEX tablespace-movement logic.</p>
+</div>
+<div class="paragraph">
+<p>For a regular rebuild, <code>reindex_index</code> uses <code>CheckRelationTableSpaceMove</code> to determine whether a move is necessary. It updates the tablespace information in <code>pg_class</code>, schedules deletion of the old storage at transaction commit, and creates new physical index storage. Existing checks reject attempts to move system relations.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="locating-a-partition-target"><a class="anchor" href="#locating-a-partition-target"></a>1.7. Locating a PARTITION Target</h3>
+<div class="paragraph">
+<p>When <code>PARTITION</code> is specified, the entry point does not call <code>ReindexIndex</code> for the root directly. Instead, it performs these steps:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Resolve and lock the user-specified root index with <code>RangeVarGetRelidExtended</code>.</p>
+</li>
+<li>
+<p>Verify that the root object&#8217;s <code>relkind</code> is <code>RELKIND_PARTITIONED_INDEX</code>.</p>
+</li>
+<li>
+<p>Obtain the root index&#8217;s direct child indexes with <code>find_inheritance_children</code>.</p>
+</li>
+<li>
+<p>Call <code>IndexGetRelation</code> for each child index to obtain the OID of its underlying table partition.</p>
+</li>
+<li>
+<p>Obtain the table-partition name with <code>get_rel_name</code> and compare it with the statement&#8217;s <code>partitionname</code>.</p>
+</li>
+<li>
+<p>Rebuild only the matching child index, or report that the partition does not exist if no match is found.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Matching by table-partition name rather than index-partition name is intentional for Oracle syntax compatibility. For example, if the root index is <code>sales_id_idx</code> and the table partition is <code>sales_p1</code>, the statement uses <code>PARTITION sales_p1</code> regardless of the leaf index&#8217;s internal name.</p>
+</div>
+<div class="paragraph">
+<p>The selected object must be a directly attached leaf index with physical storage. The current lookup does not recurse through a multi-level partition tree and compares only schema-unqualified relation names.</p>
+</div>
+<div class="paragraph">
+<p>The PARTITION path copies the existing parameters and sets <code>REINDEXOPT_REPORT_PROGRESS</code>. A non-temporary online target calls <code>ReindexRelationConcurrently</code>; all other targets call <code>reindex_index</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="dispatch-for-regular-indexes-and-partitioned-index-roots"><a class="anchor" href="#dispatch-for-regular-indexes-and-partitioned-index-roots"></a>1.8. Dispatch for Regular Indexes and Partitioned-Index Roots</h3>
+<div class="paragraph">
+<p>When <code>PARTITION</code> is absent, the entry point passes the synthetic <code>ReindexStmt</code> and <code>ReindexParams</code> to the existing <code>ReindexIndex</code> function:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Regular index: select concurrent or regular rebuilding according to <code>ONLINE</code> and persistence.</p>
+</li>
+<li>
+<p>Partitioned-index root: call the existing <code>ReindexPartitions</code> function to traverse and rebuild leaf index partitions.</p>
+</li>
+<li>
+<p>Regular non-online index: set <code>REINDEXOPT_REPORT_PROGRESS</code> and call <code>reindex_index</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Regular indexes, unique indexes, constraint indexes, and partitioned indexes therefore continue to use the mature REINDEX checks and build machinery. <code>reindex_index</code> creates new physical storage, invokes the access method to rebuild the contents, and preserves the original index&#8217;s catalog identity and constraint association.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="lock-and-privilege-handling"><a class="anchor" href="#lock-and-privilege-handling"></a>1.9. Lock and Privilege Handling</h3>
+<div class="paragraph">
+<p>Target resolution uses <code>RangeVarCallbackForReindexIndex</code>. The callback first verifies that the object is a regular or partitioned index, finds the underlying table through <code>IndexGetRelation</code>, and checks the current user&#8217;s <code>ACL_MAINTAIN</code> privilege on that table.</p>
+</div>
+<div class="paragraph">
+<p>To avoid deadlocks between the table and index, the callback locks the underlying table before <code>RangeVarGetRelidExtended</code> locks the index. The principal lock modes are:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Path</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Underlying table</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Target index</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Regular rebuild</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ShareLock</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AccessExclusiveLock</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Online rebuild</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ShareUpdateExclusiveLock</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ShareUpdateExclusiveLock</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>After entering regular <code>reindex_index</code>, the physical leaf index is opened with <code>AccessExclusiveLock</code>. The online path uses the existing concurrent index-rebuild protocol to manage the old and new indexes across transaction stages.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="passing-parallelism-to-the-index-build"><a class="anchor" href="#passing-parallelism-to-the-index-build"></a>1.10. Passing Parallelism to the Index Build</h3>
+<div class="paragraph">
+<p>In <code>src/backend/catalog/index.c</code>, <code>reindex_index</code> determines how to call <code>index_build</code> from <code>ReindexParams.nworkers</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>nworkers == -1</code>: set the <code>parallel</code> argument to false and skip parallel estimation entirely.</p>
+</li>
+<li>
+<p><code>nworkers == 0</code>: allow parallel execution and let <code>index_build</code> invoke the planner for automatic estimation.</p>
+</li>
+<li>
+<p><code>nworkers &gt; 0</code>: first call <code>plan_create_index_workers</code> with the explicit override and store the result in <code>IndexInfo.ii_ParallelWorkers</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><code>index_build</code> adds an <code>ii_ParallelWorkers == 0</code> condition. If the explicit path has already populated the worker count, a second automatic estimate is not performed; the automatic path continues to behave as before.</p>
+</div>
+<div class="paragraph">
+<p><code>plan_create_index_workers</code> in <code>src/backend/optimizer/plan/planner.c</code> adds an <code>override_workers</code> parameter. When its value is greater than zero, the function still performs these preliminary checks:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the server must be running under the postmaster and <code>max_parallel_maintenance_workers</code> must not be zero;</p>
+</li>
+<li>
+<p>the target must not be a temporary table;</p>
+</li>
+<li>
+<p>index expressions and partial-index predicates must be parallel-safe.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>After these checks, the explicit worker count is:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">Min(override_workers, max_parallel_maintenance_workers)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>An explicit override skips the table-size and 32 MB memory-cap heuristics used by automatic estimation, consistently with the priority of an explicit <code>parallel_workers</code> storage parameter. Whether all requested processes can actually start still depends on the global parallel-worker resources available to the system.</p>
+</div>
+<div class="paragraph">
+<p>Only an access method declaring <code>amcanbuildparallel</code> enters explicit parallel planning. In the current framework, B-tree, GIN, and BRIN support parallel builds; unsupported access methods remain serial.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="event-triggers-command-tags-and-progress-reporting"><a class="anchor" href="#event-triggers-command-tags-and-progress-reporting"></a>1.11. Event Triggers, Command Tags, and Progress Reporting</h3>
+<div class="paragraph">
+<p>The synthetic <code>ReindexStmt</code> constructed by the entry point is passed down the rebuild call chain. Regular <code>reindex_index</code> uses it when calling <code>EventTriggerCollectSimpleCommand</code>, thereby reusing the event-trigger collection of the REINDEX path.</p>
+</div>
+<div class="paragraph">
+<p>The utility layer sets the external command tag to <code>ALTER INDEX</code>, not <code>REINDEX</code>. Client completion information therefore matches the syntax submitted by the user.</p>
+</div>
+<div class="paragraph">
+<p>The regular single-index path and the explicit PARTITION path set <code>REINDEXOPT_REPORT_PROGRESS</code>. Lower layers call <code>pgstat_progress_start_command(PROGRESS_COMMAND_CREATE_INDEX, &#8230;&#8203;)</code>, recording the command type as REINDEX and exposing its state through <code>pg_stat_progress_create_index</code>. A partitioned-index root uses the existing <code>ReindexPartitions</code> progress handling.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="regression-tests"><a class="anchor" href="#regression-tests"></a>1.12. Regression Tests</h3>
+<div class="paragraph">
+<p>The Oracle compatibility regression input and expected output are located at:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">src/oracle_test/regress/sql/alter_index.sql
+src/oracle_test/regress/expected/alter_index.out</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The test is registered in <code>src/oracle_test/regress/parallel_schedule</code> and covers:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>rebuilding regular, primary-key, unique, and partitioned-root indexes;</p>
+</li>
+<li>
+<p><code>ONLINE</code> rebuilds of regular and partitioned indexes;</p>
+</li>
+<li>
+<p>rejection of <code>ONLINE</code> in an explicit transaction block and fallback for temporary indexes;</p>
+</li>
+<li>
+<p><code>TABLESPACE</code> migration, catalog state, and a nonexistent tablespace;</p>
+</li>
+<li>
+<p>rebuilding a leaf index by table-partition name, and error paths for nonexistent partitions, regular indexes, and leaf indexes;</p>
+</li>
+<li>
+<p>different orders and combinations of <code>ONLINE</code>, <code>TABLESPACE</code>, and <code>PARTITION</code>;</p>
+</li>
+<li>
+<p>preservation of data integrity, primary-key scans, and uniqueness constraints after rebuilding;</p>
+</li>
+<li>
+<p><code>NOPARALLEL</code>, <code>PARALLEL 1</code>, explicit parallelism, automatic parallelism, and the GUC limit;</p>
+</li>
+<li>
+<p>combinations of <code>PARALLEL</code>/<code>NOPARALLEL</code> with <code>ONLINE</code>, <code>TABLESPACE</code>, and <code>PARTITION</code>;</p>
+</li>
+<li>
+<p>error paths for <code>PARALLEL 0</code> and mutually exclusive parallel options, plus data-integrity checks.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Commit <code>2b1b5d550d434883bd5bbf264a54e16e7e32de94</code> disables <code>log_temp_files</code> output in the explicit-parallel test to avoid nondeterministic logs across environments. Commit <code>2d05e63d1e5b30eab3ebfce6425ec586bcc1e8c7</code> adds tablespace catalog assertions, stable index-scan plans, and additional partition and parallel-option combination tests.</p>
+</div>
+<div class="paragraph">
+<p>Run the Oracle compatibility regression tests with:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sh hljs" data-lang="sh">make oracle-check</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="current-implementation-boundaries"><a class="anchor" href="#current-implementation-boundaries"></a>1.13. Current Implementation Boundaries</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>The syntax is provided only by the Oracle parser.</p>
+</li>
+<li>
+<p><code>PARTITION</code> searches only direct child indexes of the root, and the target must be a leaf index with physical storage.</p>
+</li>
+<li>
+<p>Partition matching compares the table partition&#8217;s relation name only; it does not compare schema names or index-partition names.</p>
+</li>
+<li>
+<p><code>ONLINE</code> uses the existing concurrent rebuild path and cannot run inside an explicit transaction block.</p>
+</li>
+<li>
+<p>The <code>ONLINE</code> path does not use <code>ReindexParams.nworkers</code>, so it ignores <code>PARALLEL</code> and <code>NOPARALLEL</code>.</p>
+</li>
+<li>
+<p><code>PARALLEL N</code> controls only the requested participation level. GUC limits, access-method capabilities, safety checks, and available worker resources can reduce actual parallelism.</p>
+</li>
+<li>
+<p>Explicit parallelism skips the size and memory heuristics of automatic estimation, but does not bypass temporary-table or expression parallel-safety checks.</p>
+</li>
+<li>
+<p><code>nworkers</code> is carried through the reused <code>ReindexParams</code> structure. Existing callers that do not set it use zero initialization and retain the original automatic-parallelism behavior.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="identifier_hash_support_impl.html">Identifier Hash Character Support</a></span>
+  <span class="next"><a href="reset_package_api_impl.html">Reset Package API</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+
+</footer>
+<script id="site-script" src="../../../../_/js/site.js" data-ui-root-path="../../../../_"></script>
+<script async src="../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../_/js/vendor/lunr.js"></script>
+<script src="../../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../../.." data-snippet-length="100" data-stylesheet="../../../../_/css/search.css"></script>
+<script async src="../../../../search-index.js"></script>
+  </body>
+</html>

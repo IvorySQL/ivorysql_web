@@ -193,9 +193,6 @@
     <a class="nav-link" href="compat_dynamic_performance_view.html">动态性能视图</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_xxx_cons_columns_view.adoc">约束列视图</a>
-  </li>
-  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="compat_all_tab_columns_view.html">表列信息视图</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -248,9 +245,6 @@
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="compat_lengthc_function.html">字符长度函数</a>
-  </li>
-  <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#v6.0/oracle_compatibility/compat_dbtimezone_function.adoc">数据库时区函数</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="#v6.0/oracle_compatibility/compat_to_binary_float_function.adoc">二进制浮点转换函数</a>
@@ -564,9 +558,6 @@
     <a class="nav-link" href="../compatibility_features_design/dynamic_performance_view_impl.html">动态性能视图</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#v6.0/compatibility_features_design/xxx_cons_columns_view_impl.adoc">约束列视图</a>
-  </li>
-  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../compatibility_features_design/all_tab_columns_view_impl.html">表列信息视图</a>
   </li>
   <li class="nav-item" data-depth="4">
@@ -844,6 +835,20 @@ ALTER INDEX idx_emp_email UNUSABLE;
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">-- 装载前禁用索引维护
 ALTER INDEX idx_emp_email UNUSABLE;
+
+-- 创建暂存表
+CREATE TABLE staging_emp (
+      id    int,
+      email text
+);
+
+-- 插入测试数据
+INSERT INTO staging_emp (id, email) VALUES
+      (1, 'alice@example.com'),
+      (2, 'bob@example.com'),
+      (3, 'carol@example.com'),
+      (4, 'david@example.com'),
+      (5, 'eva@example.com');
 
 -- 批量装载数据（跳过索引维护开销）
 INSERT INTO emp SELECT * FROM staging_emp;

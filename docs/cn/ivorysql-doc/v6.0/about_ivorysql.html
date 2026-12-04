@@ -160,7 +160,7 @@
     <a class="nav-link" href="oracle_compatibility/compat_user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="oracle_compatibility/compat_for_loop_implicit_record.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="oracle_compatibility/compat_autonomous_transaction.html">自治事务</a>
@@ -178,7 +178,7 @@
     <a class="nav-link" href="oracle_compatibility/compat_reset_package_api.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="oracle_compatibility/compat_authid_definer_transaction_control.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="oracle_compatibility/compat_type_is_record.html">包类型记录声明</a>
@@ -247,10 +247,10 @@
     <a class="nav-link" href="oracle_compatibility/compat_lengthc_function.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="oracle_compatibility/compat_to_binary_float_function.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="oracle_compatibility/compat_to_binary_double_function.html">双精度浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="oracle_compatibility/compat_create_type_as_object.html">类型对象</a>
@@ -433,6 +433,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ecosystem_components/pgtt.html">pgtt</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -558,7 +561,7 @@
     <a class="nav-link" href="compatibility_features_design/user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="compatibility_features_design/for_loop_implicit_record_impl.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="compatibility_features_design/autonomous_transaction_impl.html">自治事务</a>
@@ -576,7 +579,7 @@
     <a class="nav-link" href="compatibility_features_design/reset_package_api_impl.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="compatibility_features_design/authid_definer_transaction_control_impl.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="compatibility_features_design/type_is_record_impl.html">包类型记录声明</a>
@@ -672,10 +675,10 @@
     <a class="nav-link" href="compatibility_features_design/lengthc_function_impl.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="compatibility_features_design/to_binary_float_function_impl.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="compatibility_features_design/to_binary_double_function_impl.html">双精度浮点转换函数</a>
   </li>
 </ul>
   </li>
@@ -909,78 +912,6 @@
 <div class="sectionbody">
 <div class="paragraph">
 <p>IvorySQL是一个功能强大的开源对象关系数据库管理系统(ORDBMS)。 用于安全地存储数据，支持最佳做法，并允许在处理请求时检索它们。除此之外，还兼容了Oracle的语法，适用于使用Oracle的场景。</p>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="与oracle的兼容性"><a class="anchor" href="#与oracle的兼容性"></a>3. 与Oracle的兼容性</h2>
-<div class="sectionbody">
-<div class="ulist">
-<ul>
-<li>
-<p>大小写转换</p>
-</li>
-<li>
-<p>LIKE操作符</p>
-</li>
-<li>
-<p>匿名块</p>
-</li>
-<li>
-<p>函数与存储过程</p>
-</li>
-<li>
-<p>内置数据类型与内置函数</p>
-</li>
-<li>
-<p>端口与IP</p>
-</li>
-<li>
-<p>XML函数</p>
-</li>
-<li>
-<p>sequence</p>
-</li>
-<li>
-<p>包</p>
-</li>
-<li>
-<p>不可见列</p>
-</li>
-<li>
-<p>RowID</p>
-</li>
-<li>
-<p>OUT 参数</p>
-</li>
-<li>
-<p>%TYPE、%ROWTYPE</p>
-</li>
-<li>
-<p>NLS 参数</p>
-</li>
-<li>
-<p>Force View</p>
-</li>
-<li>
-<p>嵌套子函数</p>
-</li>
-<li>
-<p>sys_guid 函数</p>
-</li>
-<li>
-<p>空字符串转null</p>
-</li>
-<li>
-<p>CALL INTO</p>
-</li>
-<li>
-<p>视图只读</p>
-</li>
-<li>
-<p>WITH FUNCTION/PROCEDURE</p>
-</li>
-</ul>
 </div>
 </div>
 </div>

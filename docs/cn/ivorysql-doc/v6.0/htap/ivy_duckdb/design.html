@@ -160,7 +160,7 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_for_loop_implicit_record.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_autonomous_transaction.html">自治事务</a>
@@ -178,7 +178,7 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_reset_package_api.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_authid_definer_transaction_control.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_type_is_record.html">包类型记录声明</a>
@@ -247,10 +247,10 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_lengthc_function.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_to_binary_float_function.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_to_binary_double_function.html">双精度浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_create_type_as_object.html">类型对象</a>
@@ -433,6 +433,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../ecosystem_components/pgtt.html">pgtt</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -558,7 +561,7 @@
     <a class="nav-link" href="../../compatibility_features_design/user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="../../compatibility_features_design/for_loop_implicit_record_impl.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../../compatibility_features_design/autonomous_transaction_impl.html">自治事务</a>
@@ -576,7 +579,7 @@
     <a class="nav-link" href="../../compatibility_features_design/reset_package_api_impl.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="../../compatibility_features_design/authid_definer_transaction_control_impl.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../../compatibility_features_design/type_is_record_impl.html">包类型记录声明</a>
@@ -672,10 +675,10 @@
     <a class="nav-link" href="../../compatibility_features_design/lengthc_function_impl.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="../../compatibility_features_design/to_binary_float_function_impl.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="../../compatibility_features_design/to_binary_double_function_impl.html">双精度浮点转换函数</a>
   </li>
 </ul>
   </li>
@@ -797,42 +800,153 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p><code>ivy_duckdb</code> 是 <code>pg_duckdb</code> 在 IvorySQL 上的适配。它把 DuckDB 的向量化执行引擎嵌入 IvorySQL，支持直接分析原有行存表。</p>
+<p><code>ivy_duckdb</code> 是 <code>pg_duckdb</code> 在 IvorySQL 上的适配版本。IvorySQL 6.0 使用基于 <code>pg_duckdb</code> 1.2.2 和 DuckDB 2.0.1 的版本，数据库中的扩展名为 <code>pg_duckdb</code>。应用通过原有的 IvorySQL 连接提交 SQL。IvorySQL 负责解析语句、解析表与列的类型并建立事务上下文，DuckDB 负责执行符合条件的分析操作。该扩展支持直接分析 IvorySQL 行存表、查询外部文件，以及将查询结果写入 IvorySQL 普通表。</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="查询执行路径"><a class="anchor" href="#查询执行路径"></a>1. 查询执行路径</h2>
+<h2 id="查询路由与执行计划"><a class="anchor" href="#查询路由与执行计划"></a>1. 查询路由与执行计划</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>IvorySQL 解析和改写 SQL 后，<code>ivy_duckdb</code> 的规划钩子检查查询树中的表和函数，决定是否尝试生成 DuckDB 计划。</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">查询类型</th>
+<th class="tableblock halign-left valign-top">路由规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">普通业务表上的查询</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">默认由 IvorySQL 规划。设置 <code>duckdb.force_execution = on</code> 后，扩展会尝试为符合条件的查询生成 DuckDB 计划。计划无法生成时，可以回退到 IvorySQL 规划器。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">使用 DuckDB 专属能力的查询</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">调用 <code>read_parquet()</code> 或读取通过 DuckDB 扫描插件访问的 Mooncake 镜像时，查询使用 DuckDB 路径，即使 <code>duckdb.force_execution</code> 为 <code>off</code>。无法生成可执行计划时返回错误。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>扩展把 IvorySQL 查询树转换成 DuckDB 可解析的 SQL。DuckDB 在准备语句时确定输出列名和类型，扩展将输出类型映射回 IvorySQL，并构造 <code>Custom Scan (DuckDBScan)</code> 节点。执行时，该节点接收 DuckDB 结果，再通过应用原有的 IvorySQL 连接返回。参见 <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/src/pgduckdb_hooks.cpp#L264">规划钩子</a>和 <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/src/pgduckdb_planner.cpp#L435">计划节点构造</a>。</p>
+</div>
+<div class="openblock">
+<div class="content">
 <div class="literalblock">
 <div class="content">
-<pre>SQL 客户端 -&gt; IvorySQL -&gt; pg_duckdb / DuckDB -&gt; 扫描 IvorySQL 行存表</pre>
+<pre>SQL 客户端
+  -&gt; IvorySQL 解析与改写
+  -&gt; ivy_duckdb 规划钩子
+     |-- 原生执行或规划回退 -&gt; IvorySQL 执行器 -&gt; 返回结果
+     |-- DuckDB 执行 -&gt; Custom Scan (DuckDBScan)
+     |     -&gt; DuckDB 向量化执行
+     |          |-- PostgresScan：按快照读取 IvorySQL 行存表
+     |          |-- 文件扫描：Parquet、CSV、JSON
+     |          +-- 扫描插件：Mooncake 镜像
+     |     -&gt; 返回结果
+     +-- 必须使用 DuckDB 且无法生成计划 -&gt; 返回错误</pre>
 </div>
 </div>
-<div class="paragraph">
-<p>客户端使用原有数据库连接提交 SQL。对仅访问 IvorySQL 表的查询，<code>duckdb.force_execution</code> 控制是否尝试交给 DuckDB 执行。使用 DuckDB 专属能力的查询也可以由该扩展处理。DuckDB 执行支持的扫描、过滤和聚合，再通过 IvorySQL 连接返回结果。业务仍可使用原来的表、索引和写入接口。</p>
 </div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="sql-与类型边界"><a class="anchor" href="#sql-与类型边界"></a>2. SQL 与类型边界</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>执行过程中，扩展需要在 IvorySQL 和 DuckDB 之间传递查询、列类型和结果。<code>ivy_duckdb</code> 包含面向 IvorySQL Oracle 兼容类型的适配。具体能否执行仍取决于 SQL 所用的操作符、函数、数据类型和安装的扩展版本。</p>
-</div>
-<div class="paragraph">
-<p>验证时可以对同一条 SQL 分别记录 IvorySQL 和 DuckDB 路径的 <code>EXPLAIN</code>、结果和耗时。日期时间、数值精度和隐式转换适合纳入对照用例。</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="资源和数据读取"><a class="anchor" href="#资源和数据读取"></a>3. 资源和数据读取</h2>
+<h2 id="行存表扫描与数据可见性"><a class="anchor" href="#行存表扫描与数据可见性"></a>2. 行存表扫描与数据可见性</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>DuckDB 查询在实例内运行，会与事务业务共享 CPU、内存和 I/O。DuckDB 的内存与线程参数按使用 DuckDB 的连接生效，因此并发分析时需要按连接数评估资源。直接分析原表时，查询读取原表数据。需要持续维护列存副本时，见 <a href="../ivy_mooncake/design.html" class="xref page">ivy_mooncake 技术设计</a>。</p>
+<p>查询业务原表时，DuckDB 通过 <code>PostgresScan</code> 读取表数据。扩展根据所需列和可下推的过滤条件构造扫描语句，再由 IvorySQL 原生规划器选择扫描计划。下推的条件在行存扫描阶段处理，可以减少跨引擎传递的数据。扫描使用当前语句的活动事务快照，只读取 IvorySQL 在该快照下可见的行。参见 <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/src/scan/postgres_scan.cpp#L359">扫描语句构造</a>和 <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/src/scan/postgres_table_reader.cpp#L75">原生扫描与活动快照</a>。</p>
 </div>
 <div class="paragraph">
-<p>配置项及版本说明见 <a href="https://github.com/IvorySQL/ivy_duckdb">ivy_duckdb 项目</a>和 <a href="https://github.com/IvorySQL/ivy_duckdb/blob/main/docs/settings.md">DuckDB 配置参考</a>。</p>
+<p>扫描产生的行按批次转换为 DuckDB 列向量，供聚合、排序和关联等算子处理。行存扫描、类型转换和向量化执行都会影响总耗时。评估收益时，可分别比较大范围扫描和分组统计，以及原生规划器能用索引快速定位少量记录的查询。</p>
+</div>
+<div class="paragraph">
+<p>需要持续维护 Iceberg 列存镜像时，<code>ivy_mooncake</code> 创建镜像，<code>ivy_moonlink</code> 同步源表变更，<code>ivy_duckdb</code> 通过扫描插件读取镜像。直接查询原表时，事务快照决定可见的行。查询镜像时，结果取决于镜像已应用的变更。参见 <a href="../ivy_mooncake/design.html" class="xref page">ivy_mooncake 技术设计</a>。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="外部文件查询与结果写回"><a class="anchor" href="#外部文件查询与结果写回"></a>3. 外部文件查询与结果写回</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>通过 <code>read_parquet()</code>、<code>read_csv()</code> 和 <code>read_json()</code> 可以筛选或聚合外部文件数据，也可以将文件数据与 IvorySQL 表关联。数据库服务端解析文件路径。外部访问受 DuckDB 执行角色、服务端文件权限和扩展配置控制，包括 <code>duckdb.enable_external_access</code> 和 <code>duckdb.allowed_directories</code>。参见 <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/docs/functions.md#data-lake-functions">文件读取函数</a>和 <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/docs/settings.md#duckdbpostgres_role">权限与外部访问设置</a>。</p>
+</div>
+<div class="paragraph">
+<p>对于符合条件的 <code>INSERT INTO &#8230;&#8203; SELECT</code>，DuckDB 执行 <code>SELECT</code> 部分，IvorySQL 保留原生 <code>ModifyTable</code> 节点。DuckDB 产出的行由 IvorySQL 写入目标表，约束检查、索引维护和事务提交也由 IvorySQL 处理。通过 <code>r['列名']</code> 读取动态列时，应在 <code>SELECT</code> 中显式转换为目标列所需的类型。参见 <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/src/pgduckdb_planner.cpp#L624">写入计划</a>和 <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/test/regression/sql/postgres_insert_select.sql">写入回归用例</a>。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="oracle-兼容模式与类型转换"><a class="anchor" href="#oracle-兼容模式与类型转换"></a>4. Oracle 兼容模式与类型转换</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>在 Oracle 兼容模式下，IvorySQL 解析 Oracle 兼容语法。<code>ivy_duckdb</code> 根据类型标识和类型修饰信息进行映射，包括数值精度、小数位数和二进制列长度。参见 <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/src/pgduckdb_types.cpp#L1457">Oracle 类型映射</a>。</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">类型</th>
+<th class="tableblock halign-left valign-top">执行和验证要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NUMBER(p,s)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">精度 <code>p</code> 为 1 至 38 且小数位数 <code>s</code> 为 0 至 <code>p</code> 时，映射为 <code>DECIMAL(p,s)</code>。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">未指定精度或超出上述范围的 <code>NUMBER</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">映射为 <code>DOUBLE</code>。金额汇总、等值比较和大整数计算应对照 IvorySQL 原生结果验证精度。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DATE</code> 与带时区的时间戳</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Oracle <code>DATE</code> 包含时分秒。对照测试应覆盖带数字时区偏移的时间戳字面量、会话时区和转换后的比较结果。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VARCHAR2</code>、<code>CHAR</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">映射到 DuckDB 字符串类型。涉及字节与字符长度、尾部空格、排序和隐式转换时，应对照两条执行路径的行为。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RAW(n)</code>、<code>LONG RAW</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">按二进制值处理。通过查询结果建表的回归用例会检查类型标识和 <code>RAW(n)</code> 长度。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>按业务 SQL 验证类型兼容性，分别检查同一类型用于过滤、关联、聚合和写回时的结果。参见 <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/test/regression/sql/ivorysql_oracle_types.sql">Oracle 类型回归用例</a>。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="并发资源与验证方法"><a class="anchor" href="#并发资源与验证方法"></a>5. 并发资源与验证方法</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>使用 DuckDB 的 IvorySQL 后端会话各自初始化 DuckDB 实例。<code>duckdb.memory_limit</code> 和 <code>duckdb.threads</code> 分别设置该实例的内存预算和线程上限。<code>duckdb.max_workers_per_postgres_scan</code> 和 <code>duckdb.threads_for_postgres_scan</code> 分别约束单次原表扫描使用的 PostgreSQL 并行工作进程和 DuckDB 线程。评估部署容量时，应结合分析会话数观察 CPU、内存、临时文件和行存 I/O，并在事务与分析混合压测中记录事务延迟。参见 <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/docs/settings.md#resource-management">资源参数</a>。</p>
+</div>
+<div class="paragraph">
+<p>对同时支持两条执行路径的业务 SQL，可以按以下步骤验证。</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>执行路径</strong>。分别设置 <code>duckdb.force_execution = off</code> 和 <code>on</code>，用 <code>EXPLAIN</code> 确认是否出现 <code>Custom Scan (DuckDBScan)</code>。需要查看底层的 IvorySQL 扫描计划时，开启 <code>duckdb.log_pg_explain</code>。</p>
+</li>
+<li>
+<p><strong>结果一致性</strong>。对照总行数、聚合值、数值精度、时间戳和空值处理。依赖结果顺序时，显式指定 <code>ORDER BY</code>。</p>
+</li>
+<li>
+<p><strong>查询耗时</strong>。用 <code>psql</code> 的 <code>\timing</code> 对返回结果的 <code>SELECT</code> 计时。保持数据和其余会话设置一致，交替运行多轮，记录各条执行路径的中位耗时。评估上线收益时，同时记录并发分析下的事务延迟和资源占用。</p>
+</li>
+</ol>
 </div>
 </div>
 </div>

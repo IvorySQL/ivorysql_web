@@ -160,7 +160,7 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_for_loop_implicit_record.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_autonomous_transaction.html">自治事务</a>
@@ -178,7 +178,7 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_reset_package_api.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_authid_definer_transaction_control.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_type_is_record.html">包类型记录声明</a>
@@ -247,10 +247,10 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_lengthc_function.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_to_binary_float_function.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_to_binary_double_function.html">双精度浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_create_type_as_object.html">类型对象</a>
@@ -433,6 +433,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../ecosystem_components/pgtt.html">pgtt</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -558,7 +561,7 @@
     <a class="nav-link" href="../../compatibility_features_design/user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="../../compatibility_features_design/for_loop_implicit_record_impl.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../../compatibility_features_design/autonomous_transaction_impl.html">自治事务</a>
@@ -576,7 +579,7 @@
     <a class="nav-link" href="../../compatibility_features_design/reset_package_api_impl.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="../../compatibility_features_design/authid_definer_transaction_control_impl.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../../compatibility_features_design/type_is_record_impl.html">包类型记录声明</a>
@@ -672,10 +675,10 @@
     <a class="nav-link" href="../../compatibility_features_design/lengthc_function_impl.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="../../compatibility_features_design/to_binary_float_function_impl.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="../../compatibility_features_design/to_binary_double_function_impl.html">双精度浮点转换函数</a>
   </li>
 </ul>
   </li>
@@ -802,17 +805,111 @@
 </div>
 </div>
 <div class="sect1">
-<h2 id="准备扩展和逻辑复制"><a class="anchor" href="#准备扩展和逻辑复制"></a>1. 准备扩展和逻辑复制</h2>
+<h2 id="安装与配置"><a class="anchor" href="#安装与配置"></a>1. 安装与配置</h2>
 <div class="sectionbody">
+<div class="sect2">
+<h3 id="源码构建安装"><a class="anchor" href="#源码构建安装"></a>1.1. 源码构建安装</h3>
 <div class="paragraph">
-<p>选择与当前 IvorySQL 版本匹配的 <a href="https://github.com/IvorySQL/ivy_mooncake">ivy_mooncake 构建</a>，并安装它依赖的 <code>ivy_duckdb</code>。使用源码构建或部署镜像时，按同一发行版本的说明配置 <code>ivy_moonlink</code> 和镜像存储。</p>
+<p>下面的命令以 Linux 上的 IvorySQL 6.0（PostgreSQL 19.0）为例。准备目标实例的开发环境，将其 <code>bin</code> 目录放在 <code>PATH</code> 前面，并使用有权写入 IvorySQL 安装目录的账号。构建需要 Rust 1.96.1、Clang/LLVM、libclang、支持 C++17 的编译器、GNU Make、CMake、Ninja 和 <code>pkg-config</code>。同时准备 OpenSSL、libcurl 和 LZ4 等系统库的开发文件。</p>
 </div>
+<div class="sect3">
+<h4 id="构建并安装"><a class="anchor" href="#构建并安装"></a>1.1.1. 构建并安装</h4>
 <div class="paragraph">
-<p>在 <code>postgresql.conf</code> 中将 <code>pg_duckdb</code> 和 <code>pg_mooncake</code> 加入 <code>shared_preload_libraries</code>，保留已有的库，并将 <code>wal_level</code> 设为 <code>logical</code>。如果所选版本按项目源码安装指南加载 DuckDB 社区版 Mooncake 扩展，还需将 <code>duckdb.allow_community_extensions</code> 设为 <code>true</code>。重启后，在目标数据库创建扩展。</p>
+<p>将 <code>PG_CONFIG</code> 设置为目标 IvorySQL 6.0 安装中的 <code>pg_config</code> 绝对路径，并确认它报告的 PostgreSQL 主版本为 19。</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE EXTENSION IF NOT EXISTS pg_mooncake CASCADE;</code></pre>
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">PG_CONFIG="/path/to/ivorysql-6/bin/pg_config"
+"$PG_CONFIG" --version
+
+git clone https://github.com/IvorySQL/ivy_mooncake.git
+cd ivy_mooncake
+git fetch origin refs/pull/7/head
+git switch --detach 27870fdca4d1d2adf26dfa588dd1be430bb0bc98
+git submodule update --init --recursive
+
+cargo install --locked cargo-pgrx@0.19.5
+cargo pgrx init --pg19="$PG_CONFIG"
+
+make ivy_duckdb PG_VERSION=pg19 PG_CONFIG="$PG_CONFIG"
+make install PG_VERSION=pg19 PG_CONFIG="$PG_CONFIG"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>如果目标实例已安装用同一 <code>ivy_duckdb</code> 子模块提交构建的扩展（<code>pg_duckdb</code> 1.2.2，DuckDB 2.0.1），可以跳过 <code>make ivy_duckdb</code>。检查已有安装的构建来源，确保它与下面构建的扫描器使用兼容的 DuckDB ABI。</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="安装镜像扫描器"><a class="anchor" href="#安装镜像扫描器"></a>1.1.2. 安装镜像扫描器</h4>
+<div class="paragraph">
+<p>在同一个源码目录和终端会话中构建 Mooncake 扫描器，并将它安装到 DuckDB 扩展目录。扫描器使用同一套源码中锁定的 DuckDB。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">make ivy_duckdb_mooncake
+
+scanner_build=ivy_duckdb_mooncake/build/release
+platform="$(cat "$scanner_build/duckdb_platform_out")"
+duckdb_version="$(make -s duckdb-version)"
+extensions_dir="$("$PG_CONFIG" --sharedir)/pg_duckdb/extensions"
+
+install -D -m 644 \
+  "$scanner_build/extension/mooncake/mooncake.duckdb_extension" \
+  "$extensions_dir/$duckdb_version/$platform/mooncake.duckdb_extension"
+
+printf "duckdb.extension_directory = '%s'\n" "$extensions_dir"</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="配置并验证"><a class="anchor" href="#配置并验证"></a>1.1.3. 配置并验证</h4>
+<div class="paragraph">
+<p>在目标实例的 <code>postgresql.conf</code> 中加入上一条命令输出的 <code>duckdb.extension_directory</code> 配置，并按下例设置逻辑复制和扩展加载参数。合并预加载库列表，确保 <code>pg_duckdb</code> 排在 <code>pg_mooncake</code> 前面。Oracle 模式还需预加载 <code>liboracle_parser</code> 和 <code>ivorysql_ora</code>。<code>duckdb.allow_community_extensions</code> 允许从社区来源安装扩展，<code>duckdb.allow_unsigned_extensions</code> 允许加载本地构建的未签名扫描器。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">shared_preload_libraries = 'pg_duckdb,pg_mooncake'
+wal_level = logical
+duckdb.allow_community_extensions = true
+duckdb.allow_unsigned_extensions = true</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>重启 IvorySQL 后，以数据库超级用户连接要使用镜像的数据库，创建扩展并检查后台工作进程。结果中的 <code>socket_listening</code> 应为 <code>true</code>。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE EXTENSION IF NOT EXISTS pg_mooncake CASCADE;
+SELECT mooncake.bgworker_status();</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="使用-docker-镜像"><a class="anchor" href="#使用-docker-镜像"></a>1.2. 使用 Docker 镜像</h3>
+<div class="paragraph">
+<p><code>ivy_mooncake:0.3</code> 镜像适用于 <code>linux/amd64</code>，基于 IvorySQL 6.0（PostgreSQL 19.0），预装 <code>ivy_duckdb</code> 和 <code>ivy_mooncake</code>。在终端输入测试密码并启动容器。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">read -rsp 'IvorySQL 测试密码：' IVORYSQL_PASSWORD
+printf '\n'
+export IVORYSQL_PASSWORD
+docker run -d --name ivy_mooncake_03 \
+  -e IVORYSQL_PASSWORD \
+  -v ivy_mooncake_data:/var/lib/ivorysql/data \
+  -v ivy_mooncake_warehouse:/var/lib/ivorysql/mooncake \
+  registry.highgo.com/mooncake/ivy_mooncake:0.3
+unset IVORYSQL_PASSWORD
+
+docker exec -it ivy_mooncake_03 bash</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>命名卷 <code>ivy_mooncake_data</code> 保存数据库数据，<code>ivy_mooncake_warehouse</code> 保存 Mooncake 镜像数据。</p>
+</div>
+<div class="paragraph">
+<p>如果容器已在运行，执行 <code>docker exec -it ivy_mooncake_03 bash</code> 即可。使用镜像时，在容器内运行下方的 <code>psql</code> 命令。</p>
 </div>
 </div>
 </div>
@@ -821,28 +918,208 @@
 <h2 id="创建镜像并验证增量同步"><a class="anchor" href="#创建镜像并验证增量同步"></a>2. 创建镜像并验证增量同步</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>参见快速上手中的 <a href="../../realtime_query.html#pg-mode" class="xref page">PG 模式</a>和 <a href="../../realtime_query.html#oracle-mode" class="xref page">Oracle 模式</a>实测示例。两组示例都先向带主键的源表写入数据，再调用 <code>mooncake.create_table</code> 创建 Iceberg 列存镜像。查询镜像确认初始记录，然后更新源表的一条记录并再次查询。</p>
+<p>下面的两组示例分别检查 PG 和 Oracle 模式下镜像中的初始数据与源表的增量更新。首次执行时，请使用尚未创建示例表的测试数据库。如果客户端关闭了自动提交，请先提交源表更新，再等待镜像应用变更。</p>
+</div>
+<div class="sect2">
+<h3 id="pg-模式验证镜像同步"><a class="anchor" href="#pg-模式验证镜像同步"></a>2.1. PG 模式验证镜像同步</h3>
+<div class="paragraph">
+<p>镜像的 PG 模式端口为 <code>5432</code>。源码安装请使用目标实例的 PG 模式连接参数。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">psql -X -p 5432 -U ivorysql -d postgres -v ON_ERROR_STOP=1</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SELECT version();
+SHOW ivorysql.compatible_mode;
+
+CREATE EXTENSION IF NOT EXISTS pg_mooncake CASCADE;
+
+SELECT extname, extversion
+FROM pg_extension
+WHERE extname IN ('pg_duckdb', 'pg_mooncake')
+ORDER BY extname;
+
+CREATE TABLE htap_test_source (id integer PRIMARY KEY, amount integer);
+INSERT INTO htap_test_source VALUES (1, 10), (2, 20);
+
+CALL mooncake.create_table('htap_test_mirror', 'htap_test_source');
+SELECT COUNT(*) AS rows, SUM(amount) AS total FROM htap_test_mirror;
+
+UPDATE htap_test_source SET amount = 25 WHERE id = 2;
+SELECT COUNT(*) AS rows, SUM(amount) AS total FROM htap_test_mirror;</code></pre>
+</div>
 </div>
 <div class="paragraph">
-<p>PG 模式下的 <code>rows</code> 都为 2，金额合计从 <code>30</code> 变为 <code>35</code>。Oracle 模式下的 <code>rows</code> 都为 2，金额合计从 <code>30.50</code> 变为 <code>35.50</code>。如果客户端关闭了自动提交，请先提交源表更新，再等待镜像应用变更。</p>
+<p><code>ivorysql.compatible_mode</code> 应返回 <code>pg</code>。在 <code>ivy_mooncake:0.3</code> 镜像中，查询返回 <code>pg_duckdb 1.2.2</code> 和 <code>pg_mooncake 0.3.0</code>。两次镜像查询的 <code>rows</code> 值均为 2，金额合计从 <code>30</code> 变为 <code>35</code>。若镜像尚未应用变更，等待同步后再查询。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="oracle-模式验证镜像和-duckdb-执行计划"><a class="anchor" href="#oracle-模式验证镜像和-duckdb-执行计划"></a>2.2. Oracle 模式验证镜像和 DuckDB 执行计划</h3>
+<div class="paragraph">
+<p>在 <code>psql</code> 中输入 <code>\q</code> 返回终端。镜像的 Oracle 模式端口为 <code>1521</code>。源码安装请使用目标实例的 Oracle 模式连接参数。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">psql -X -p 1521 -U ivorysql -d postgres -v ON_ERROR_STOP=1</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SHOW ivorysql.compatible_mode;
+SELECT CAST(42 AS NUMBER(10,0)) FROM dual;
+
+CREATE EXTENSION IF NOT EXISTS pg_mooncake CASCADE;
+
+CREATE TABLE htap_ora_source (
+    id NUMBER(10,0) PRIMARY KEY,
+    amount NUMBER(10,2),
+    channel VARCHAR2(12)
+);
+
+INSERT INTO htap_ora_source VALUES (1, 10.50, 'online');
+INSERT INTO htap_ora_source VALUES (2, 20.00, 'store');
+
+SET duckdb.force_execution = off;
+EXPLAIN (COSTS OFF)
+SELECT channel, SUM(amount) FROM htap_ora_source GROUP BY channel;
+
+SET duckdb.force_execution = on;
+EXPLAIN (COSTS OFF)
+SELECT channel, SUM(amount) FROM htap_ora_source GROUP BY channel;
+
+SELECT channel, SUM(amount)
+FROM htap_ora_source
+GROUP BY channel
+ORDER BY channel;
+
+SET duckdb.force_execution = off;
+
+CALL mooncake.create_table('htap_ora_mirror', 'htap_ora_source');
+SELECT COUNT(*) AS rows, SUM(amount) AS total FROM htap_ora_mirror;
+
+UPDATE htap_ora_source SET amount = 25.00 WHERE id = 2;
+SELECT COUNT(*) AS rows, SUM(amount) AS total FROM htap_ora_mirror;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>ivorysql.compatible_mode</code> 应返回 <code>oracle</code>。关闭强制执行时，本例的计划显示 <code>HashAggregate</code> 和 <code>Seq Scan</code>。开启后显示 <code>Custom Scan (DuckDBScan)</code>。两次镜像查询的 <code>rows</code> 值均为 2，金额合计从 <code>30.50</code> 变为 <code>35.50</code>。</p>
+</div>
+<div class="paragraph">
+<p><code>duckdb.force_execution</code> 控制当前会话中符合条件的查询是否强制交给 DuckDB。设为 <code>off</code> 时，普通表查询走默认规划流程。Mooncake 镜像表由 DuckDB 扫描插件读取。</p>
+</div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="检查同步"><a class="anchor" href="#检查同步"></a>3. 检查同步</h2>
+<h2 id="用-200-万行数据对比查询耗时"><a class="anchor" href="#用-200-万行数据对比查询耗时"></a>3. 用 200 万行数据对比查询耗时</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>镜像读取有时会晚于源表提交。如果结果迟迟未更新，先在源表确认该笔交易已提交，再检查 <code>ivy_moonlink</code> 工作进程、负责同步的逻辑复制槽和镜像存储。</p>
+<p>继续使用 Oracle 模式。在同一张业务原表上按区域统计去重客户数。</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SELECT slot_name, active, restart_lsn, confirmed_flush_lsn
-FROM pg_replication_slots
-WHERE slot_type = 'logical';</code></pre>
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE EXTENSION IF NOT EXISTS pg_mooncake CASCADE;
+
+CREATE TABLE htap_bench_orders (
+    region_id INT,
+    customer_id INT,
+    amount NUMBER(10,2)
+);
+
+INSERT INTO htap_bench_orders
+SELECT MOD(n, 32), MOD(n, 180013), MOD(n, 10000) / 100.0
+FROM pg_catalog.generate_series(1, 2000000) AS g(n);
+
+ANALYZE htap_bench_orders;</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>从结果中找到对应的复制槽。槽是否活跃和复制位置是否前进可帮助诊断摄取状态。镜像的实际新鲜度仍应通过查询已知变更来验证。数据链路和恢复边界参见 <a href="design.html" class="xref page">ivy_mooncake 技术设计</a>。</p>
+<p>在 <code>psql</code> 中开启 <code>\timing</code>，记录两次 <code>SELECT</code> 后的 <code>Time</code>。可交替执行多轮，取每种设置的中位耗时。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">\timing on
+
+SET duckdb.force_execution = off;
+
+SELECT region_id, COUNT(DISTINCT customer_id) AS unique_customers
+FROM htap_bench_orders
+GROUP BY region_id
+ORDER BY region_id;
+
+SET duckdb.force_execution = on;
+
+SELECT region_id, COUNT(DISTINCT customer_id) AS unique_customers
+FROM htap_bench_orders
+GROUP BY region_id
+ORDER BY region_id;
+
+EXPLAIN (COSTS OFF)
+SELECT region_id, COUNT(DISTINCT customer_id) AS unique_customers
+FROM htap_bench_orders
+GROUP BY region_id
+ORDER BY region_id;
+
+SET duckdb.force_execution = off;
+\timing off</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>在本地 <code>linux/amd64</code> 测试容器中，每种设置各执行三次。两种设置返回的 32 组结果一致。</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 50%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><code>duckdb.force_execution</code></th>
+<th class="tableblock halign-left valign-top">三次查询耗时</th>
+<th class="tableblock halign-left valign-top">中位耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>off</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.23 秒、1.83 秒、1.71 秒</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.83 秒</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>on</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.52 秒、0.30 秒、0.45 秒</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.45 秒</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>本次查询开启 DuckDB 强制执行后约加速 <strong>4.1 倍</strong>。用 <code>EXPLAIN</code> 中的 <code>Custom Scan (DuckDBScan)</code> 确认执行路径，用 <code>SELECT</code> 的实测耗时比较性能。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="检查同步"><a class="anchor" href="#检查同步"></a>4. 检查同步</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>如果镜像结果迟迟未更新，先确认源表事务已提交，再连接目标镜像所在的数据库，检查工作进程、镜像复制进度和逻辑复制槽。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SELECT mooncake.bgworker_status();
+SELECT * FROM mooncake.list_tables();
+
+SELECT slot_name, active, restart_lsn, confirmed_flush_lsn
+FROM pg_replication_slots
+WHERE slot_type = 'logical'
+  AND database = current_database();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>在 <code>mooncake.bgworker_status()</code> 的结果中查看 <code>socket_listening</code>，确认工作进程的套接字是否在监听。在 <code>mooncake.list_tables()</code> 的结果中找到目标镜像，查看提交和刷盘的 LSN。最后检查当前数据库中对应复制槽的活跃状态和复制位置。数据链路和恢复边界参见 <a href="design.html" class="xref page">ivy_mooncake 技术设计</a>。</p>
 </div>
 </div>
 </div>

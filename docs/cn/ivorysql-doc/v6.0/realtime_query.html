@@ -160,7 +160,7 @@
     <a class="nav-link" href="oracle_compatibility/compat_user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="oracle_compatibility/compat_for_loop_implicit_record.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="oracle_compatibility/compat_autonomous_transaction.html">自治事务</a>
@@ -178,7 +178,7 @@
     <a class="nav-link" href="oracle_compatibility/compat_reset_package_api.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="oracle_compatibility/compat_authid_definer_transaction_control.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="oracle_compatibility/compat_type_is_record.html">包类型记录声明</a>
@@ -247,10 +247,10 @@
     <a class="nav-link" href="oracle_compatibility/compat_lengthc_function.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="oracle_compatibility/compat_to_binary_float_function.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="oracle_compatibility/compat_to_binary_double_function.html">双精度浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="oracle_compatibility/compat_create_type_as_object.html">类型对象</a>
@@ -433,6 +433,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ecosystem_components/pgtt.html">pgtt</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -558,7 +561,7 @@
     <a class="nav-link" href="compatibility_features_design/user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="compatibility_features_design/for_loop_implicit_record_impl.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="compatibility_features_design/autonomous_transaction_impl.html">自治事务</a>
@@ -576,7 +579,7 @@
     <a class="nav-link" href="compatibility_features_design/reset_package_api_impl.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="compatibility_features_design/authid_definer_transaction_control_impl.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="compatibility_features_design/type_is_record_impl.html">包类型记录声明</a>
@@ -672,10 +675,10 @@
     <a class="nav-link" href="compatibility_features_design/lengthc_function_impl.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="compatibility_features_design/to_binary_float_function_impl.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="compatibility_features_design/to_binary_double_function_impl.html">双精度浮点转换函数</a>
   </li>
 </ul>
   </li>
@@ -802,7 +805,7 @@
 <div class="ulist">
 <ul>
 <li>
-<p><strong>实时摄取</strong>：<code>ivy_moonlink</code> 将源表已提交的 <code>INSERT</code>、<code>UPDATE</code> 和 <code>DELETE</code> 同步到镜像，支持流式和批量写入。</p>
+<p><strong>实时同步</strong>：<code>ivy_moonlink</code> 将源表已提交的 <code>INSERT</code>、<code>UPDATE</code> 和 <code>DELETE</code> 同步到镜像，支持流式和批量写入。</p>
 </li>
 <li>
 <p><strong>快速分析</strong>：由 DuckDB 加速。本页用 Oracle 模式下的实测对比说明如何检查执行计划和查询耗时。</p>
@@ -823,10 +826,10 @@
 <div class="ulist">
 <ul>
 <li>
-<p><a href="https://github.com/IvorySQL/ivorysql_docs/blob/v5.6/CN/modules/ROOT/attachments/ivy_mooncake%E6%8A%80%E6%9C%AF%E7%99%BD%E7%9A%AE%E4%B9%A6-v1.0beta1.docx">ivy_mooncake 技术白皮书（V1.0 beta1）</a></p>
+<p><a href="_attachments/ivy_mooncake技术白皮书-v0.3.docx" class="xref attachment">ivy_mooncake 技术白皮书（v0.3）</a></p>
 </li>
 <li>
-<p><a href="https://github.com/IvorySQL/ivorysql_docs/blob/v5.6/CN/modules/ROOT/attachments/ivy_mooncake%E7%94%A8%E6%88%B7%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-v1.0beta1.docx">ivy_mooncake 用户使用手册（V1.0 beta1）</a></p>
+<p><a href="_attachments/ivy_mooncake用户使用手册-v0.3.docx" class="xref attachment">ivy_mooncake 用户使用手册（v0.3）</a></p>
 </li>
 </ul>
 </div>
@@ -836,25 +839,27 @@
 <h2 id="安装"><a class="anchor" href="#安装"></a>3. 安装</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="使用-docker-运行预览版"><a class="anchor" href="#使用-docker-运行预览版"></a>3.1. 使用 Docker 运行（预览版）</h3>
+<h3 id="使用-docker-运行"><a class="anchor" href="#使用-docker-运行"></a>3.1. 使用 Docker 运行</h3>
 <div class="paragraph">
-<p><code>ivy_mooncake:0.3</code> 基于 IvorySQL 6.0（PostgreSQL 19.0），预装 <code>pg_duckdb</code> 和 <code>pg_mooncake</code>。在终端输入测试密码并启动容器。</p>
+<p><code>ivy_mooncake:0.3</code> 基于 IvorySQL 6.0（PostgreSQL 19.0），预装 <code>ivy_duckdb</code> 和 <code>ivy_mooncake</code>。在终端输入测试密码并启动容器。</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">read -rsp 'IvorySQL 测试密码：' IVORYSQL_PASSWORD
 printf '\n'
 export IVORYSQL_PASSWORD
-docker run -d --name ivy_mooncake_10 \
+docker run -d --name ivy_mooncake_03 \
   -e IVORYSQL_PASSWORD \
+  -v ivy_mooncake_data:/var/lib/ivorysql/data \
+  -v ivy_mooncake_warehouse:/var/lib/ivorysql/mooncake \
   registry.highgo.com/mooncake/ivy_mooncake:0.3
 unset IVORYSQL_PASSWORD
 
-docker exec -it ivy_mooncake_10 bash</code></pre>
+docker exec -it ivy_mooncake_03 bash</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>如果容器已在运行，直接执行 <code>docker exec -it ivy_mooncake_10 bash</code>。后续 <code>psql</code> 命令均在容器内运行。</p>
+<p>如果容器已在运行，直接执行 <code>docker exec -it ivy_mooncake_03 bash</code>。后续 <code>psql</code> 命令均在容器内运行。</p>
 </div>
 <div class="paragraph">
 <p>如需独立安装或配置扩展，参见 <a href="htap/ivy_duckdb/user_guide.html" class="xref page">ivy_duckdb 使用指南</a>和 <a href="htap/ivy_mooncake/user_guide.html" class="xref page">ivy_mooncake 使用指南</a>。</p>

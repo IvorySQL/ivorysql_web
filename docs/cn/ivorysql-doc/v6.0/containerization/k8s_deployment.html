@@ -160,7 +160,7 @@
     <a class="nav-link" href="../oracle_compatibility/compat_user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="../oracle_compatibility/compat_for_loop_implicit_record.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../oracle_compatibility/compat_autonomous_transaction.html">自治事务</a>
@@ -178,7 +178,7 @@
     <a class="nav-link" href="../oracle_compatibility/compat_reset_package_api.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="../oracle_compatibility/compat_authid_definer_transaction_control.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../oracle_compatibility/compat_type_is_record.html">包类型记录声明</a>
@@ -247,10 +247,10 @@
     <a class="nav-link" href="../oracle_compatibility/compat_lengthc_function.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="../oracle_compatibility/compat_to_binary_float_function.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="../oracle_compatibility/compat_to_binary_double_function.html">双精度浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../oracle_compatibility/compat_create_type_as_object.html">类型对象</a>
@@ -433,6 +433,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgtt.html">pgtt</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -558,7 +561,7 @@
     <a class="nav-link" href="../compatibility_features_design/user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="../compatibility_features_design/for_loop_implicit_record_impl.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../compatibility_features_design/autonomous_transaction_impl.html">自治事务</a>
@@ -576,7 +579,7 @@
     <a class="nav-link" href="../compatibility_features_design/reset_package_api_impl.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="../compatibility_features_design/authid_definer_transaction_control_impl.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../compatibility_features_design/type_is_record_impl.html">包类型记录声明</a>
@@ -672,10 +675,10 @@
     <a class="nav-link" href="../compatibility_features_design/lengthc_function_impl.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="../compatibility_features_design/to_binary_float_function_impl.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="../compatibility_features_design/to_binary_double_function_impl.html">双精度浮点转换函数</a>
   </li>
 </ul>
   </li>
@@ -823,6 +826,9 @@
 </div>
 </div>
 <div class="paragraph">
+<p><code>statefulset.yaml</code> 使用镜像 <code>ivorysql/ivorysql:6.0-ubi8</code>。</p>
+</div>
+<div class="paragraph">
 <p>使用statefulset.yaml创建一个单机pod</p>
 </div>
 <div class="listingblock">
@@ -858,18 +864,15 @@ statefulset.apps/ivorysql   1/1     2m39s</code></pre>
 </div>
 </div>
 <div class="paragraph">
+<p>连接 IvorySQL 的 PG 或 Oracle 端口后，可执行 <code>SELECT version();</code> 检查部署版本。6.0 镜像应报告 IvorySQL 6.0 和 PostgreSQL 19.0。</p>
+</div>
+<div class="paragraph">
 <p>psql连接IvorySQL的PG端口</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc">[root@k8s-master single]# psql -U ivorysql -p 32106 -h 127.0.0.1 -d ivorysql
 Password for user ivorysql:
-
-ivorysql=# select version();
-                                                        version
-------------------------------------------------------------------------------------------------------------------------
- PostgreSQL 18.0 (IvorySQL 5.0) on x86_64-pc-linux-gnu, compiled by gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-28), 64-bit
-(1 row)
 
 ivorysql=# show ivorysql.compatible_mode;
  ivorysql.compatible_mode
@@ -887,12 +890,6 @@ ivorysql=# exit</code></pre>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc">[root@k8s-master single]# psql -U ivorysql -p 31887 -h 127.0.0.1 -d ivorysql
 Password for user ivorysql:
-
-ivorysql=# select version();
-                                                        version
-------------------------------------------------------------------------------------------------------------------------
- PostgreSQL 18.0 (IvorySQL 5.0) on x86_64-pc-linux-gnu, compiled by gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-28), 64-bit
-(1 row)
 
 ivorysql=# show ivorysql.compatible_mode;
  ivorysql.compatible_mode
@@ -936,8 +933,11 @@ ivorysql=# show ivorysql.compatible_mode;
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc">[root@k8s-master ~]# cd docker_library/k8s-cluster/ha-cluster/helm_charts
-[root@k8s-master single]# vim values.yaml #根据个人环境自行修改values.yaml中的pvc信息及集群规模等信息，数据库密码查看templates/secret.yaml并自行修改。</code></pre>
+[root@k8s-master helm_charts]# vim values.yaml #根据个人环境自行修改values.yaml中的pvc信息及集群规模等信息，数据库密码查看templates/secret.yaml并自行修改。</code></pre>
 </div>
+</div>
+<div class="paragraph">
+<p>高可用 Helm chart 默认使用 <code>ivorysql/k8s-ha-cluster:6.0-4.0.6-ubi8</code>，该标签提供 <code>linux/amd64</code> 镜像。</p>
 </div>
 <div class="paragraph">
 <p>使用 <a href="https://helm.sh/docs/intro/install/">Helm</a> 命令部署高可用集群</p>

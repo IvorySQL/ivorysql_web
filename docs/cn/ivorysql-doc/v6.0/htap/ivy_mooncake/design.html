@@ -160,7 +160,7 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_for_loop_implicit_record.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_autonomous_transaction.html">自治事务</a>
@@ -178,7 +178,7 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_reset_package_api.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_authid_definer_transaction_control.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_type_is_record.html">包类型记录声明</a>
@@ -247,10 +247,10 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_lengthc_function.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_to_binary_float_function.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_to_binary_double_function.html">双精度浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_create_type_as_object.html">类型对象</a>
@@ -433,6 +433,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../ecosystem_components/pgtt.html">pgtt</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -558,7 +561,7 @@
     <a class="nav-link" href="../../compatibility_features_design/user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="../../compatibility_features_design/for_loop_implicit_record_impl.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../../compatibility_features_design/autonomous_transaction_impl.html">自治事务</a>
@@ -576,7 +579,7 @@
     <a class="nav-link" href="../../compatibility_features_design/reset_package_api_impl.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="../../compatibility_features_design/authid_definer_transaction_control_impl.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../../compatibility_features_design/type_is_record_impl.html">包类型记录声明</a>
@@ -672,10 +675,10 @@
     <a class="nav-link" href="../../compatibility_features_design/lengthc_function_impl.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="../../compatibility_features_design/to_binary_float_function_impl.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="../../compatibility_features_design/to_binary_double_function_impl.html">双精度浮点转换函数</a>
   </li>
 </ul>
   </li>
@@ -797,40 +800,183 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p><code>ivy_mooncake</code> 是 <code>pg_mooncake</code> 在 IvorySQL 上的适配。它在事务行存表之外维护 Apache Iceberg 列存镜像，分析查询通过 <code>ivy_duckdb</code> 使用 DuckDB 执行。</p>
+<p><code>ivy_mooncake</code> 是 <code>pg_mooncake</code> 在 IvorySQL 上的适配，数据库中的扩展名为 <code>pg_mooncake</code>。它通过 PostgreSQL 逻辑复制为事务行存表维护 Apache Iceberg 列存镜像。IvorySQL 行存表承载业务事务，Moonlink 异步应用已提交的变更，DuckDB 通过专用扫描插件查询镜像。本文以 IvorySQL 6.0 和 <code>pg_mooncake</code> 0.3.0 为基线。</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="数据链路"><a class="anchor" href="#数据链路"></a>1. 数据链路</h2>
+<h2 id="组件分工与数据链路"><a class="anchor" href="#组件分工与数据链路"></a>1. 组件分工与数据链路</h2>
 <div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">组件</th>
+<th class="tableblock halign-left valign-top">实现职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ivy_mooncake</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">注册 <code>USING mooncake</code> 表访问方法，提供 <code>mooncake.*</code> SQL 管理接口，负责创建和删除镜像表，并注册 Moonlink 后台工作进程。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ivy_moonlink</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">在 Moonlink 后台工作进程中运行。读取源表快照和逻辑复制流，维护镜像增量、Iceberg 快照和恢复进度。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ivy_duckdb</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">识别对 Mooncake 镜像表的查询，将查询交给 DuckDB 规划和执行。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ivy_duckdb_mooncake</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">为 DuckDB 提供 Mooncake 扫描功能。通过 Unix socket 向 Moonlink 请求表结构和扫描状态，再读取数据文件和删除信息。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>IvorySQL 中的镜像表保存列定义、关系名和访问方法，供分析 SQL 引用。Moonlink 管理镜像数据，DuckDB 扫描器负责读取。业务 <code>INSERT</code>、<code>UPDATE</code> 和 <code>DELETE</code> 在源表上执行。查询路由参见 <a href="../ivy_duckdb/design.html" class="xref page">ivy_duckdb 技术设计</a>。</p>
+</div>
+<div class="openblock">
+<div class="content">
 <div class="literalblock">
 <div class="content">
-<pre>业务写入 -&gt; IvorySQL 行存表 -&gt; WAL 逻辑复制 -&gt; ivy_moonlink -&gt; Iceberg 列存镜像
-分析查询 -&gt; pg_mooncake / ivy_duckdb -&gt; Iceberg 列存镜像</pre>
+<pre>业务写入 -&gt; IvorySQL 行存表
+  -&gt; 初始快照与 WAL 逻辑复制 -&gt; Moonlink -&gt; 已应用增量
+     |-- 发布 Iceberg 快照与数据文件
+     +-- 扫描时生成临时 Parquet
+
+分析 SQL -&gt; ivy_duckdb / DuckDB -&gt; Mooncake 扫描插件
+  |-- 通过 Unix socket 向 Moonlink 请求扫描状态
+  +-- 读取持久化文件和临时文件，应用删除信息</pre>
 </div>
 </div>
-<div class="paragraph">
-<p>用 <code>mooncake.create_table</code> 为源表创建镜像。摄取过程先复制已有数据，再通过逻辑复制处理源表提交的变更。业务应用继续向原表执行插入、更新和删除，分析 SQL 访问镜像表。DuckDB 通过 <a href="https://github.com/IvorySQL/ivy_duckdb_mooncake">ivy_duckdb_mooncake</a> 读取镜像数据。查询如何进入 DuckDB，见 <a href="../ivy_duckdb/design.html" class="xref page">ivy_duckdb 技术设计</a>。</p>
 </div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="数据可见性"><a class="anchor" href="#数据可见性"></a>2. 数据可见性</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>源表提交、变更摄取、镜像查询可见和 Iceberg 数据持久化是不同阶段。查询某条刚提交的记录前，应考虑同步延迟。首次建立镜像时，先验证初始数据齐全，再验证后续变更。只有在相关数据已经作为 Iceberg 快照发布，且外部引擎使用兼容的目录和存储配置时，才适合通过外部引擎读取该数据。</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="存储与恢复"><a class="anchor" href="#存储与恢复"></a>3. 存储与恢复</h2>
+<h2 id="镜像创建与增量摄取"><a class="anchor" href="#镜像创建与增量摄取"></a>2. 镜像创建与增量摄取</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>行存表、逻辑复制所需的 WAL 和列存镜像都占用空间。部署时应一起监控源实例的 WAL 保留量、复制槽进度及镜像存储容量。摄取中断时，先恢复 <code>ivy_moonlink</code> 和存储访问，再验证复制位置与镜像数据是否继续更新。工作进程重启后的会话重连和 Iceberg 恢复支持见 <a href="../../release_notes.html" class="xref page">IvorySQL 6.0 发行说明</a>。</p>
+<p><code>CALL mooncake.create_table('镜像表', '源表')</code> 读取源表的列定义，在目标数据库中创建 <code>USING mooncake</code> 镜像表，再向 Moonlink 发送 <code>CreateTable</code> 请求。创建镜像表使用独立的自动提交连接。调用方回滚事务后，已经创建成功的镜像表仍需显式删除。如果后台注册失败，扩展会核对关系 OID，在确认该关系仍是本次调用创建的对象后尝试清理。</p>
 </div>
 <div class="paragraph">
-<p>安装前提和验证步骤见 <a href="user_guide.html" class="xref page">ivy_mooncake 使用指南</a>。组件实现见 <a href="https://github.com/IvorySQL/ivy_mooncake">ivy_mooncake</a> 和 <a href="https://github.com/IvorySQL/ivy_moonlink">ivy_moonlink</a> 项目。</p>
+<p>Moonlink 在源端管理发布和逻辑复制槽。发布名为 <code>moonlink_pub</code>，复制槽通常名为 <code>moonlink_slot_&lt;数据库名&gt;</code>。Moonlink 将源表及其相关分区设为 <code>REPLICA IDENTITY FULL</code>，以获取更新或删除前的行信息。这可能增加更新和删除产生的 WAL，容量评估应计入这部分开销。</p>
+</div>
+<div class="paragraph">
+<p>初始复制使用源表的一致性快照，并以对应的 WAL 位置（LSN）衔接增量回放，避免重复应用同一变更。初始数据持久化为 Iceberg 快照后，<code>mooncake.create_table</code> 才返回成功。随后，Moonlink 持续应用已提交的新增、更新和删除。更新写入新行版本，并将旧版本标记为删除。删除通过行位置和删除向量反映在扫描结果中。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="duckdb-如何读取镜像"><a class="anchor" href="#duckdb-如何读取镜像"></a>3. DuckDB 如何读取镜像</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Mooncake 扫描器通过 <code>GetTableSchema</code> 获取 Arrow 表结构，再通过 <code>ScanTableBegin</code> 获取本次扫描的文件清单和删除信息。一次扫描可以同时读取两部分数据。</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>已持久化的数据</strong>。扫描器读取 Iceberg 快照引用的 Parquet 文件，并应用删除向量。</p>
+</li>
+<li>
+<p><strong>已应用、尚未发布到 Iceberg 的增量</strong>。Moonlink 按需将这部分数据写入临时 Parquet 文件，并为扫描提供相应的位置删除信息。</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>每次扫描使用独立的 Moonlink 连接。Moonlink 在扫描期间保留对应的读取状态和文件引用，扫描结束时通过 <code>ScanTableEnd</code> 释放，连接断开时也会清理。因此，后台可以继续提交快照、合并文件或清理数据，正在执行的扫描仍使用开始时取得的文件集合。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="数据可见性与外部读取"><a class="anchor" href="#数据可见性与外部读取"></a>4. 数据可见性与外部读取</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>源端提交、Moonlink 应用变更、镜像查询可见和写入 Iceberg 快照各有自己的进度。排查延迟时，应区分镜像查询可见性与 Iceberg 持久化进度。</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">读取场景</th>
+<th class="tableblock halign-left valign-top">可见性依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">写入会话在提交后查询镜像</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">扫描携带该会话最后一次提交的 LSN。Moonlink 等待目标镜像达到这个读取下界，再提供扫描状态。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">独立报表会话查询镜像</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">变更在 Moonlink 应用后可见。延迟取决于事务大小、复制积压和当前负载。</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">外部引擎通过 Iceberg 读取</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">可见范围由已发布的 Iceberg 快照决定。外部引擎需要能够访问文件系统目录和数据文件，并支持镜像使用的 Iceberg 元数据和删除向量。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>mooncake.list_tables()</code> 返回当前数据库中各镜像的 <code>commit_lsn</code>、<code>flush_lsn</code> 和 Iceberg 表位置 <code>iceberg_warehouse_location</code>。用 <code>commit_lsn</code> 观察已应用进度，用 <code>flush_lsn</code> 观察持久化进度。需要等待目标镜像将当前会话已提交的变更持久化到 Iceberg 时，在提交后执行 <code>CALL mooncake.create_snapshot('镜像表')</code>。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="文件存储wal-保留与重启恢复"><a class="anchor" href="#文件存储wal-保留与重启恢复"></a>5. 文件存储、WAL 保留与重启恢复</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>mooncake.data_directory</code> 指定镜像存储目录，默认位于 <code>$PGDATA/pg_mooncake</code>。目录中包含 SQLite 镜像注册信息、Iceberg 数据与元数据、索引、初始复制暂存文件和扫描临时文件。存储预算应计入源表、源端 WAL、镜像长期存储，以及初始复制或文件合并期间的临时空间。</p>
+</div>
+<div class="paragraph">
+<p>Moonlink 0.3 利用 Iceberg 快照和源库 WAL 恢复镜像。对于共享同一复制流的健康镜像，复制槽的确认位置由其中最慢的 Iceberg 持久化进度决定。源端因此保留尚需重放的 WAL。Moonlink 重启后从 SQLite 读取镜像注册信息，加载各镜像最新的 Iceberg 快照，再从逻辑复制槽恢复摄取。</p>
+</div>
+<div class="paragraph">
+<p>如果计划使用 <code>pg_basebackup</code>，应在创建镜像前将 <code>mooncake.data_directory</code> 配置到 <code>PGDATA</code> 之外并重启，为每个实例使用独立目录。基础备份覆盖源库数据，外部镜像目录需要单独管理。恢复到空镜像目录后，删除恢复出来的镜像表定义，再从恢复后的源表重建镜像。Moonlink 在备库结束恢复并提升后才启动。提升后的实例能否继续使用旧镜像，取决于其镜像目录中的数据和恢复状态。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="oracle-兼容模式与镜像边界"><a class="anchor" href="#oracle-兼容模式与镜像边界"></a>6. Oracle 兼容模式与镜像边界</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>镜像链路中的 Oracle 类型转换在 Moonlink 摄取时发生。Moonlink 识别源表中的 <code>NUMBER</code>、<code>VARCHAR2</code>、Oracle 日期时间和 <code>RAW</code> 等类型，转换为相应的 Arrow 类型，并为需要保留原始类型语义的列附加元数据，再写入 Iceberg。精度和小数位在支持范围内的 <code>NUMBER(p,s)</code> 映射为对应的定点数，未指定精度的 <code>NUMBER</code> 使用 <code>Decimal128(38,10)</code>。应使用实际金额精度、时间戳和字符数据，对照源表验证镜像结果。Oracle 模式下已验证普通未加引号表名的初始复制和增量更新，带引号的混合大小写标识符存在兼容限制。</p>
+</div>
+<div class="paragraph">
+<p>源表 <code>TRUNCATE</code>、部分结构变更或无法存储的值可能使镜像进入错误状态。对该镜像的查询会返回错误。处理源表结构或数据问题后，应删除并重建镜像。镜像读取面向受信任的分析角色，访问受 DuckDB 执行角色和服务端文件权限控制。当前版本读取镜像时跳过单表授权检查，应通过角色控制镜像访问范围。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="运行诊断"><a class="anchor" href="#运行诊断"></a>7. 运行诊断</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>在目标镜像所在的数据库中执行以下查询。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SELECT mooncake.bgworker_status();
+SELECT * FROM mooncake.list_tables();
+
+SELECT slot_name, active, restart_lsn, confirmed_flush_lsn
+FROM pg_replication_slots
+WHERE slot_type = 'logical'
+  AND database = current_database();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>先查看 <code>socket_listening</code>，确认工作进程是否接受连接。再对照目标镜像的 <code>commit_lsn</code> 和 <code>flush_lsn</code>，查看变更应用及持久化进度。对应复制槽的 <code>restart_lsn</code> 指示仍需保留的最早 WAL 位置，<code>confirmed_flush_lsn</code> 表示复制端已确认的位置。最后可用独立的分析连接查询一笔已提交的变更，核对该变更是否已对报表会话可见。</p>
+</div>
+<div class="paragraph">
+<p>安装步骤和 PG、Oracle 模式的示例见 <a href="user_guide.html" class="xref page">ivy_mooncake 使用指南</a>。</p>
 </div>
 </div>
 </div>

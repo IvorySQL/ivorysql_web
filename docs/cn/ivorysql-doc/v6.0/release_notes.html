@@ -160,7 +160,7 @@
     <a class="nav-link" href="oracle_compatibility/compat_user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="oracle_compatibility/compat_for_loop_implicit_record.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="oracle_compatibility/compat_autonomous_transaction.html">自治事务</a>
@@ -178,7 +178,7 @@
     <a class="nav-link" href="oracle_compatibility/compat_reset_package_api.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="oracle_compatibility/compat_authid_definer_transaction_control.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="oracle_compatibility/compat_type_is_record.html">包类型记录声明</a>
@@ -247,10 +247,10 @@
     <a class="nav-link" href="oracle_compatibility/compat_lengthc_function.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="oracle_compatibility/compat_to_binary_float_function.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="oracle_compatibility/compat_to_binary_double_function.html">双精度浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="oracle_compatibility/compat_create_type_as_object.html">类型对象</a>
@@ -433,6 +433,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ecosystem_components/pgtt.html">pgtt</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -558,7 +561,7 @@
     <a class="nav-link" href="compatibility_features_design/user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="compatibility_features_design/for_loop_implicit_record_impl.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="compatibility_features_design/autonomous_transaction_impl.html">自治事务</a>
@@ -576,7 +579,7 @@
     <a class="nav-link" href="compatibility_features_design/reset_package_api_impl.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="compatibility_features_design/authid_definer_transaction_control_impl.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="compatibility_features_design/type_is_record_impl.html">包类型记录声明</a>
@@ -672,10 +675,10 @@
     <a class="nav-link" href="compatibility_features_design/lengthc_function_impl.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="compatibility_features_design/to_binary_float_function_impl.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="compatibility_features_design/to_binary_double_function_impl.html">双精度浮点转换函数</a>
   </li>
 </ul>
   </li>
@@ -796,7 +799,7 @@
 <h2 id="版本概览"><a class="anchor" href="#版本概览"></a>1. 版本概览</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>[<strong>发布日期：2026 年 12 月 2 日</strong>]</p>
+<p>[<strong>发布日期：2026 年 12 月 4 日</strong>]</p>
 </div>
 <div class="paragraph">
 <p>IvorySQL 6.0 将 PostgreSQL 内核升级至 19.0，并在 Oracle 兼容性、生态组件集成和云原生能力方面带来重大更新。本次发布包含 48 项 Oracle 兼容更新，涵盖对象类型与类型化引用、PL/iSQL 自治事务以及通过 <code>DBMS_SCHEDULER</code> 进行作业调度等功能。同时，修正 Oracle 数值和字符串行为，改进 Oracle 对象的备份与恢复，并修复并发场景下 FORCE VIEW 的失效处理问题。</p>
@@ -1053,7 +1056,7 @@
 <div class="ulist">
 <ul>
 <li>
-<p>升级至 PG 19.0 内核：Feature <a href="https://github.com/IvorySQL/IvorySQL/pull/3084">#3084</a>、https://github.com/IvorySQL/IvorySQL/pull/3378[#3378]<br>
+<p>升级至 PG 19.0 内核：Feature <a href="https://github.com/IvorySQL/IvorySQL/pull/3084">#3084</a>、<a href="https://github.com/IvorySQL/IvorySQL/pull/3378">#3378</a><br>
 PostgreSQL 内核已升级至 19.0 版本。</p>
 </li>
 <li>
@@ -1067,7 +1070,7 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 现已提供交互式浏览器环境，用户可实时体验与评估 IvorySQL 6.0，无需安装。</p>
 </li>
 <li>
-<p>CLA 自动签署与验证：https://cla.ivorysql.org[cla.ivorysql.org]<br>
+<p>CLA 自动签署与验证：<a href="https://cla.ivorysql.org">cla.ivorysql.org</a><br>
 自动检查拉取请求的贡献者许可协议（CLA）签署状态。贡献者可直接从拉取请求进入签署流程：使用 GitHub 账号登录并填写简短表单后，检查状态会自动更新。签署后的协议 PDF 副本会通过电子邮件发送。</p>
 </li>
 <li>
@@ -1083,12 +1086,12 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 提供全托管的可视化控制平台，负责 IvorySQL 6.0 数据库订阅、端到端的全生命周期编排，并集成周边生态服务。</p>
 </li>
 <li>
-<p>Ivy_duckdb 适配 IvorySQL 6.0<br>
+<p>ivy_duckdb 适配 IvorySQL 6.0<br>
 将 ivy_duckdb 更新至上游 pg_duckdb v1.2.2 和 DuckDB 2.0.1，并新增 PostgreSQL 19 支持。此次更新扩展了文件和数据类型支持，允许通过 DuckDB 执行 <code>INSERT INTO &#8230;&#8203; SELECT</code> 向 PostgreSQL 表写入数据，并提升事务及并行扫描的可靠性。</p>
 </li>
 <li>
-<p>Ivy_mooncake 适配 IvorySQL 6.0<br>
-将 ivy_mooncake 更新至上游 pg_mooncake v0.3，并新增 PostgreSQL 19 支持。此次更新允许在 Ivy_moonlink 不可用时删除镜像表，并使现有会话能够在工作进程重启后重新连接。同时，将 ivy_moonlink 更新至上游 Moonlink v0.3，用于逻辑复制和基于 Iceberg 的恢复。</p>
+<p>ivy_mooncake 适配 IvorySQL 6.0<br>
+将 ivy_mooncake 更新至上游 pg_mooncake v0.3，并新增 PostgreSQL 19 支持。此次更新允许在 ivy_moonlink 不可用时删除镜像表，并使现有会话能够在工作进程重启后重新连接。同时，将 ivy_moonlink 更新至上游 Moonlink v0.3，用于逻辑复制和基于 Iceberg 的恢复。</p>
 </li>
 </ul>
 </div>
@@ -1098,7 +1101,7 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <h2 id="组件"><a class="anchor" href="#组件"></a>5. 组件</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>支持 31 个扩展和工具：AGE、ddlx、pgagent、pgaudit、pgBackRest、pg_bigm、pgBouncer、pg_cron、pg_curl、PgDog、pg_hint_plan、pg_jieba、pg_partman、pg_profile、pg_readonly、pg_repack、PGroonga、pgRouting、pg_show_plans、pgsql-http、pg_stat_monitor、pg_textsearch、pg_track_settings、pgtt、plpgsql_check、PostGIS、redis_fdw、set_user、system_stats、wal2json、zhparser。</p>
+<p>支持 34 个扩展和工具：AGE、ddlx、ivy_duckdb、ivy_mooncake、ivy_moonlink、pgagent、pgaudit、pgBackRest、pg_bigm、pgBouncer、pg_cron、pg_curl、PgDog、pg_hint_plan、pg_jieba、pg_partman、pg_profile、pg_readonly、pg_repack、PGroonga、pgRouting、pg_show_plans、pgsql-http、pg_stat_monitor、pg_textsearch、pg_track_settings、pgtt、plpgsql_check、PostGIS、redis_fdw、set_user、system_stats、wal2json、zhparser。</p>
 </div>
 </div>
 </div>

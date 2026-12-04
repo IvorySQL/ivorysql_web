@@ -160,7 +160,7 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_for_loop_implicit_record.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_autonomous_transaction.html">自治事务</a>
@@ -178,7 +178,7 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_reset_package_api.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_authid_definer_transaction_control.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_type_is_record.html">包类型记录声明</a>
@@ -247,10 +247,10 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_lengthc_function.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_to_binary_float_function.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_to_binary_double_function.html">双精度浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_create_type_as_object.html">类型对象</a>
@@ -433,6 +433,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../ecosystem_components/pgtt.html">pgtt</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -558,7 +561,7 @@
     <a class="nav-link" href="../../compatibility_features_design/user_defined_exception.html">用户自定义异常</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR循环隐式记录声明</a>
+    <a class="nav-link" href="../../compatibility_features_design/for_loop_implicit_record_impl.html">FOR循环隐式记录声明</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../../compatibility_features_design/autonomous_transaction_impl.html">自治事务</a>
@@ -576,7 +579,7 @@
     <a class="nav-link" href="../../compatibility_features_design/reset_package_api_impl.html">包重置接口</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">DEFINER过程事务控制</a>
+    <a class="nav-link" href="../../compatibility_features_design/authid_definer_transaction_control_impl.html">DEFINER过程事务控制</a>
   </li>
   <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../../compatibility_features_design/type_is_record_impl.html">包类型记录声明</a>
@@ -672,10 +675,10 @@
     <a class="nav-link" href="../../compatibility_features_design/lengthc_function_impl.html">字符长度函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">二进制浮点转换函数</a>
+    <a class="nav-link" href="../../compatibility_features_design/to_binary_float_function_impl.html">二进制浮点转换函数</a>
   </li>
   <li class="nav-item" data-depth="4">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">双精度浮点转换函数</a>
+    <a class="nav-link" href="../../compatibility_features_design/to_binary_double_function_impl.html">双精度浮点转换函数</a>
   </li>
 </ul>
   </li>
@@ -805,11 +808,72 @@
 <h2 id="准备扩展"><a class="anchor" href="#准备扩展"></a>1. 准备扩展</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>选择与当前 IvorySQL 版本匹配的 <a href="https://github.com/IvorySQL/ivy_duckdb">ivy_duckdb 构建</a>。安装文件后，在 <code>postgresql.conf</code> 的 <code>shared_preload_libraries</code> 中加入 <code>pg_duckdb</code>，保留已有的库，再重启实例。</p>
+<p>以下用法面向 IvorySQL 6.0（PostgreSQL 19.0）。完成源码编译安装或启动 Docker 容器后，在测试库中创建 <code>pg_duckdb</code>。示例直接查询 IvorySQL 行存表。</p>
+</div>
+<div class="sect2">
+<h3 id="源码编译安装"><a class="anchor" href="#源码编译安装"></a>1.1. 源码编译安装</h3>
+<div class="paragraph">
+<p>准备 IvorySQL 6.0 开发环境，包括支持 C++17 的编译器、GNU Make、CMake 和 Ninja。默认构建还需要 OpenSSL、libcurl 7.85.0 或更高版本以及 LZ4 的开发库。先将目标 IvorySQL 安装的 <code>bin</code> 目录放在 <code>PATH</code> 前面，确认 <code>pg_config --version</code> 对应正在使用的实例。</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE EXTENSION IF NOT EXISTS pg_duckdb;</code></pre>
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">IVORYSQL_PG_CONFIG="$(command -v pg_config)"
+"$IVORYSQL_PG_CONFIG" --version
+git clone https://github.com/IvorySQL/ivy_duckdb.git
+cd ivy_duckdb
+git submodule update --init --recursive
+make -j"$(getconf _NPROCESSORS_ONLN)" PG_CONFIG="$IVORYSQL_PG_CONFIG"
+make install PG_CONFIG="$IVORYSQL_PG_CONFIG"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>在目标实例的 <code>postgresql.conf</code> 中将 <code>pg_duckdb</code> 加到 <code>shared_preload_libraries</code> 的已有列表中，再重启实例。只有这一个预加载库时，可使用以下设置。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">shared_preload_libraries = 'pg_duckdb'</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="使用-docker-镜像"><a class="anchor" href="#使用-docker-镜像"></a>1.2. 使用 Docker 镜像</h3>
+<div class="paragraph">
+<p><code>ivy_mooncake:0.3</code> 镜像基于 IvorySQL 6.0，预装 <code>ivy_duckdb</code> 和 <code>ivy_mooncake</code>，并已预加载 <code>pg_duckdb</code>。本指南只在测试库中创建 <code>pg_duckdb</code>，示例使用普通行存表。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">read -rsp 'IvorySQL 测试密码：' IVORYSQL_PASSWORD
+printf '\n'
+export IVORYSQL_PASSWORD
+docker run -d --name ivy_duckdb_03 \
+  -e IVORYSQL_PASSWORD \
+  registry.highgo.com/mooncake/ivy_mooncake:0.3
+unset IVORYSQL_PASSWORD
+
+docker exec -it ivy_duckdb_03 bash</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>容器已在运行时，可直接用 <code>docker exec -it ivy_duckdb_03 bash</code> 进入。使用 Docker 时，在容器内运行后续 <code>psql</code> 命令。</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="在测试数据库创建扩展"><a class="anchor" href="#在测试数据库创建扩展"></a>1.3. 在测试数据库创建扩展</h3>
+<div class="paragraph">
+<p>以下示例使用 Oracle 模式。镜像中的 Oracle 模式端口为 <code>1521</code>。源码安装请使用自己的 Oracle 模式实例的端口、用户和数据库。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">psql -X -p 1521 -U ivorysql -d postgres -v ON_ERROR_STOP=1</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE EXTENSION IF NOT EXISTS pg_duckdb;
+
+SELECT extname, extversion
+FROM pg_extension
+WHERE extname = 'pg_duckdb';</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -817,35 +881,145 @@
 </div>
 </div>
 </div>
+</div>
 <div class="sect1">
 <h2 id="确认原表查询使用-duckdb"><a class="anchor" href="#确认原表查询使用-duckdb"></a>2. 确认原表查询使用 DuckDB</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>参见 <a href="../../realtime_query.html#oracle-mode" class="xref page">Oracle 模式的实测示例</a>。它在同一个会话中对 <code>htap_ora_source</code> 的分组查询分别运行 <code>EXPLAIN (COSTS OFF)</code>。<code>duckdb.force_execution</code> 关闭时显示 <code>HashAggregate</code> 和 <code>Seq Scan</code>，开启时显示 <code>Custom Scan (DuckDBScan)</code>。</p>
+<p>在同一个 Oracle 模式会话中创建测试表，再对同一条聚合查询分别运行 <code>EXPLAIN</code>。首次执行时，测试库里需要使用一个尚未创建的 <code>htap_ora_source</code> 表。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SHOW ivorysql.compatible_mode;
+SELECT CAST(42 AS NUMBER(10,0)) FROM dual;
+
+CREATE TABLE htap_ora_source (
+    id NUMBER(10,0) PRIMARY KEY,
+    amount NUMBER(10,2),
+    channel VARCHAR2(12)
+);
+
+INSERT INTO htap_ora_source VALUES (1, 10.50, 'online');
+INSERT INTO htap_ora_source VALUES (2, 20.00, 'store');
+
+SET duckdb.force_execution = off;
+EXPLAIN (COSTS OFF)
+SELECT channel, SUM(amount) FROM htap_ora_source GROUP BY channel;
+
+SET duckdb.force_execution = on;
+EXPLAIN (COSTS OFF)
+SELECT channel, SUM(amount) FROM htap_ora_source GROUP BY channel;
+
+SELECT channel, SUM(amount)
+FROM htap_ora_source
+GROUP BY channel
+ORDER BY channel;
+
+SET duckdb.force_execution = off;</code></pre>
+</div>
 </div>
 <div class="paragraph">
-<p>如需比较耗时，参见 <a href="../../realtime_query.html#oracle-query-timing" class="xref page">200 万行查询对比</a>。在生产中使用代表性 SQL 验证结果和性能，尤其是包含 Oracle 兼容类型、隐式转换或专用函数的查询。</p>
+<p>关闭强制执行时，这条原表查询由 IvorySQL 规划，原始实测中显示 <code>HashAggregate</code> 和 <code>Seq Scan</code>。开启强制执行后，符合条件的查询会走 DuckDB，计划显示 <code>Custom Scan (DuckDBScan)</code>。本例按渠道返回 <code>online = 10.50</code> 和 <code>store = 20.00</code>。</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="管理分析会话"><a class="anchor" href="#管理分析会话"></a>3. 管理分析会话</h2>
+<h2 id="用-200-万行数据对比查询耗时"><a class="anchor" href="#用-200-万行数据对比查询耗时"></a>3. 用 200 万行数据对比查询耗时</h2>
 <div class="sectionbody">
-<div class="ulist">
-<ul>
-<li>
-<p>建议先在专用会话中启用 <code>duckdb.force_execution</code>，完成分析后还原会话设置。</p>
-</li>
-<li>
-<p>并发分析时，检查 <a href="https://github.com/IvorySQL/ivy_duckdb/blob/main/docs/settings.md#resource-management">每个连接的 DuckDB 内存和线程配置</a>。</p>
-</li>
-<li>
-<p>查询报错时，记录 SQL、数据类型和执行计划。对于普通行存查询，可以关闭 <code>duckdb.force_execution</code>，用 IvorySQL 执行同一条 SQL 作为对照。</p>
-</li>
-</ul>
+<div class="paragraph">
+<p>继续使用 Oracle 模式。在同一张业务原表上按区域统计去重客户数。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE TABLE htap_bench_orders (
+    region_id INT,
+    customer_id INT,
+    amount NUMBER(10,2)
+);
+
+INSERT INTO htap_bench_orders
+SELECT MOD(n, 32), MOD(n, 180013), MOD(n, 10000) / 100.0
+FROM pg_catalog.generate_series(1, 2000000) AS g(n);
+
+ANALYZE htap_bench_orders;</code></pre>
+</div>
 </div>
 <div class="paragraph">
-<p>执行链路和兼容边界参见 <a href="design.html" class="xref page">ivy_duckdb 技术设计</a>。</p>
+<p>在 <code>psql</code> 中开启 <code>\timing</code>，记录两次 <code>SELECT</code> 后的 <code>Time</code>。可交替执行多轮，取每种设置的中位耗时。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">\timing on
+
+SET duckdb.force_execution = off;
+
+SELECT region_id, COUNT(DISTINCT customer_id) AS unique_customers
+FROM htap_bench_orders
+GROUP BY region_id
+ORDER BY region_id;
+
+SET duckdb.force_execution = on;
+
+SELECT region_id, COUNT(DISTINCT customer_id) AS unique_customers
+FROM htap_bench_orders
+GROUP BY region_id
+ORDER BY region_id;
+
+EXPLAIN (COSTS OFF)
+SELECT region_id, COUNT(DISTINCT customer_id) AS unique_customers
+FROM htap_bench_orders
+GROUP BY region_id
+ORDER BY region_id;
+
+SET duckdb.force_execution = off;
+\timing off</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>下表来自原始 <code>linux/amd64</code> 镜像实测，查询只访问行存原表。每种设置各执行三次，两种设置返回的 32 组结果一致。独立启用 <code>pg_duckdb</code> 后，用本次运行的耗时比较。</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 50%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><code>duckdb.force_execution</code></th>
+<th class="tableblock halign-left valign-top">三次查询耗时</th>
+<th class="tableblock halign-left valign-top">中位耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>off</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.23 秒、1.83 秒、1.71 秒</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.83 秒</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>on</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.52 秒、0.30 秒、0.45 秒</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.45 秒</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>本次查询开启 DuckDB 强制执行后约加速 <strong>4.1 倍</strong>。用 <code>EXPLAIN</code> 中的 <code>Custom Scan (DuckDBScan)</code> 确认执行路径，用 <code>SELECT</code> 的实测耗时比较性能。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="关闭强制执行后直接运行-duckdb-查询"><a class="anchor" href="#关闭强制执行后直接运行-duckdb-查询"></a>4. 关闭强制执行后直接运行 DuckDB 查询</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>duckdb.force_execution</code> 关闭时，普通 IvorySQL 表查询走默认规划流程。可以用 <code>duckdb.query()</code> 显式将一条 DuckDB SQL 交给已启用的 <code>pg_duckdb</code>。下面的查询使用 DuckDB 的 <code>range</code>，求和结果为 <code>6</code>。</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SET duckdb.force_execution = off;
+SELECT * FROM duckdb.query('SELECT sum(i) AS total FROM range(1, 4) AS t(i)');</code></pre>
+</div>
 </div>
 </div>
 </div>

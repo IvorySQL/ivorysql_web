@@ -15,7 +15,10 @@
 <header class="header">
   <nav class="navbar">
     <div class="navbar-brand">
-      <a class="navbar-item" href="https://docs.ivorysql.org">IvorySQL Document Site</a>
+      <a class="navbar-item site-brand" href="https://docs.ivorysql.org">
+        <img class="site-logo" src="../../../../_/img/ivorysql-logo.svg" width="36" height="36" alt="">
+        <span class="site-title">IvorySQL Document Site</span>
+      </a>
       <div class="navbar-item search hide-for-print">
         <div id="search-field" class="field">
           <input id="search-input" type="text" placeholder="Search the docs">
@@ -789,7 +792,7 @@
   <button class="version-menu-toggle" title="switch to Chinese">EN</button>
   <div class="version-menu">
     <a class="version is-current" href="">EN</a>
-    <a class="version" href="../../../../cn/ivorysql-doc/v6.0/htap/ivy_mooncake/design.html">CN</a>
+    <a class="version" href="../../../../../cn/ivorysql-doc/v6.0/htap/ivy_mooncake/design.html">CN</a>
   </div>
   </div>
   <div class="edit-this-page"><a href="https://github.com/IvorySQL/ivorysql_docs/edit/v6.0/EN/modules/ROOT/pages/htap/ivy_mooncake/design.adoc">Edit this Page</a></div>
@@ -843,21 +846,21 @@
 <div class="paragraph">
 <p>The mirror table in IvorySQL stores column definitions, the relation name, and the access method for analytical SQL. Moonlink manages the mirror data, and the DuckDB scan extension reads it. Applications run <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code> on the source table. See the <a href="../ivy_duckdb/design.html" class="xref page">ivy_duckdb technical design</a> for query routing.</p>
 </div>
-<div class="openblock">
+<div class="imageblock">
 <div class="content">
-<div class="literalblock">
-<div class="content">
-<pre>Application writes -&gt; IvorySQL row-store table
-  -&gt; Initial snapshot and logical replication -&gt; Moonlink
-     |-- Publishes Iceberg snapshots and data files
-     +-- Writes applied changes to temporary Parquet for scans
-
-Analytics SQL -&gt; ivy_duckdb / DuckDB -&gt; Mooncake scan extension
-  |-- Requests scan state from Moonlink over a Unix socket
-  +-- Reads persisted and temporary files and applies deletes</pre>
+<img src="../../_images/htap/ivy_mooncake_data_flow.png" alt="Moonlink synchronizes the IvorySQL source table and DuckDB reads the mirror through the Mooncake scan extension" width="760">
 </div>
+<div class="title">Figure 1. ivy_mooncake architecture and data flow</div>
 </div>
-</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Writes and replication.</strong> Applications write to the IvorySQL row-store table. Moonlink reads the initial snapshot, then applies committed changes through WAL-based logical replication and persists the data as Iceberg snapshots.</p>
+</li>
+<li>
+<p><strong>Analytical queries.</strong> DuckDB queries the mirror through the Mooncake scan extension. The scanner requests scan state from Moonlink over a Unix socket, reads the Iceberg snapshot files and temporary Parquet files generated for the scan, and applies deletion information.</p>
+</li>
+</ul>
 </div>
 </div>
 </div>
@@ -959,7 +962,19 @@ Analytics SQL -&gt; ivy_duckdb / DuckDB -&gt; Mooncake scan extension
 <h2 id="oracle-compatibility-mode-and-mirror-limits"><a class="anchor" href="#oracle-compatibility-mode-and-mirror-limits"></a>7. Oracle compatibility mode and mirror limits</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Moonlink converts Oracle types while synchronizing data. It recognizes source types such as <code>NUMBER</code>, <code>VARCHAR2</code>, Oracle date and time types, and <code>RAW</code>, maps them to Arrow types, and attaches metadata where the original type semantics need to be preserved before writing to Iceberg. <code>NUMBER(p,s)</code> maps to a fixed-point decimal when the precision and scale are supported. <code>NUMBER</code> without a precision maps to <code>Decimal128(38,10)</code>. Compare mirror and source results using representative monetary values, timestamps, and character data. Initial copying and incremental updates have been verified in Oracle mode for ordinary unquoted table names. Quoted mixed-case identifiers have compatibility limits.</p>
+<p>Moonlink uses internal type names in the <code>sys</code> schema and column type modifiers to map Oracle-compatible columns to Arrow during the initial copy and WAL-based logical replication. The scan extension obtains the Arrow schema and scan state over a Unix socket, then reads the Parquet files referenced by the Iceberg snapshot and temporary Parquet files generated for the scan.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../../_images/htap/ivy_mooncake_oracle_type_flow.png" alt="Moonlink maps Oracle-compatible columns to Arrow types and DuckDB queries the mirror through the Mooncake scan extension" width="760">
+</div>
+<div class="title">Figure 2. Oracle-compatible types from source table to mirror query</div>
+</div>
+<div class="paragraph">
+<p><code>NUMBER(p,s)</code> maps to <code>Decimal128(p,s)</code> when the precision and scale are supported. <code>NUMBER</code> without a precision maps to <code>Decimal128(38,10)</code>. Oracle <code>DATE</code> includes a time of day and maps to a microsecond-resolution timestamp without a time zone. The Arrow field carries <code>ivory_original_type=DATE</code> so downstream readers can distinguish it from an ordinary timestamp. See the <a href="../ivy_duckdb/design.html" class="xref page">ivy_duckdb technical design</a> for type mappings when querying the row-store source table directly.</p>
+</div>
+<div class="paragraph">
+<p>Compare mirror and source results using representative monetary values, timestamps, and character data. Initial copying and incremental updates have been verified in Oracle mode for ordinary unquoted table names. Quoted mixed-case identifiers have compatibility limits.</p>
 </div>
 <div class="paragraph">
 <p>A source <code>TRUNCATE</code>, certain schema changes, or values that cannot be stored can put a mirror into an error state. Queries against that mirror then fail. Resolve the source schema or data issue, then drop and recreate the mirror. Mirror reads are intended for trusted analytical roles. The DuckDB execution role and server filesystem permissions govern access. This version skips per-table privilege checks when reading mirrors, so control mirror access through roles.</p>

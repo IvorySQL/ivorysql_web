@@ -15,7 +15,10 @@
 <header class="header">
   <nav class="navbar">
     <div class="navbar-brand">
-      <a class="navbar-item" href="https://docs.ivorysql.org">IvorySQL文档中心</a>
+      <a class="navbar-item site-brand" href="https://docs.ivorysql.org">
+        <img class="site-logo" src="../../../../_/img/ivorysql-logo.svg" width="36" height="36" alt="">
+        <span class="site-title">IvorySQL文档中心</span>
+      </a>
       <div class="navbar-item search hide-for-print">
         <div id="search-field" class="field">
           <input id="search-input" type="text" placeholder="Search the docs">
@@ -795,7 +798,7 @@
   <button class="version-menu-toggle" title="switch to English">CN</button>
   <div class="version-menu">
     <a class="version is-current" href="">CN</a>
-    <a class="version" href="../../../../en/ivorysql-doc/v6.0/htap/ivy_mooncake/design.html">EN</a>
+    <a class="version" href="../../../../../en/ivorysql-doc/v6.0/htap/ivy_mooncake/design.html">EN</a>
   </div>
   </div>
   <div class="edit-this-page"><a href="https://github.com/IvorySQL/ivorysql_docs/edit/v6.0/CN/modules/ROOT/pages/htap/ivy_mooncake/design.adoc">编辑此页面</a></div>
@@ -849,21 +852,21 @@
 <div class="paragraph">
 <p>IvorySQL 中的镜像表保存列定义、关系名和访问方法，供分析 SQL 引用。Moonlink 管理镜像数据，DuckDB 扫描器负责读取。业务 <code>INSERT</code>、<code>UPDATE</code> 和 <code>DELETE</code> 在源表上执行。查询路由参见 <a href="../ivy_duckdb/design.html" class="xref page">ivy_duckdb 技术设计</a>。</p>
 </div>
-<div class="openblock">
+<div class="imageblock">
 <div class="content">
-<div class="literalblock">
-<div class="content">
-<pre>业务写入 -&gt; IvorySQL 行存表
-  -&gt; 初始快照与 WAL 逻辑复制 -&gt; Moonlink -&gt; 已应用增量
-     |-- 发布 Iceberg 快照与数据文件
-     +-- 扫描时生成临时 Parquet
-
-分析 SQL -&gt; ivy_duckdb / DuckDB -&gt; Mooncake 扫描插件
-  |-- 通过 Unix socket 向 Moonlink 请求扫描状态
-  +-- 读取持久化文件和临时文件，应用删除信息</pre>
+<img src="../../_images/htap/ivy_mooncake_data_flow.png" alt="Moonlink 同步 IvorySQL 源表，DuckDB 通过 Mooncake 扫描插件读取镜像" width="760">
 </div>
+<div class="title">Figure 1. ivy_mooncake 架构与读写链路</div>
 </div>
-</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>写入与同步</strong>。业务写入 IvorySQL 行存源表。Moonlink 先读取初始快照，再通过 WAL 逻辑复制同步已提交的变更，并将数据持久化为 Iceberg 快照。</p>
+</li>
+<li>
+<p><strong>分析查询</strong>。DuckDB 通过 Mooncake 扫描插件查询镜像。扫描器通过 Unix socket 向 Moonlink 请求扫描状态，读取 Iceberg 快照引用的文件及为本次扫描生成的临时 Parquet，并应用删除信息。</p>
+</li>
+</ul>
 </div>
 </div>
 </div>
@@ -965,7 +968,19 @@
 <h2 id="oracle-兼容模式与镜像边界"><a class="anchor" href="#oracle-兼容模式与镜像边界"></a>7. Oracle 兼容模式与镜像边界</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Moonlink 在同步数据时转换 Oracle 兼容类型。Moonlink 识别源表中的 <code>NUMBER</code>、<code>VARCHAR2</code>、Oracle 日期时间和 <code>RAW</code> 等类型，转换为相应的 Arrow 类型，并为需要保留原始类型语义的列附加元数据，再写入 Iceberg。精度和小数位在支持范围内的 <code>NUMBER(p,s)</code> 映射为对应的定点数，未指定精度的 <code>NUMBER</code> 使用 <code>Decimal128(38,10)</code>。应使用实际金额精度、时间戳和字符数据，对照源表验证镜像结果。Oracle 模式下已验证普通未加引号表名的初始复制和增量更新，带引号的混合大小写标识符存在兼容限制。</p>
+<p>Moonlink 根据 <code>sys</code> 模式下的内部类型名和列的类型修饰信息，将初始复制和 WAL 逻辑复制中的 Oracle 兼容列转换为 Arrow 类型。扫描器通过 Unix socket 获取 Arrow 表结构和扫描状态，再读取 Iceberg 快照引用的 Parquet 文件与为本次扫描生成的临时 Parquet。</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../../_images/htap/ivy_mooncake_oracle_type_flow.png" alt="Moonlink 将 Oracle 兼容列转换为 Arrow 类型，DuckDB 通过 Mooncake 扫描插件查询镜像" width="760">
+</div>
+<div class="title">Figure 2. Oracle 兼容类型从源表到镜像查询的处理流程</div>
+</div>
+<div class="paragraph">
+<p>精度和小数位在支持范围内的 <code>NUMBER(p,s)</code> 映射为对应的 <code>Decimal128(p,s)</code>，未指定精度的 <code>NUMBER</code> 使用 <code>Decimal128(38,10)</code>。Oracle <code>DATE</code> 包含时分秒，映射为微秒精度的无时区时间戳，并在 Arrow 字段元数据中写入 <code>ivory_original_type=DATE</code>，供下游区分 Oracle <code>DATE</code> 和普通时间戳。直接查询行存源表时的类型映射见 <a href="../ivy_duckdb/design.html" class="xref page">ivy_duckdb 技术设计</a>。</p>
+</div>
+<div class="paragraph">
+<p>应使用实际金额精度、时间戳和字符数据，对照源表验证镜像结果。Oracle 模式下已验证普通未加引号表名的初始复制和增量更新，带引号的混合大小写标识符存在兼容限制。</p>
 </div>
 <div class="paragraph">
 <p>源表 <code>TRUNCATE</code>、部分结构变更或无法存储的值可能使镜像进入错误状态。对该镜像的查询会返回错误。处理源表结构或数据问题后，应删除并重建镜像。镜像读取面向受信任的分析角色，访问受 DuckDB 执行角色和服务端文件权限控制。当前版本读取镜像时跳过单表授权检查，应通过角色控制镜像访问范围。</p>

@@ -160,7 +160,7 @@
     <a class="nav-link" href="../oracle_compatibility/compat_user_defined_exception.html">User-defined Exception</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR Loop Implicit Record Declaration</a>
+    <a class="nav-link" href="../oracle_compatibility/compat_for_loop_implicit_record.html">FOR Loop Implicit Record Declaration</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../oracle_compatibility/compat_autonomous_transaction.html">Autonomous Transaction</a>
@@ -178,7 +178,7 @@
     <a class="nav-link" href="../oracle_compatibility/compat_reset_package_api.html">Reset Package API</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+    <a class="nav-link" href="../oracle_compatibility/compat_authid_definer_transaction_control.html">Transaction Control in AUTHID DEFINER Procedures</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../oracle_compatibility/compat_type_is_record.html">TYPE IS RECORD Declaration</a>
@@ -247,10 +247,10 @@
     <a class="nav-link" href="../oracle_compatibility/compat_lengthc_function.html">LENGTHC Function</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">TO_BINARY_FLOAT Function</a>
+    <a class="nav-link" href="../oracle_compatibility/compat_to_binary_float_function.html">TO_BINARY_FLOAT Function</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">TO_BINARY_DOUBLE Function</a>
+    <a class="nav-link" href="../oracle_compatibility/compat_to_binary_double_function.html">TO_BINARY_DOUBLE Function</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../oracle_compatibility/compat_create_type_as_object.html">TYPE AS OBJECT</a>
@@ -433,6 +433,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ecosystem_components/pgtt.html">pgtt</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -560,7 +563,7 @@
     <a class="nav-link" href="../compatibility_features_design/user_defined_exception.html">User-defined Exception</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR Loop Implicit Record Declaration</a>
+    <a class="nav-link" href="../compatibility_features_design/for_loop_implicit_record_impl.html">FOR Loop Implicit Record Declaration</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../compatibility_features_design/autonomous_transaction_impl.html">Autonomous Transaction</a>
@@ -578,7 +581,7 @@
     <a class="nav-link" href="../compatibility_features_design/reset_package_api_impl.html">Reset Package API</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+    <a class="nav-link" href="../compatibility_features_design/authid_definer_transaction_control_impl.html">Transaction Control in AUTHID DEFINER Procedures</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../compatibility_features_design/type_is_record_impl.html">TYPE IS RECORD Declaration</a>
@@ -674,10 +677,10 @@
     <a class="nav-link" href="../compatibility_features_design/lengthc_function_impl.html">LENGTHC Function</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">TO_BINARY_FLOAT Function</a>
+    <a class="nav-link" href="../compatibility_features_design/to_binary_float_function_impl.html">TO_BINARY_FLOAT Function</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">TO_BINARY_DOUBLE Function</a>
+    <a class="nav-link" href="../compatibility_features_design/to_binary_double_function_impl.html">TO_BINARY_DOUBLE Function</a>
   </li>
 </ul>
   </li>
@@ -817,6 +820,9 @@
 </div>
 </div>
 <div class="paragraph">
+<p>The <code>statefulset.yaml</code> manifest uses <code>ivorysql/ivorysql:6.0-ubi8</code>.</p>
+</div>
+<div class="paragraph">
 <p>Use statefulset.yaml to create a single-node pod.</p>
 </div>
 <div class="listingblock">
@@ -852,18 +858,15 @@ statefulset.apps/ivorysql   1/1     2m39s</code></pre>
 </div>
 </div>
 <div class="paragraph">
+<p>After connecting to either port, run <code>SELECT version();</code> to check the deployment. The 6.0 image should report IvorySQL 6.0 and PostgreSQL 19.0.</p>
+</div>
+<div class="paragraph">
 <p>Connect to IvorySQL via its PostgreSQL port using the psql</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc">[root@k8s-master single]# psql -U ivorysql -p 32106 -h 127.0.0.1 -d ivorysql
 Password for user ivorysql:
-
-ivorysql=# select version();
-                                                        version
-------------------------------------------------------------------------------------------------------------------------
- PostgreSQL 18.0 (IvorySQL 5.0) on x86_64-pc-linux-gnu, compiled by gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-28), 64-bit
-(1 row)
 
 ivorysql=# show ivorysql.compatible_mode;
  ivorysql.compatible_mode
@@ -881,12 +884,6 @@ ivorysql=# exit</code></pre>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc">[root@k8s-master single]# psql -U ivorysql -p 31887 -h 127.0.0.1 -d ivorysql
 Password for user ivorysql:
-
-ivorysql=# select version();
-                                                        version
-------------------------------------------------------------------------------------------------------------------------
- PostgreSQL 18.0 (IvorySQL 5.0) on x86_64-pc-linux-gnu, compiled by gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-28), 64-bit
-(1 row)
 
 ivorysql=# show ivorysql.compatible_mode;
  ivorysql.compatible_mode
@@ -930,8 +927,11 @@ ivorysql=# show ivorysql.compatible_mode;
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc">[root@k8s-master ~]# cd docker_library/k8s-cluster/ha-cluster/helm_charts
-[root@k8s-master single]# vim values.yaml #Adjust the PVC settings, cluster size, and other configurations in values.yaml according to your environment. For the database password, check templates/secret.yaml and modify it as needed.</code></pre>
+[root@k8s-master helm_charts]# vim values.yaml #Adjust the PVC settings, cluster size, and other configurations in values.yaml according to your environment. For the database password, check templates/secret.yaml and modify it as needed.</code></pre>
 </div>
+</div>
+<div class="paragraph">
+<p>The high-availability Helm chart defaults to <code>ivorysql/k8s-ha-cluster:6.0-4.0.6-ubi8</code>. This tag is available for <code>linux/amd64</code>.</p>
 </div>
 <div class="paragraph">
 <p>Deploy the high-availability cluster using <a href="https://helm.sh/docs/intro/install/">Helm</a> commands.</p>

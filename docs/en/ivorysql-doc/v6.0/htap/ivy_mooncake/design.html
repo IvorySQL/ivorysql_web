@@ -160,7 +160,7 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_user_defined_exception.html">User-defined Exception</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR Loop Implicit Record Declaration</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_for_loop_implicit_record.html">FOR Loop Implicit Record Declaration</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_autonomous_transaction.html">Autonomous Transaction</a>
@@ -178,7 +178,7 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_reset_package_api.html">Reset Package API</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_authid_definer_transaction_control.html">Transaction Control in AUTHID DEFINER Procedures</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_type_is_record.html">TYPE IS RECORD Declaration</a>
@@ -247,10 +247,10 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_lengthc_function.html">LENGTHC Function</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">TO_BINARY_FLOAT Function</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_to_binary_float_function.html">TO_BINARY_FLOAT Function</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">TO_BINARY_DOUBLE Function</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_to_binary_double_function.html">TO_BINARY_DOUBLE Function</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_create_type_as_object.html">TYPE AS OBJECT</a>
@@ -433,6 +433,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../ecosystem_components/pgtt.html">pgtt</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -560,7 +563,7 @@
     <a class="nav-link" href="../../compatibility_features_design/user_defined_exception.html">User-defined Exception</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR Loop Implicit Record Declaration</a>
+    <a class="nav-link" href="../../compatibility_features_design/for_loop_implicit_record_impl.html">FOR Loop Implicit Record Declaration</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../compatibility_features_design/autonomous_transaction_impl.html">Autonomous Transaction</a>
@@ -578,7 +581,7 @@
     <a class="nav-link" href="../../compatibility_features_design/reset_package_api_impl.html">Reset Package API</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+    <a class="nav-link" href="../../compatibility_features_design/authid_definer_transaction_control_impl.html">Transaction Control in AUTHID DEFINER Procedures</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../compatibility_features_design/type_is_record_impl.html">TYPE IS RECORD Declaration</a>
@@ -674,10 +677,10 @@
     <a class="nav-link" href="../../compatibility_features_design/lengthc_function_impl.html">LENGTHC Function</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">TO_BINARY_FLOAT Function</a>
+    <a class="nav-link" href="../../compatibility_features_design/to_binary_float_function_impl.html">TO_BINARY_FLOAT Function</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">TO_BINARY_DOUBLE Function</a>
+    <a class="nav-link" href="../../compatibility_features_design/to_binary_double_function_impl.html">TO_BINARY_DOUBLE Function</a>
   </li>
 </ul>
   </li>
@@ -791,41 +794,183 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p><code>ivy_mooncake</code> adapts <code>pg_mooncake</code> to IvorySQL. It maintains Apache Iceberg columnstore mirrors alongside transactional row-store tables. Analytical queries use DuckDB through <code>ivy_duckdb</code>.</p>
+<p><code>ivy_mooncake</code> adapts <code>pg_mooncake</code> to IvorySQL and uses <code>pg_mooncake</code> as its database extension name. It uses PostgreSQL logical replication to maintain Apache Iceberg columnstore mirrors of transactional row-store tables. Applications write to the IvorySQL source tables. Moonlink applies committed changes asynchronously, and DuckDB queries the mirrors through a dedicated scan extension. This design covers IvorySQL 6.0 and <code>pg_mooncake</code> 0.3.0.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="data-path"><a class="anchor" href="#data-path"></a>1. Data path</h2>
+<h2 id="components-and-data-flow"><a class="anchor" href="#components-and-data-flow"></a>1. Components and data flow</h2>
 <div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Component</th>
+<th class="tableblock halign-left valign-top">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ivy_mooncake</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Registers the <code>USING mooncake</code> table access method and the Moonlink background worker. Its <code>mooncake.*</code> SQL interface creates and drops mirrors.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ivy_moonlink</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Runs in the Moonlink background worker. It reads source snapshots and logical replication streams and manages mirror changes, Iceberg snapshots, and recovery progress.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ivy_duckdb</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies queries against Mooncake mirrors and routes them to DuckDB for planning and execution.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ivy_duckdb_mooncake</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Provides the Mooncake scan extension for DuckDB. It requests the table schema and scan state from Moonlink over a Unix socket, then reads data files and deletion information.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The mirror table in IvorySQL stores column definitions, the relation name, and the access method for analytical SQL. Moonlink manages the mirror data, and the DuckDB scan extension reads it. Applications run <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code> on the source table. See the <a href="../ivy_duckdb/design.html" class="xref page">ivy_duckdb technical design</a> for query routing.</p>
+</div>
+<div class="openblock">
+<div class="content">
 <div class="literalblock">
 <div class="content">
-<pre>Application writes -&gt; IvorySQL row-store table -&gt; logical WAL replication
-                   -&gt; ivy_moonlink -&gt; Iceberg columnstore mirror
-Analytics queries -&gt; pg_mooncake / ivy_duckdb -&gt; Iceberg columnstore mirror</pre>
+<pre>Application writes -&gt; IvorySQL row-store table
+  -&gt; Initial snapshot and logical replication -&gt; Moonlink
+     |-- Publishes Iceberg snapshots and data files
+     +-- Writes applied changes to temporary Parquet for scans
+
+Analytics SQL -&gt; ivy_duckdb / DuckDB -&gt; Mooncake scan extension
+  |-- Requests scan state from Moonlink over a Unix socket
+  +-- Reads persisted and temporary files and applies deletes</pre>
 </div>
 </div>
-<div class="paragraph">
-<p>Use <code>mooncake.create_table</code> to create a mirror for a source table. Ingestion copies existing data and then applies committed source changes through logical replication. Applications continue to insert, update, and delete rows in the source table while analytical SQL reads the mirror. DuckDB reads the mirror through <a href="https://github.com/IvorySQL/ivy_duckdb_mooncake">ivy_duckdb_mooncake</a>. See the <a href="../ivy_duckdb/design.html" class="xref page">ivy_duckdb technical design</a> for how queries reach DuckDB.</p>
 </div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="data-visibility"><a class="anchor" href="#data-visibility"></a>2. Data visibility</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>A source commit, change ingestion, visibility to a mirror query, and persistence to Iceberg are distinct stages. Account for replication lag when querying a change that has just committed. When creating a mirror for the first time, check the initial data and then verify that later changes appear. External query engines can read data published as Iceberg snapshots when they use compatible catalog and storage settings.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="storage-and-recovery"><a class="anchor" href="#storage-and-recovery"></a>3. Storage and recovery</h2>
+<h2 id="mirror-creation-and-incremental-ingestion"><a class="anchor" href="#mirror-creation-and-incremental-ingestion"></a>2. Mirror creation and incremental ingestion</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Row-store tables, WAL retained for logical replication, and mirrors all consume storage. Monitor source WAL retention, replication progress, and space available to the mirror. If ingestion stops, restore the <code>ivy_moonlink</code> worker and storage access, then verify that replication and mirror updates resume. See the <a href="../../release_notes.html" class="xref page">IvorySQL 6.0 release notes</a> for session reconnection after worker restarts and Iceberg-based recovery support.</p>
+<p><code>CALL mooncake.create_table('mirror_table', 'source_table')</code> reads the source column definitions, creates a <code>USING mooncake</code> table in the target database, and sends a <code>CreateTable</code> request to Moonlink. It creates the table using a separate autocommit connection. If the calling transaction rolls back, a successfully created mirror must be dropped explicitly. If registration fails, the extension checks the relation OID and attempts cleanup once it confirms that the relation is the one created by this call.</p>
 </div>
 <div class="paragraph">
-<p>For setup and verification, see the <a href="user_guide.html" class="xref page">ivy_mooncake user guide</a>. Implementation details are available in the <a href="https://github.com/IvorySQL/ivy_mooncake">ivy_mooncake</a> and <a href="https://github.com/IvorySQL/ivy_moonlink">ivy_moonlink</a> repositories.</p>
+<p>Moonlink manages the publication and logical replication slot on the source. The publication is named <code>moonlink_pub</code>, and the slot is usually named <code>moonlink_slot_&lt;database&gt;</code>. Moonlink sets <code>REPLICA IDENTITY FULL</code> on the source table and its relevant partitions to capture the old row for updates and deletes. Account for the additional WAL these operations can generate.</p>
+</div>
+<div class="paragraph">
+<p>The initial copy uses a consistent source snapshot. Its WAL position (LSN) marks where incremental replay picks up, avoiding duplicate application of changes. <code>mooncake.create_table</code> returns successfully after the initial data persists as an Iceberg snapshot. Moonlink then applies committed inserts, updates, and deletes. An update writes a new row version and marks the old one as deleted. Scans apply deletes using row positions and deletion vectors.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="how-duckdb-reads-mirrors"><a class="anchor" href="#how-duckdb-reads-mirrors"></a>3. How DuckDB reads mirrors</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Mooncake scan extension uses <code>GetTableSchema</code> to retrieve the Arrow schema and <code>ScanTableBegin</code> to obtain the files and deletion information for the scan. A single scan can read both kinds of data.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Persisted data.</strong> The scan extension reads the Parquet files referenced by the Iceberg snapshot and applies deletion vectors.</p>
+</li>
+<li>
+<p><strong>Applied changes pending publication to Iceberg.</strong> Moonlink materializes these changes in temporary Parquet files as needed and provides positional deletes for the scan.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Each scan uses its own connection to Moonlink. Moonlink retains the read state and file references while the scan is active. It releases them on <code>ScanTableEnd</code> or when the connection closes. The scan therefore continues to use its initial file set as background snapshots, compaction, and cleanup progress.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="data-visibility-and-external-reads"><a class="anchor" href="#data-visibility-and-external-reads"></a>4. Data visibility and external reads</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Source commits, application of changes by Moonlink, visibility to mirror queries, and persistence to Iceberg snapshots each have their own progress. Diagnose read visibility and Iceberg persistence separately.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Read scenario</th>
+<th class="tableblock halign-left valign-top">Visibility rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Writing session reads the mirror after commit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The scan carries the LSN of the session&#8217;s last commit. Moonlink waits for the target mirror to reach that lower bound before providing scan state.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Separate reporting session reads the mirror</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Changes become visible after Moonlink applies them. Lag depends on transaction size, replication backlog, and current load.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">External engine reads through Iceberg</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The published Iceberg snapshot determines what is visible. The engine must have access to the filesystem catalog and data files and support the Iceberg metadata and deletion vectors the mirror uses.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>mooncake.list_tables()</code> reports <code>commit_lsn</code>, <code>flush_lsn</code>, and <code>iceberg_warehouse_location</code> for each mirror in the current database. Use <code>commit_lsn</code> to track applied changes and <code>flush_lsn</code> to track persistence. To wait for the target mirror to persist the current session&#8217;s committed changes to Iceberg, run <code>CALL mooncake.create_snapshot('mirror_table')</code> after committing.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="storage-wal-retention-and-restart-recovery"><a class="anchor" href="#storage-wal-retention-and-restart-recovery"></a>5. Storage, WAL retention, and restart recovery</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>mooncake.data_directory</code> sets the mirror storage directory and defaults to <code>$PGDATA/pg_mooncake</code>. It contains the SQLite mirror registry, Iceberg data and metadata, indexes, staging files for the initial copy, and temporary scan files. Budget storage for the source tables, source WAL, persistent mirror data, and temporary space during initial copies and compaction.</p>
+</div>
+<div class="paragraph">
+<p>Moonlink 0.3 recovers mirrors from Iceberg snapshots and source WAL. For healthy mirrors that share a replication stream, the slowest Iceberg persistence position determines how far the slot advances its confirmed position. The source thus retains WAL for changes that still need replay. On restart, Moonlink reads the mirror registry from SQLite, loads the latest Iceberg snapshot for each mirror, and resumes ingestion from the logical replication slot.</p>
+</div>
+<div class="paragraph">
+<p>To use <code>pg_basebackup</code>, configure <code>mooncake.data_directory</code> outside <code>PGDATA</code> and restart before creating mirrors. Give each instance its own directory. The base backup covers the source database. Manage the external mirror directory separately. If you restore with an empty mirror directory, drop the restored mirror table definitions and recreate the mirrors from the restored source tables. On a standby, Moonlink starts after promotion, when recovery ends. A promoted instance can reuse existing mirrors if their files and recovery state are available in its mirror directory.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="oracle-compatibility-mode-and-mirror-limits"><a class="anchor" href="#oracle-compatibility-mode-and-mirror-limits"></a>6. Oracle compatibility mode and mirror limits</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Moonlink converts Oracle types during ingestion. It recognizes source types such as <code>NUMBER</code>, <code>VARCHAR2</code>, Oracle date and time types, and <code>RAW</code>, maps them to Arrow types, and attaches metadata where the original type semantics need to be preserved before writing to Iceberg. <code>NUMBER(p,s)</code> maps to a fixed-point decimal when the precision and scale are supported. <code>NUMBER</code> without a precision maps to <code>Decimal128(38,10)</code>. Compare mirror and source results using representative monetary values, timestamps, and character data. Initial copying and incremental updates have been verified in Oracle mode for ordinary unquoted table names. Quoted mixed-case identifiers have compatibility limits.</p>
+</div>
+<div class="paragraph">
+<p>A source <code>TRUNCATE</code>, certain schema changes, or values that cannot be stored can put a mirror into an error state. Queries against that mirror then fail. Resolve the source schema or data issue, then drop and recreate the mirror. Mirror reads are intended for trusted analytical roles. The DuckDB execution role and server filesystem permissions govern access. This version skips per-table privilege checks when reading mirrors, so control mirror access through roles.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="operational-diagnostics"><a class="anchor" href="#operational-diagnostics"></a>7. Operational diagnostics</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Run these queries in the database that contains the target mirror.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SELECT mooncake.bgworker_status();
+SELECT * FROM mooncake.list_tables();
+
+SELECT slot_name, active, restart_lsn, confirmed_flush_lsn
+FROM pg_replication_slots
+WHERE slot_type = 'logical'
+  AND database = current_database();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Check <code>socket_listening</code> to confirm that the worker accepts connections. Compare <code>commit_lsn</code> and <code>flush_lsn</code> for the target mirror to see how far changes have been applied and persisted. On the corresponding replication slot, <code>restart_lsn</code> is the earliest WAL position still needed, and <code>confirmed_flush_lsn</code> is the position that the replication consumer has acknowledged. To confirm visibility to a reporting session, query a known committed change from a separate analytics connection.</p>
+</div>
+<div class="paragraph">
+<p>See the <a href="user_guide.html" class="xref page">ivy_mooncake user guide</a> for installation and examples for PG and Oracle modes.</p>
 </div>
 </div>
 </div>

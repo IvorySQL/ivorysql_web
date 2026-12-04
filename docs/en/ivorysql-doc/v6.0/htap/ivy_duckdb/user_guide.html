@@ -160,7 +160,7 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_user_defined_exception.html">User-defined Exception</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR Loop Implicit Record Declaration</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_for_loop_implicit_record.html">FOR Loop Implicit Record Declaration</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_autonomous_transaction.html">Autonomous Transaction</a>
@@ -178,7 +178,7 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_reset_package_api.html">Reset Package API</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_authid_definer_transaction_control.html">Transaction Control in AUTHID DEFINER Procedures</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_type_is_record.html">TYPE IS RECORD Declaration</a>
@@ -247,10 +247,10 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_lengthc_function.html">LENGTHC Function</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">TO_BINARY_FLOAT Function</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_to_binary_float_function.html">TO_BINARY_FLOAT Function</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">TO_BINARY_DOUBLE Function</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_to_binary_double_function.html">TO_BINARY_DOUBLE Function</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_create_type_as_object.html">TYPE AS OBJECT</a>
@@ -433,6 +433,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../ecosystem_components/pgtt.html">pgtt</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -560,7 +563,7 @@
     <a class="nav-link" href="../../compatibility_features_design/user_defined_exception.html">User-defined Exception</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR Loop Implicit Record Declaration</a>
+    <a class="nav-link" href="../../compatibility_features_design/for_loop_implicit_record_impl.html">FOR Loop Implicit Record Declaration</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../compatibility_features_design/autonomous_transaction_impl.html">Autonomous Transaction</a>
@@ -578,7 +581,7 @@
     <a class="nav-link" href="../../compatibility_features_design/reset_package_api_impl.html">Reset Package API</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+    <a class="nav-link" href="../../compatibility_features_design/authid_definer_transaction_control_impl.html">Transaction Control in AUTHID DEFINER Procedures</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../compatibility_features_design/type_is_record_impl.html">TYPE IS RECORD Declaration</a>
@@ -674,10 +677,10 @@
     <a class="nav-link" href="../../compatibility_features_design/lengthc_function_impl.html">LENGTHC Function</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">TO_BINARY_FLOAT Function</a>
+    <a class="nav-link" href="../../compatibility_features_design/to_binary_float_function_impl.html">TO_BINARY_FLOAT Function</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">TO_BINARY_DOUBLE Function</a>
+    <a class="nav-link" href="../../compatibility_features_design/to_binary_double_function_impl.html">TO_BINARY_DOUBLE Function</a>
   </li>
 </ul>
   </li>
@@ -799,11 +802,72 @@
 <h2 id="set-up-the-extension"><a class="anchor" href="#set-up-the-extension"></a>1. Set up the extension</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Choose an <a href="https://github.com/IvorySQL/ivy_duckdb">ivy_duckdb build</a> that matches your IvorySQL version. After installing the extension files, add <code>pg_duckdb</code> to <code>shared_preload_libraries</code> in <code>postgresql.conf</code>, keep the existing entries, and restart the instance.</p>
+<p>These steps target IvorySQL 6.0 (PostgreSQL 19.0). After building and installing from source or starting the Docker container, create <code>pg_duckdb</code> in the test database. The examples query IvorySQL row-store tables directly.</p>
+</div>
+<div class="sect2">
+<h3 id="build-and-install-from-source"><a class="anchor" href="#build-and-install-from-source"></a>1.1. Build and install from source</h3>
+<div class="paragraph">
+<p>Set up an IvorySQL 6.0 development environment with a C++17 compiler, GNU Make, CMake, and Ninja. The default build also requires development libraries for OpenSSL, libcurl 7.85.0 or later, and LZ4. Put the target IvorySQL installation&#8217;s <code>bin</code> directory first on <code>PATH</code> and check that <code>pg_config --version</code> identifies the instance you use.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE EXTENSION IF NOT EXISTS pg_duckdb;</code></pre>
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">IVORYSQL_PG_CONFIG="$(command -v pg_config)"
+"$IVORYSQL_PG_CONFIG" --version
+git clone https://github.com/IvorySQL/ivy_duckdb.git
+cd ivy_duckdb
+git submodule update --init --recursive
+make -j"$(getconf _NPROCESSORS_ONLN)" PG_CONFIG="$IVORYSQL_PG_CONFIG"
+make install PG_CONFIG="$IVORYSQL_PG_CONFIG"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Add <code>pg_duckdb</code> to the existing <code>shared_preload_libraries</code> list in the target instance&#8217;s <code>postgresql.conf</code>, then restart the instance. Use the following setting when this is the only preloaded library.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">shared_preload_libraries = 'pg_duckdb'</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="run-the-docker-image"><a class="anchor" href="#run-the-docker-image"></a>1.2. Run the Docker image</h3>
+<div class="paragraph">
+<p>The <code>ivy_mooncake:0.3</code> image is based on IvorySQL 6.0, comes with <code>ivy_duckdb</code> and <code>ivy_mooncake</code> preinstalled, and preloads <code>pg_duckdb</code>. For this guide, only create <code>pg_duckdb</code> in the test database and run the examples on ordinary row-store tables.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">read -rsp 'IvorySQL test password: ' IVORYSQL_PASSWORD
+printf '\n'
+export IVORYSQL_PASSWORD
+docker run -d --name ivy_duckdb_03 \
+  -e IVORYSQL_PASSWORD \
+  registry.highgo.com/mooncake/ivy_mooncake:0.3
+unset IVORYSQL_PASSWORD
+
+docker exec -it ivy_duckdb_03 bash</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If the container is already running, enter it with <code>docker exec -it ivy_duckdb_03 bash</code>. For the Docker setup, run the remaining <code>psql</code> commands inside the container.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="create-the-extension-in-the-test-database"><a class="anchor" href="#create-the-extension-in-the-test-database"></a>1.3. Create the extension in the test database</h3>
+<div class="paragraph">
+<p>The examples use Oracle mode. The image uses port <code>1521</code> for Oracle mode. For a source installation, use your Oracle-mode instance&#8217;s port, user, and database.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">psql -X -p 1521 -U ivorysql -d postgres -v ON_ERROR_STOP=1</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE EXTENSION IF NOT EXISTS pg_duckdb;
+
+SELECT extname, extversion
+FROM pg_extension
+WHERE extname = 'pg_duckdb';</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -811,35 +875,145 @@
 </div>
 </div>
 </div>
+</div>
 <div class="sect1">
 <h2 id="verify-duckdb-execution-on-a-row-store-query"><a class="anchor" href="#verify-duckdb-execution-on-a-row-store-query"></a>2. Verify DuckDB execution on a row-store query</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>See the <a href="../../realtime_query.html#oracle-mode" class="xref page">tested Oracle-mode example</a>. It runs <code>EXPLAIN (COSTS OFF)</code> for the same grouped query on <code>htap_ora_source</code> in one session. With <code>duckdb.force_execution</code> off, the plan shows <code>HashAggregate</code> and <code>Seq Scan</code>. With it on, the plan shows <code>Custom Scan (DuckDBScan)</code>.</p>
+<p>In the same Oracle-mode session, create the test table and run <code>EXPLAIN</code> twice for the same aggregation. Use a test database where <code>htap_ora_source</code> has yet to be created.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SHOW ivorysql.compatible_mode;
+SELECT CAST(42 AS NUMBER(10,0)) FROM dual;
+
+CREATE TABLE htap_ora_source (
+    id NUMBER(10,0) PRIMARY KEY,
+    amount NUMBER(10,2),
+    channel VARCHAR2(12)
+);
+
+INSERT INTO htap_ora_source VALUES (1, 10.50, 'online');
+INSERT INTO htap_ora_source VALUES (2, 20.00, 'store');
+
+SET duckdb.force_execution = off;
+EXPLAIN (COSTS OFF)
+SELECT channel, SUM(amount) FROM htap_ora_source GROUP BY channel;
+
+SET duckdb.force_execution = on;
+EXPLAIN (COSTS OFF)
+SELECT channel, SUM(amount) FROM htap_ora_source GROUP BY channel;
+
+SELECT channel, SUM(amount)
+FROM htap_ora_source
+GROUP BY channel
+ORDER BY channel;
+
+SET duckdb.force_execution = off;</code></pre>
+</div>
 </div>
 <div class="paragraph">
-<p>For timing, see the <a href="../../realtime_query.html#oracle-query-timing" class="xref page">two-million-row comparison</a>. Before using the extension in production, compare results and performance on representative queries, especially those using Oracle-compatible types, implicit conversions, or specialized functions.</p>
+<p>With forced execution off, IvorySQL plans this row-store query. The original test showed <code>HashAggregate</code> and <code>Seq Scan</code>. With it on, eligible queries run through DuckDB and the plan shows <code>Custom Scan (DuckDBScan)</code>. This query returns <code>online = 10.50</code> and <code>store = 20.00</code>.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="manage-analytics-sessions"><a class="anchor" href="#manage-analytics-sessions"></a>3. Manage analytics sessions</h2>
+<h2 id="compare-query-times-on-two-million-rows"><a class="anchor" href="#compare-query-times-on-two-million-rows"></a>3. Compare Query Times on Two Million Rows</h2>
 <div class="sectionbody">
-<div class="ulist">
-<ul>
-<li>
-<p>Start by enabling <code>duckdb.force_execution</code> in a dedicated analytics session, then reset the setting when finished.</p>
-</li>
-<li>
-<p>For concurrent analytics sessions, review <a href="https://github.com/IvorySQL/ivy_duckdb/blob/main/docs/settings.md#resource-management">DuckDB memory and thread settings per connection</a>.</p>
-</li>
-<li>
-<p>If a query fails, record the SQL, data types, and plan. For a standard row-store query, turn off <code>duckdb.force_execution</code> and run the same SQL through IvorySQL for comparison.</p>
-</li>
-</ul>
+<div class="paragraph">
+<p>Stay in Oracle mode. Count distinct customers by region on the same source table.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">CREATE TABLE htap_bench_orders (
+    region_id INT,
+    customer_id INT,
+    amount NUMBER(10,2)
+);
+
+INSERT INTO htap_bench_orders
+SELECT MOD(n, 32), MOD(n, 180013), MOD(n, 10000) / 100.0
+FROM pg_catalog.generate_series(1, 2000000) AS g(n);
+
+ANALYZE htap_bench_orders;</code></pre>
+</div>
 </div>
 <div class="paragraph">
-<p>See the <a href="design.html" class="xref page">ivy_duckdb technical design</a> for the execution path and compatibility boundaries.</p>
+<p>In <code>psql</code>, enable <code>\timing</code> and record the <code>Time</code> after each <code>SELECT</code>. Alternate between the two settings for several runs and take the median for each setting.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">\timing on
+
+SET duckdb.force_execution = off;
+
+SELECT region_id, COUNT(DISTINCT customer_id) AS unique_customers
+FROM htap_bench_orders
+GROUP BY region_id
+ORDER BY region_id;
+
+SET duckdb.force_execution = on;
+
+SELECT region_id, COUNT(DISTINCT customer_id) AS unique_customers
+FROM htap_bench_orders
+GROUP BY region_id
+ORDER BY region_id;
+
+EXPLAIN (COSTS OFF)
+SELECT region_id, COUNT(DISTINCT customer_id) AS unique_customers
+FROM htap_bench_orders
+GROUP BY region_id
+ORDER BY region_id;
+
+SET duckdb.force_execution = off;
+\timing off</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The timings below come from the original <code>linux/amd64</code> image test, which queried the row-store source. Each setting was tested three times and returned the same results for all 32 regions. For a standalone <code>pg_duckdb</code> setup, record your own times.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 50%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><code>duckdb.force_execution</code></th>
+<th class="tableblock halign-left valign-top">Three query times</th>
+<th class="tableblock halign-left valign-top">Median</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>off</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.23 s, 1.83 s, 1.71 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.83 s</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>on</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.52 s, 0.30 s, 0.45 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.45 s</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>This query ran about <strong>4.1 times as fast</strong> with DuckDB forced execution on. Use <code>Custom Scan (DuckDBScan)</code> in <code>EXPLAIN</code> to check the execution path and the measured <code>SELECT</code> times to compare performance.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="run-a-duckdb-query-with-forced-execution-off"><a class="anchor" href="#run-a-duckdb-query-with-forced-execution-off"></a>4. Run a DuckDB query with forced execution off</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>With <code>duckdb.force_execution</code> off, ordinary IvorySQL table queries follow the default planning path. Use <code>duckdb.query()</code> to send an explicit DuckDB SQL query to the enabled <code>pg_duckdb</code> extension. This example uses DuckDB&#8217;s <code>range</code> and returns a sum of <code>6</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sql hljs" data-lang="sql">SET duckdb.force_execution = off;
+SELECT * FROM duckdb.query('SELECT sum(i) AS total FROM range(1, 4) AS t(i)');</code></pre>
+</div>
 </div>
 </div>
 </div>

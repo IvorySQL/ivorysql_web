@@ -160,7 +160,7 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_user_defined_exception.html">User-defined Exception</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR Loop Implicit Record Declaration</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_for_loop_implicit_record.html">FOR Loop Implicit Record Declaration</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_autonomous_transaction.html">Autonomous Transaction</a>
@@ -178,7 +178,7 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_reset_package_api.html">Reset Package API</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_authid_definer_transaction_control.html">Transaction Control in AUTHID DEFINER Procedures</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_type_is_record.html">TYPE IS RECORD Declaration</a>
@@ -247,10 +247,10 @@
     <a class="nav-link" href="../../oracle_compatibility/compat_lengthc_function.html">LENGTHC Function</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">TO_BINARY_FLOAT Function</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_to_binary_float_function.html">TO_BINARY_FLOAT Function</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">TO_BINARY_DOUBLE Function</a>
+    <a class="nav-link" href="../../oracle_compatibility/compat_to_binary_double_function.html">TO_BINARY_DOUBLE Function</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../oracle_compatibility/compat_create_type_as_object.html">TYPE AS OBJECT</a>
@@ -433,6 +433,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../ecosystem_components/postgresql_anonymizer.html">postgresql_anonymizer</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../ecosystem_components/pgtt.html">pgtt</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -560,7 +563,7 @@
     <a class="nav-link" href="../../compatibility_features_design/user_defined_exception.html">User-defined Exception</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR Loop Implicit Record Declaration</a>
+    <a class="nav-link" href="../../compatibility_features_design/for_loop_implicit_record_impl.html">FOR Loop Implicit Record Declaration</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../compatibility_features_design/autonomous_transaction_impl.html">Autonomous Transaction</a>
@@ -578,7 +581,7 @@
     <a class="nav-link" href="../../compatibility_features_design/reset_package_api_impl.html">Reset Package API</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+    <a class="nav-link" href="../../compatibility_features_design/authid_definer_transaction_control_impl.html">Transaction Control in AUTHID DEFINER Procedures</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../compatibility_features_design/type_is_record_impl.html">TYPE IS RECORD Declaration</a>
@@ -674,10 +677,10 @@
     <a class="nav-link" href="../../compatibility_features_design/lengthc_function_impl.html">LENGTHC Function</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">TO_BINARY_FLOAT Function</a>
+    <a class="nav-link" href="../../compatibility_features_design/to_binary_float_function_impl.html">TO_BINARY_FLOAT Function</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">TO_BINARY_DOUBLE Function</a>
+    <a class="nav-link" href="../../compatibility_features_design/to_binary_double_function_impl.html">TO_BINARY_DOUBLE Function</a>
   </li>
 </ul>
   </li>
@@ -791,42 +794,153 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p><code>ivy_duckdb</code> adapts <code>pg_duckdb</code> to IvorySQL. It embeds DuckDB&#8217;s vectorized execution engine in IvorySQL and can analyze existing row-store tables directly.</p>
+<p><code>ivy_duckdb</code> adapts <code>pg_duckdb</code> to IvorySQL. The build for IvorySQL 6.0 is based on <code>pg_duckdb</code> 1.2.2 and DuckDB 2.0.1. Its extension name in the database is <code>pg_duckdb</code>. Applications submit SQL through their existing IvorySQL connections. IvorySQL parses statements, resolves tables and column types, and establishes the transaction context. DuckDB runs eligible analytical operations. The extension can analyze IvorySQL row-store tables directly, query external files, and write query results to ordinary IvorySQL tables.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="query-execution-path"><a class="anchor" href="#query-execution-path"></a>1. Query execution path</h2>
+<h2 id="query-routing-and-execution-plans"><a class="anchor" href="#query-routing-and-execution-plans"></a>1. Query routing and execution plans</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>After IvorySQL parses and rewrites the SQL, the <code>ivy_duckdb</code> planner hook checks the tables and functions in the query tree to decide whether to attempt a DuckDB plan.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Query type</th>
+<th class="tableblock halign-left valign-top">Routing rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Queries on ordinary tables</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IvorySQL plans these queries by default. With <code>duckdb.force_execution = on</code>, the extension attempts to build a DuckDB plan for eligible queries. If it cannot build the plan, it can fall back to the IvorySQL planner.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Queries that require DuckDB</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Queries that call <code>read_parquet()</code> or read a Mooncake mirror through the DuckDB scan extension use the DuckDB path even when <code>duckdb.force_execution</code> is <code>off</code>. If the extension cannot build an executable plan, the query returns an error.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The extension turns the IvorySQL query tree into SQL that DuckDB can parse. DuckDB determines the output column names and types when it prepares the statement. The extension maps the output types back to IvorySQL and builds a <code>Custom Scan (DuckDBScan)</code> node. At execution time, the node passes DuckDB results back to IvorySQL, which returns them over the existing connection. See the <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/src/pgduckdb_hooks.cpp#L264">planner hook</a> and <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/src/pgduckdb_planner.cpp#L435">plan node construction</a>.</p>
+</div>
+<div class="openblock">
+<div class="content">
 <div class="literalblock">
 <div class="content">
-<pre>SQL client -&gt; IvorySQL -&gt; pg_duckdb / DuckDB -&gt; Scan IvorySQL row-store tables</pre>
+<pre>SQL client
+  -&gt; IvorySQL parses and rewrites SQL
+  -&gt; ivy_duckdb planner hook
+     |-- Native or fallback plan -&gt; IvorySQL executor -&gt; Results
+     |-- DuckDB route -&gt; Custom Scan (DuckDBScan)
+     |     -&gt; DuckDB vectorized execution
+     |          |-- PostgresScan: snapshot-visible IvorySQL rows
+     |          |-- File scans: Parquet, CSV, JSON
+     |          +-- Scan extension: Mooncake mirrors
+     |     -&gt; Results
+     +-- DuckDB required and planning fails -&gt; Error</pre>
 </div>
 </div>
-<div class="paragraph">
-<p>The client submits SQL over its existing database connection. For a query that accesses only IvorySQL tables, <code>duckdb.force_execution</code> controls whether the extension attempts DuckDB execution. The extension can also handle queries that use DuckDB-specific features. DuckDB runs supported scans, filters, and aggregations and returns the result through the IvorySQL connection. Applications can keep using their existing tables, indexes, and write interfaces.</p>
 </div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="sql-and-data-type-boundaries"><a class="anchor" href="#sql-and-data-type-boundaries"></a>2. SQL and data type boundaries</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>The extension passes queries, column types, and results between IvorySQL and DuckDB. <code>ivy_duckdb</code> includes adaptations for IvorySQL&#8217;s Oracle-compatible types. Execution depends on the operators, functions, and data types in the query and the installed extension version.</p>
-</div>
-<div class="paragraph">
-<p>To validate a workload, compare <code>EXPLAIN</code>, results, and execution time for the same SQL on the IvorySQL and DuckDB paths. Include date and time types, numeric precision, and implicit conversions in the comparison.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="resource-use-and-data-access"><a class="anchor" href="#resource-use-and-data-access"></a>3. Resource use and data access</h2>
+<h2 id="row-store-scans-and-data-visibility"><a class="anchor" href="#row-store-scans-and-data-visibility"></a>2. Row-store scans and data visibility</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>DuckDB queries run inside the instance and share CPU, memory, and I/O with transactional workloads. DuckDB memory and thread settings apply to each connection that uses the engine, so account for the number of concurrent analytics sessions. Direct analysis reads the source tables. For a continuously maintained columnstore copy, see the <a href="../ivy_mooncake/design.html" class="xref page">ivy_mooncake technical design</a>.</p>
+<p>DuckDB uses <code>PostgresScan</code> to read source tables. The extension builds a scan query from the columns it needs and the filters it can push down, then hands that query to the native IvorySQL planner. Applying the filters during the row-store scan can reduce the amount of data passed between engines. The scan uses the active transaction snapshot for the statement and reads rows that IvorySQL considers visible to that snapshot. See <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/src/scan/postgres_scan.cpp#L359">scan query construction</a> and the <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/src/scan/postgres_table_reader.cpp#L75">native scan and active snapshot</a>.</p>
 </div>
 <div class="paragraph">
-<p>See the <a href="https://github.com/IvorySQL/ivy_duckdb">ivy_duckdb project</a> and <a href="https://github.com/IvorySQL/ivy_duckdb/blob/main/docs/settings.md">DuckDB settings reference</a> for configuration and version details.</p>
+<p>The extension converts batches of rows into DuckDB column vectors for operators such as aggregation, sorting, and joins. The row-store scan, type conversion, and vectorized execution all contribute to query time. To assess performance, compare broad scans and grouped reports as well as selective queries where the native planner can locate a few rows efficiently with an index.</p>
+</div>
+<div class="paragraph">
+<p>For a continuously maintained Iceberg mirror, <code>ivy_mooncake</code> creates the mirror, <code>ivy_moonlink</code> replicates source changes, and <code>ivy_duckdb</code> reads the mirror through the scan extension. The transaction snapshot determines which source rows are visible. Mirror queries reflect the changes the mirror has applied. See the <a href="../ivy_mooncake/design.html" class="xref page">ivy_mooncake technical design</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="external-file-queries-and-writeback"><a class="anchor" href="#external-file-queries-and-writeback"></a>3. External file queries and writeback</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Use <code>read_parquet()</code>, <code>read_csv()</code>, and <code>read_json()</code> to filter or aggregate data from external files, or join it with IvorySQL tables. The database server resolves file paths. The DuckDB execution role, server filesystem permissions, and extension settings such as <code>duckdb.enable_external_access</code> and <code>duckdb.allowed_directories</code> govern external access. See the <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/docs/functions.md#data-lake-functions">file reader functions</a> and <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/docs/settings.md#duckdbpostgres_role">permissions and external access settings</a>.</p>
+</div>
+<div class="paragraph">
+<p>For an eligible <code>INSERT INTO &#8230;&#8203; SELECT</code>, DuckDB executes the <code>SELECT</code> and IvorySQL keeps the native <code>ModifyTable</code> node. IvorySQL writes the rows produced by DuckDB and handles constraint checks, index maintenance, and the transaction commit. When selecting a dynamic column with <code>r['column_name']</code>, explicitly cast it in the <code>SELECT</code> to the type required by the target column. See the <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/src/pgduckdb_planner.cpp#L624">write plan</a> and the <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/test/regression/sql/postgres_insert_select.sql">writeback regression tests</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="oracle-compatibility-mode-and-type-conversion"><a class="anchor" href="#oracle-compatibility-mode-and-type-conversion"></a>4. Oracle compatibility mode and type conversion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In Oracle compatibility mode, IvorySQL parses Oracle-compatible syntax. <code>ivy_duckdb</code> maps types using type identifiers and type modifiers such as numeric precision, scale, and binary column length. See the <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/src/pgduckdb_types.cpp#L1457">Oracle type mapping</a>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Execution and validation notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NUMBER(p,s)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maps to <code>DECIMAL(p,s)</code> when precision <code>p</code> is 1 through 38 and scale <code>s</code> is 0 through <code>p</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NUMBER</code> without a precision or outside that range</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maps to <code>DOUBLE</code>. Compare monetary aggregates, equality checks, and large integer calculations against native IvorySQL results to verify precision.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DATE</code> and timestamps with time zones</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Oracle <code>DATE</code> includes the time of day. Test timestamp literals with numeric time zone offsets and check how session time zones affect comparisons after conversion.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VARCHAR2</code> and <code>CHAR</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Map to DuckDB string types. Compare both execution paths for byte and character lengths, trailing spaces, sorting, and implicit casts.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RAW(n)</code> and <code>LONG RAW</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use binary values. The regression cases for creating a table from query results check type identity and the <code>RAW(n)</code> length.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Validate type compatibility with application SQL. Check the results when the same type is used in filters, joins, aggregates, and writeback. See the <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/test/regression/sql/ivorysql_oracle_types.sql">Oracle type regression tests</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="concurrent-resource-use-and-validation"><a class="anchor" href="#concurrent-resource-use-and-validation"></a>5. Concurrent resource use and validation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Each IvorySQL backend session that uses DuckDB initializes its own DuckDB instance. <code>duckdb.memory_limit</code> and <code>duckdb.threads</code> set the memory budget and thread limit for that instance. <code>duckdb.max_workers_per_postgres_scan</code> and <code>duckdb.threads_for_postgres_scan</code> limit the PostgreSQL parallel workers and DuckDB threads used for a single source-table scan, respectively. Assess CPU, memory, temporary files, and row-store I/O against the number of analytics sessions. Measure transaction latency under a workload that combines transactions and analytics. See the <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/docs/settings.md#resource-management">resource settings</a>.</p>
+</div>
+<div class="paragraph">
+<p>Compare both execution paths for application SQL that can run on either.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Execution path.</strong> Set <code>duckdb.force_execution</code> to <code>off</code> and <code>on</code> and run <code>EXPLAIN</code> under each setting to check for <code>Custom Scan (DuckDBScan)</code>. Enable <code>duckdb.log_pg_explain</code> to see the underlying IvorySQL scan plan.</p>
+</li>
+<li>
+<p><strong>Result consistency.</strong> Compare row counts, aggregate values, numeric precision, timestamps, and null handling. Specify <code>ORDER BY</code> when the result order matters.</p>
+</li>
+<li>
+<p><strong>Query time.</strong> Use <code>\timing</code> in <code>psql</code> to time a <code>SELECT</code> that returns its results. Keep the data and other session settings fixed, alternate between the two paths for several runs, and record the median for each path. Also measure transaction latency and resource use while analytics run concurrently when assessing deployment performance.</p>
+</li>
+</ol>
 </div>
 </div>
 </div>

@@ -158,7 +158,7 @@
     <a class="nav-link" href="../oracle_compatibility/compat_user_defined_exception.html">User-defined Exception</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_for_loop_implicit_record.adoc">FOR Loop Implicit Record Declaration</a>
+    <a class="nav-link" href="../oracle_compatibility/compat_for_loop_implicit_record.html">FOR Loop Implicit Record Declaration</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../oracle_compatibility/compat_autonomous_transaction.html">Autonomous Transaction</a>
@@ -176,7 +176,7 @@
     <a class="nav-link" href="../oracle_compatibility/compat_reset_package_api.html">Reset Package API</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_authid_definer_transaction_control.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+    <a class="nav-link" href="../oracle_compatibility/compat_authid_definer_transaction_control.html">Transaction Control in AUTHID DEFINER Procedures</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../oracle_compatibility/compat_type_is_record.html">TYPE IS RECORD Declaration</a>
@@ -245,10 +245,10 @@
     <a class="nav-link" href="../oracle_compatibility/compat_lengthc_function.html">LENGTHC Function</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_float_function.adoc">TO_BINARY_FLOAT Function</a>
+    <a class="nav-link" href="../oracle_compatibility/compat_to_binary_float_function.html">TO_BINARY_FLOAT Function</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="#oracle_compatibility/compat_to_binary_double_function.adoc">TO_BINARY_DOUBLE Function</a>
+    <a class="nav-link" href="../oracle_compatibility/compat_to_binary_double_function.html">TO_BINARY_DOUBLE Function</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../oracle_compatibility/compat_create_type_as_object.html">TYPE AS OBJECT</a>
@@ -431,6 +431,9 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="postgresql_anonymizer.html">postgresql_anonymizer</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="pgtt.html">pgtt</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -558,7 +561,7 @@
     <a class="nav-link" href="../compatibility_features_design/user_defined_exception.html">User-defined Exception</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/for_loop_implicit_record_impl.adoc">FOR Loop Implicit Record Declaration</a>
+    <a class="nav-link" href="../compatibility_features_design/for_loop_implicit_record_impl.html">FOR Loop Implicit Record Declaration</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../compatibility_features_design/autonomous_transaction_impl.html">Autonomous Transaction</a>
@@ -576,7 +579,7 @@
     <a class="nav-link" href="../compatibility_features_design/reset_package_api_impl.html">Reset Package API</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/authid_definer_transaction_control_impl.adoc">Transaction Control in AUTHID DEFINER Procedures</a>
+    <a class="nav-link" href="../compatibility_features_design/authid_definer_transaction_control_impl.html">Transaction Control in AUTHID DEFINER Procedures</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../compatibility_features_design/type_is_record_impl.html">TYPE IS RECORD Declaration</a>
@@ -672,10 +675,10 @@
     <a class="nav-link" href="../compatibility_features_design/lengthc_function_impl.html">LENGTHC Function</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_float_function_impl.adoc">TO_BINARY_FLOAT Function</a>
+    <a class="nav-link" href="../compatibility_features_design/to_binary_float_function_impl.html">TO_BINARY_FLOAT Function</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="#compatibility_features_design/to_binary_double_function_impl.adoc">TO_BINARY_DOUBLE Function</a>
+    <a class="nav-link" href="../compatibility_features_design/to_binary_double_function_impl.html">TO_BINARY_DOUBLE Function</a>
   </li>
 </ul>
   </li>
@@ -826,7 +829,7 @@
 </td>
 <td class="content">
 <div class="paragraph">
-<p>The IvorySQL 5(above version) has been installed in the environment, and the installation path is /usr/local/ivorysql/ivorysql-5</p>
+<p>The IvorySQL 6(above version) has been installed in the environment, and the installation path is /usr/ivory-6</p>
 </div>
 </td>
 </tr>
@@ -840,7 +843,7 @@
 <p>Setting PG_CONFIG</p>
 <div class="literalblock">
 <div class="content">
-<pre>export PG_CONFIG=/usr/local/ivorysql/ivorysql-5/bin/pg_config</pre>
+<pre>export PG_CONFIG=/usr/ivory-6/bin/pg_config</pre>
 </div>
 </div>
 </li>
@@ -867,8 +870,8 @@ sudo --preserve-env=PG_CONFIG make install</pre>
 <p>Create pgvector extension</p>
 <div class="literalblock">
 <div class="content">
-<pre>[ivorysql@localhost ivorysql-5]$ psql
-psql (18.0)
+<pre>[ivorysql@localhost ivorysql-6]$ psql
+psql (19.0)
 Type "help" for help.
 
 ivorysql=# create extension vector;

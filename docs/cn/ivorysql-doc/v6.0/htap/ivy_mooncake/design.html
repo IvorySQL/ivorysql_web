@@ -6,7 +6,7 @@
     <title>ivy_mooncake 技术设计 :: IvorySQL文档中心</title>
     <link rel="canonical" href="https://docs.ivorysql.org/ivorysql-doc/v6.0/htap/ivy_mooncake/design.html">
     <link rel="prev" href="user_guide.html">
-    <link rel="next" href="../../containerization/k8s_deployment.html">
+    <link rel="next" href="../ivy_moonlink/design.html">
     <meta name="generator" content="Antora 3.1.7">
     <link rel="stylesheet" href="../../../../_/css/site.css">
     <script>var uiRootPath = '../../../../_'</script>
@@ -285,6 +285,15 @@
   </li>
   <li class="nav-item is-current-page" data-depth="3">
     <a class="nav-link" href="design.html">技术设计</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">ivy_moonlink</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ivy_moonlink/design.html">技术设计</a>
   </li>
 </ul>
   </li>
@@ -859,7 +868,7 @@
 </div>
 </div>
 <div class="sect1">
-<h2 id="镜像创建与增量摄取"><a class="anchor" href="#镜像创建与增量摄取"></a>2. 镜像创建与增量摄取</h2>
+<h2 id="镜像创建与增量同步"><a class="anchor" href="#镜像创建与增量同步"></a>2. 镜像创建与增量同步</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p><code>CALL mooncake.create_table('镜像表', '源表')</code> 读取源表的列定义，在目标数据库中创建 <code>USING mooncake</code> 镜像表，再向 Moonlink 发送 <code>CreateTable</code> 请求。创建镜像表使用独立的自动提交连接。调用方回滚事务后，已经创建成功的镜像表仍需显式删除。如果后台注册失败，扩展会核对关系 OID，在确认该关系仍是本次调用创建的对象后尝试清理。</p>
@@ -873,7 +882,15 @@
 </div>
 </div>
 <div class="sect1">
-<h2 id="duckdb-如何读取镜像"><a class="anchor" href="#duckdb-如何读取镜像"></a>3. DuckDB 如何读取镜像</h2>
+<h2 id="ivy_moonlink-的内部实现"><a class="anchor" href="#ivy_moonlink-的内部实现"></a>3. ivy_moonlink 的内部实现</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Moonlink 工作进程通过逻辑复制连接接收源表变更，并通过 <code>moonlink.sock</code> 为 <code>pg_mooncake</code> 和 DuckDB 扫描器提供镜像管理和读取接口。Rust 模块分工、事务可见性和 Iceberg 持久化流程见 <a href="../ivy_moonlink/design.html" class="xref page">ivy_moonlink 技术设计</a>。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="duckdb-如何读取镜像"><a class="anchor" href="#duckdb-如何读取镜像"></a>4. DuckDB 如何读取镜像</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>Mooncake 扫描器通过 <code>GetTableSchema</code> 获取 Arrow 表结构，再通过 <code>ScanTableBegin</code> 获取本次扫描的文件清单和删除信息。一次扫描可以同时读取两部分数据。</p>
@@ -894,7 +911,7 @@
 </div>
 </div>
 <div class="sect1">
-<h2 id="数据可见性与外部读取"><a class="anchor" href="#数据可见性与外部读取"></a>4. 数据可见性与外部读取</h2>
+<h2 id="数据可见性与外部读取"><a class="anchor" href="#数据可见性与外部读取"></a>5. 数据可见性与外部读取</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>源端提交、Moonlink 应用变更、镜像查询可见和写入 Iceberg 快照各有自己的进度。排查延迟时，应区分镜像查询可见性与 Iceberg 持久化进度。</p>
@@ -931,13 +948,13 @@
 </div>
 </div>
 <div class="sect1">
-<h2 id="文件存储wal-保留与重启恢复"><a class="anchor" href="#文件存储wal-保留与重启恢复"></a>5. 文件存储、WAL 保留与重启恢复</h2>
+<h2 id="文件存储wal-保留与重启恢复"><a class="anchor" href="#文件存储wal-保留与重启恢复"></a>6. 文件存储、WAL 保留与重启恢复</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p><code>mooncake.data_directory</code> 指定镜像存储目录，默认位于 <code>$PGDATA/pg_mooncake</code>。目录中包含 SQLite 镜像注册信息、Iceberg 数据与元数据、索引、初始复制暂存文件和扫描临时文件。存储预算应计入源表、源端 WAL、镜像长期存储，以及初始复制或文件合并期间的临时空间。</p>
 </div>
 <div class="paragraph">
-<p>Moonlink 0.3 利用 Iceberg 快照和源库 WAL 恢复镜像。对于共享同一复制流的健康镜像，复制槽的确认位置由其中最慢的 Iceberg 持久化进度决定。源端因此保留尚需重放的 WAL。Moonlink 重启后从 SQLite 读取镜像注册信息，加载各镜像最新的 Iceberg 快照，再从逻辑复制槽恢复摄取。</p>
+<p>Moonlink 0.3 利用 Iceberg 快照和源库 WAL 恢复镜像。对于共享同一复制流的健康镜像，复制槽的确认位置由其中最慢的 Iceberg 持久化进度决定。源端因此保留尚需重放的 WAL。Moonlink 重启后从 SQLite 读取镜像注册信息，加载各镜像最新的 Iceberg 快照，再从逻辑复制槽继续回放变更。</p>
 </div>
 <div class="paragraph">
 <p>如果计划使用 <code>pg_basebackup</code>，应在创建镜像前将 <code>mooncake.data_directory</code> 配置到 <code>PGDATA</code> 之外并重启，为每个实例使用独立目录。基础备份覆盖源库数据，外部镜像目录需要单独管理。恢复到空镜像目录后，删除恢复出来的镜像表定义，再从恢复后的源表重建镜像。Moonlink 在备库结束恢复并提升后才启动。提升后的实例能否继续使用旧镜像，取决于其镜像目录中的数据和恢复状态。</p>
@@ -945,10 +962,10 @@
 </div>
 </div>
 <div class="sect1">
-<h2 id="oracle-兼容模式与镜像边界"><a class="anchor" href="#oracle-兼容模式与镜像边界"></a>6. Oracle 兼容模式与镜像边界</h2>
+<h2 id="oracle-兼容模式与镜像边界"><a class="anchor" href="#oracle-兼容模式与镜像边界"></a>7. Oracle 兼容模式与镜像边界</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>镜像链路中的 Oracle 类型转换在 Moonlink 摄取时发生。Moonlink 识别源表中的 <code>NUMBER</code>、<code>VARCHAR2</code>、Oracle 日期时间和 <code>RAW</code> 等类型，转换为相应的 Arrow 类型，并为需要保留原始类型语义的列附加元数据，再写入 Iceberg。精度和小数位在支持范围内的 <code>NUMBER(p,s)</code> 映射为对应的定点数，未指定精度的 <code>NUMBER</code> 使用 <code>Decimal128(38,10)</code>。应使用实际金额精度、时间戳和字符数据，对照源表验证镜像结果。Oracle 模式下已验证普通未加引号表名的初始复制和增量更新，带引号的混合大小写标识符存在兼容限制。</p>
+<p>Moonlink 在同步数据时转换 Oracle 兼容类型。Moonlink 识别源表中的 <code>NUMBER</code>、<code>VARCHAR2</code>、Oracle 日期时间和 <code>RAW</code> 等类型，转换为相应的 Arrow 类型，并为需要保留原始类型语义的列附加元数据，再写入 Iceberg。精度和小数位在支持范围内的 <code>NUMBER(p,s)</code> 映射为对应的定点数，未指定精度的 <code>NUMBER</code> 使用 <code>Decimal128(38,10)</code>。应使用实际金额精度、时间戳和字符数据，对照源表验证镜像结果。Oracle 模式下已验证普通未加引号表名的初始复制和增量更新，带引号的混合大小写标识符存在兼容限制。</p>
 </div>
 <div class="paragraph">
 <p>源表 <code>TRUNCATE</code>、部分结构变更或无法存储的值可能使镜像进入错误状态。对该镜像的查询会返回错误。处理源表结构或数据问题后，应删除并重建镜像。镜像读取面向受信任的分析角色，访问受 DuckDB 执行角色和服务端文件权限控制。当前版本读取镜像时跳过单表授权检查，应通过角色控制镜像访问范围。</p>
@@ -956,7 +973,7 @@
 </div>
 </div>
 <div class="sect1">
-<h2 id="运行诊断"><a class="anchor" href="#运行诊断"></a>7. 运行诊断</h2>
+<h2 id="运行诊断"><a class="anchor" href="#运行诊断"></a>8. 运行诊断</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>在目标镜像所在的数据库中执行以下查询。</p>
@@ -982,7 +999,7 @@ WHERE slot_type = 'logical'
 </div>
 <nav class="pagination">
   <span class="prev"><a href="user_guide.html">使用场景与指南</a></span>
-  <span class="next"><a href="../../containerization/k8s_deployment.html">K8S部署</a></span>
+  <span class="next"><a href="../ivy_moonlink/design.html">技术设计</a></span>
 </nav>
 </article>
   </div>

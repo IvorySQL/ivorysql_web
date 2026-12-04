@@ -6,7 +6,7 @@
     <title>ivy_mooncake Technical Design :: IvorySQL Document Site</title>
     <link rel="canonical" href="https://docs.ivorysql.org/ivorysql-doc/v6.0/htap/ivy_mooncake/design.html">
     <link rel="prev" href="user_guide.html">
-    <link rel="next" href="../../containerization/k8s_deployment.html">
+    <link rel="next" href="../ivy_moonlink/design.html">
     <meta name="generator" content="Antora 3.1.7">
     <link rel="stylesheet" href="../../../../_/css/site.css">
     <script>var uiRootPath = '../../../../_'</script>
@@ -285,6 +285,15 @@
   </li>
   <li class="nav-item is-current-page" data-depth="3">
     <a class="nav-link" href="design.html">Technical Design</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">ivy_moonlink</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ivy_moonlink/design.html">Technical Design</a>
   </li>
 </ul>
   </li>
@@ -853,7 +862,7 @@ Analytics SQL -&gt; ivy_duckdb / DuckDB -&gt; Mooncake scan extension
 </div>
 </div>
 <div class="sect1">
-<h2 id="mirror-creation-and-incremental-ingestion"><a class="anchor" href="#mirror-creation-and-incremental-ingestion"></a>2. Mirror creation and incremental ingestion</h2>
+<h2 id="mirror-creation-and-incremental-replication"><a class="anchor" href="#mirror-creation-and-incremental-replication"></a>2. Mirror creation and incremental replication</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p><code>CALL mooncake.create_table('mirror_table', 'source_table')</code> reads the source column definitions, creates a <code>USING mooncake</code> table in the target database, and sends a <code>CreateTable</code> request to Moonlink. It creates the table using a separate autocommit connection. If the calling transaction rolls back, a successfully created mirror must be dropped explicitly. If registration fails, the extension checks the relation OID and attempts cleanup once it confirms that the relation is the one created by this call.</p>
@@ -867,7 +876,15 @@ Analytics SQL -&gt; ivy_duckdb / DuckDB -&gt; Mooncake scan extension
 </div>
 </div>
 <div class="sect1">
-<h2 id="how-duckdb-reads-mirrors"><a class="anchor" href="#how-duckdb-reads-mirrors"></a>3. How DuckDB reads mirrors</h2>
+<h2 id="ivy_moonlink-internals"><a class="anchor" href="#ivy_moonlink-internals"></a>3. ivy_moonlink internals</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Moonlink worker receives source changes through a logical replication connection and serves mirror management and read requests from <code>pg_mooncake</code> and the DuckDB scan extension over <code>moonlink.sock</code>. See the <a href="../ivy_moonlink/design.html" class="xref page">ivy_moonlink technical design</a> for the Rust modules, transaction visibility, and Iceberg persistence.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="how-duckdb-reads-mirrors"><a class="anchor" href="#how-duckdb-reads-mirrors"></a>4. How DuckDB reads mirrors</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>The Mooncake scan extension uses <code>GetTableSchema</code> to retrieve the Arrow schema and <code>ScanTableBegin</code> to obtain the files and deletion information for the scan. A single scan can read both kinds of data.</p>
@@ -888,7 +905,7 @@ Analytics SQL -&gt; ivy_duckdb / DuckDB -&gt; Mooncake scan extension
 </div>
 </div>
 <div class="sect1">
-<h2 id="data-visibility-and-external-reads"><a class="anchor" href="#data-visibility-and-external-reads"></a>4. Data visibility and external reads</h2>
+<h2 id="data-visibility-and-external-reads"><a class="anchor" href="#data-visibility-and-external-reads"></a>5. Data visibility and external reads</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>Source commits, application of changes by Moonlink, visibility to mirror queries, and persistence to Iceberg snapshots each have their own progress. Diagnose read visibility and Iceberg persistence separately.</p>
@@ -925,13 +942,13 @@ Analytics SQL -&gt; ivy_duckdb / DuckDB -&gt; Mooncake scan extension
 </div>
 </div>
 <div class="sect1">
-<h2 id="storage-wal-retention-and-restart-recovery"><a class="anchor" href="#storage-wal-retention-and-restart-recovery"></a>5. Storage, WAL retention, and restart recovery</h2>
+<h2 id="storage-wal-retention-and-restart-recovery"><a class="anchor" href="#storage-wal-retention-and-restart-recovery"></a>6. Storage, WAL retention, and restart recovery</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p><code>mooncake.data_directory</code> sets the mirror storage directory and defaults to <code>$PGDATA/pg_mooncake</code>. It contains the SQLite mirror registry, Iceberg data and metadata, indexes, staging files for the initial copy, and temporary scan files. Budget storage for the source tables, source WAL, persistent mirror data, and temporary space during initial copies and compaction.</p>
 </div>
 <div class="paragraph">
-<p>Moonlink 0.3 recovers mirrors from Iceberg snapshots and source WAL. For healthy mirrors that share a replication stream, the slowest Iceberg persistence position determines how far the slot advances its confirmed position. The source thus retains WAL for changes that still need replay. On restart, Moonlink reads the mirror registry from SQLite, loads the latest Iceberg snapshot for each mirror, and resumes ingestion from the logical replication slot.</p>
+<p>Moonlink 0.3 recovers mirrors from Iceberg snapshots and source WAL. For healthy mirrors that share a replication stream, the slowest Iceberg persistence position determines how far the slot advances its confirmed position. The source thus retains WAL for changes that still need replay. On restart, Moonlink reads the mirror registry from SQLite, loads the latest Iceberg snapshot for each mirror, and resumes replaying changes from the logical replication slot.</p>
 </div>
 <div class="paragraph">
 <p>To use <code>pg_basebackup</code>, configure <code>mooncake.data_directory</code> outside <code>PGDATA</code> and restart before creating mirrors. Give each instance its own directory. The base backup covers the source database. Manage the external mirror directory separately. If you restore with an empty mirror directory, drop the restored mirror table definitions and recreate the mirrors from the restored source tables. On a standby, Moonlink starts after promotion, when recovery ends. A promoted instance can reuse existing mirrors if their files and recovery state are available in its mirror directory.</p>
@@ -939,10 +956,10 @@ Analytics SQL -&gt; ivy_duckdb / DuckDB -&gt; Mooncake scan extension
 </div>
 </div>
 <div class="sect1">
-<h2 id="oracle-compatibility-mode-and-mirror-limits"><a class="anchor" href="#oracle-compatibility-mode-and-mirror-limits"></a>6. Oracle compatibility mode and mirror limits</h2>
+<h2 id="oracle-compatibility-mode-and-mirror-limits"><a class="anchor" href="#oracle-compatibility-mode-and-mirror-limits"></a>7. Oracle compatibility mode and mirror limits</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Moonlink converts Oracle types during ingestion. It recognizes source types such as <code>NUMBER</code>, <code>VARCHAR2</code>, Oracle date and time types, and <code>RAW</code>, maps them to Arrow types, and attaches metadata where the original type semantics need to be preserved before writing to Iceberg. <code>NUMBER(p,s)</code> maps to a fixed-point decimal when the precision and scale are supported. <code>NUMBER</code> without a precision maps to <code>Decimal128(38,10)</code>. Compare mirror and source results using representative monetary values, timestamps, and character data. Initial copying and incremental updates have been verified in Oracle mode for ordinary unquoted table names. Quoted mixed-case identifiers have compatibility limits.</p>
+<p>Moonlink converts Oracle types while synchronizing data. It recognizes source types such as <code>NUMBER</code>, <code>VARCHAR2</code>, Oracle date and time types, and <code>RAW</code>, maps them to Arrow types, and attaches metadata where the original type semantics need to be preserved before writing to Iceberg. <code>NUMBER(p,s)</code> maps to a fixed-point decimal when the precision and scale are supported. <code>NUMBER</code> without a precision maps to <code>Decimal128(38,10)</code>. Compare mirror and source results using representative monetary values, timestamps, and character data. Initial copying and incremental updates have been verified in Oracle mode for ordinary unquoted table names. Quoted mixed-case identifiers have compatibility limits.</p>
 </div>
 <div class="paragraph">
 <p>A source <code>TRUNCATE</code>, certain schema changes, or values that cannot be stored can put a mirror into an error state. Queries against that mirror then fail. Resolve the source schema or data issue, then drop and recreate the mirror. Mirror reads are intended for trusted analytical roles. The DuckDB execution role and server filesystem permissions govern access. This version skips per-table privilege checks when reading mirrors, so control mirror access through roles.</p>
@@ -950,7 +967,7 @@ Analytics SQL -&gt; ivy_duckdb / DuckDB -&gt; Mooncake scan extension
 </div>
 </div>
 <div class="sect1">
-<h2 id="operational-diagnostics"><a class="anchor" href="#operational-diagnostics"></a>7. Operational diagnostics</h2>
+<h2 id="operational-diagnostics"><a class="anchor" href="#operational-diagnostics"></a>8. Operational diagnostics</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>Run these queries in the database that contains the target mirror.</p>
@@ -976,7 +993,7 @@ WHERE slot_type = 'logical'
 </div>
 <nav class="pagination">
   <span class="prev"><a href="user_guide.html">Use Cases and User Guide</a></span>
-  <span class="next"><a href="../../containerization/k8s_deployment.html">K8S deployment</a></span>
+  <span class="next"><a href="../ivy_moonlink/design.html">Technical Design</a></span>
 </nav>
 </article>
   </div>

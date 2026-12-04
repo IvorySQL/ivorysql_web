@@ -15,7 +15,10 @@
 <header class="header">
   <nav class="navbar">
     <div class="navbar-brand">
-      <a class="navbar-item" href="https://docs.ivorysql.org">IvorySQL Document Site</a>
+      <a class="navbar-item site-brand" href="https://docs.ivorysql.org">
+        <img class="site-logo" src="../../../../_/img/ivorysql-logo.svg" width="36" height="36" alt="">
+        <span class="site-title">IvorySQL Document Site</span>
+      </a>
       <div class="navbar-item search hide-for-print">
         <div id="search-field" class="field">
           <input id="search-input" type="text" placeholder="Search the docs">
@@ -789,7 +792,7 @@
   <button class="version-menu-toggle" title="switch to Chinese">EN</button>
   <div class="version-menu">
     <a class="version is-current" href="">EN</a>
-    <a class="version" href="../../../../cn/ivorysql-doc/v6.0/htap/ivy_duckdb/design.html">CN</a>
+    <a class="version" href="../../../../../cn/ivorysql-doc/v6.0/htap/ivy_duckdb/design.html">CN</a>
   </div>
   </div>
   <div class="edit-this-page"><a href="https://github.com/IvorySQL/ivorysql_docs/edit/v6.0/EN/modules/ROOT/pages/htap/ivy_duckdb/design.adoc">Edit this Page</a></div>
@@ -838,24 +841,11 @@
 <div class="paragraph">
 <p>The extension turns the IvorySQL query tree into SQL that DuckDB can parse. DuckDB determines the output column names and types when it prepares the statement. The extension maps the output types back to IvorySQL and builds a <code>Custom Scan (DuckDBScan)</code> node. At execution time, the node passes DuckDB results back to IvorySQL, which returns them over the existing connection. See the <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/src/pgduckdb_hooks.cpp#L264">planner hook</a> and <a href="https://github.com/IvorySQL/ivy_duckdb/blob/41aa01cdeb6e977c290635c3d5f8a5fc82e4a249/src/pgduckdb_planner.cpp#L435">plan node construction</a>.</p>
 </div>
-<div class="openblock">
+<div class="imageblock">
 <div class="content">
-<div class="literalblock">
-<div class="content">
-<pre>SQL client
-  -&gt; IvorySQL parses and rewrites SQL
-  -&gt; ivy_duckdb planner hook
-     |-- Native or fallback plan -&gt; IvorySQL executor -&gt; Results
-     |-- DuckDB route -&gt; Custom Scan (DuckDBScan)
-     |     -&gt; DuckDB vectorized execution
-     |          |-- PostgresScan: snapshot-visible IvorySQL rows
-     |          |-- File scans: Parquet, CSV, JSON
-     |          +-- Scan extension: Mooncake mirrors
-     |     -&gt; Results
-     +-- DuckDB required and planning fails -&gt; Error</pre>
+<img src="../../_images/htap/ivy_duckdb_query_routing.png" alt="The planner hook routes queries to IvorySQL or DuckDB. The query returns an error if it requires DuckDB and planning fails" width="760">
 </div>
-</div>
-</div>
+<div class="title">Figure 1. ivy_duckdb query routing and execution flow</div>
 </div>
 </div>
 </div>

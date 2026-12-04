@@ -288,6 +288,15 @@
   </li>
 </ul>
   </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">ivy_moonlink</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="htap/ivy_moonlink/design.html">技术设计</a>
+  </li>
+</ul>
+  </li>
 </ul>
   </li>
   <li class="nav-item" data-depth="1">
@@ -802,7 +811,10 @@
 <p>[<strong>发布日期：2026 年 12 月 4 日</strong>]</p>
 </div>
 <div class="paragraph">
-<p>IvorySQL 6.0 将 PostgreSQL 内核升级至 19.0，并在 Oracle 兼容性、生态组件集成和云原生能力方面带来重大更新。本次发布包含 48 项 Oracle 兼容更新，涵盖对象类型与类型化引用、PL/iSQL 自治事务以及通过 <code>DBMS_SCHEDULER</code> 进行作业调度等功能。同时，修正 Oracle 数值和字符串行为，改进 Oracle 对象的备份与恢复，并修复并发场景下 FORCE VIEW 的失效处理问题。</p>
+<p>IvorySQL 6.0 将 PostgreSQL 内核升级至 19.0，并增强了实时查询分析能力。<code>ivy_duckdb</code>、<code>ivy_mooncake</code> 和 <code>ivy_moonlink</code> 支持直接在事务表和持续同步的 Apache Iceberg 列存镜像上执行分析查询。本次发布支持 34 个扩展和工具，可使用 Docker 部署，通过 IvorySQL Operator 部署到 Kubernetes，并通过 IvorySQL Cloud 管理数据库生命周期。</p>
+</div>
+<div class="paragraph">
+<p>本次发布包含 48 项 Oracle 兼容更新，包括对象类型与类型化引用、PL/iSQL 自治事务以及通过 <code>DBMS_SCHEDULER</code> 进行作业调度。此次更新还修正了 Oracle 数值和字符串行为，改进了 Oracle 对象的备份与恢复，并修复了并发 DDL 下 <code>FORCE VIEW</code> 的失效处理问题。</p>
 </div>
 </div>
 </div>
@@ -850,7 +862,7 @@
 <h2 id="新特性"><a class="anchor" href="#新特性"></a>3. 新特性</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="48-项-oracle-兼容更新"><a class="anchor" href="#48-项-oracle-兼容更新"></a>3.1. 48 项 Oracle 兼容更新</h3>
+<h3 id="oracle-兼容性"><a class="anchor" href="#oracle-兼容性"></a>3.1. Oracle 兼容性</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1067,7 +1079,7 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 </li>
 <li>
 <p>IvorySQL 6.0 <a href="http://trial.ivorysql.org/">在线体验</a>：Feature <a href="https://github.com/IvorySQL/ivorysql-wasm/pull/21">#21</a><br>
-现已提供交互式浏览器环境，用户可实时体验与评估 IvorySQL 6.0，无需安装。</p>
+现已提供交互式浏览器环境，用户无需安装即可实时体验和评估 IvorySQL 6.0。</p>
 </li>
 <li>
 <p>CLA 自动签署与验证：<a href="https://cla.ivorysql.org">cla.ivorysql.org</a><br>
@@ -1079,7 +1091,7 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 </li>
 <li>
 <p>容器化部署支持<br>
-支持通过 Docker Compose、Podman、Swarm、Helm 以及 IvorySQL 6.0 Operator 快速部署单机或高可用的 IvorySQL 6.0 集群。</p>
+支持通过 Docker Compose、Podman、Swarm、Helm 和 Operator 快速部署单机或高可用的 IvorySQL 6.0 集群。</p>
 </li>
 <li>
 <p>发布 IvorySQL Cloud 6.0（数据库全生命周期可视化管理平台）<br>
@@ -1087,11 +1099,15 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 </li>
 <li>
 <p>ivy_duckdb 适配 IvorySQL 6.0<br>
-将 ivy_duckdb 更新至上游 pg_duckdb v1.2.2 和 DuckDB 2.0.1，并新增 PostgreSQL 19 支持。此次更新扩展了文件和数据类型支持，允许通过 DuckDB 执行 <code>INSERT INTO &#8230;&#8203; SELECT</code> 向 PostgreSQL 表写入数据，并提升事务及并行扫描的可靠性。</p>
+将 <code>ivy_duckdb</code> 更新至上游 <code>pg_duckdb</code> v1.2.2 和 DuckDB 2.0.1，新增对 IvorySQL 6.0 的支持。此次更新扩展了文件和数据类型支持，允许通过 DuckDB 执行 <code>INSERT INTO &#8230;&#8203; SELECT</code> 向 PostgreSQL 表写入数据，并提升事务和并行扫描的可靠性。</p>
 </li>
 <li>
 <p>ivy_mooncake 适配 IvorySQL 6.0<br>
-将 ivy_mooncake 更新至上游 pg_mooncake v0.3，并新增 PostgreSQL 19 支持。此次更新允许在 ivy_moonlink 不可用时删除镜像表，并使现有会话能够在工作进程重启后重新连接。同时，将 ivy_moonlink 更新至上游 Moonlink v0.3，用于逻辑复制和基于 Iceberg 的恢复。</p>
+将 <code>ivy_mooncake</code> 更新至上游 <code>pg_mooncake</code> v0.3，新增对 IvorySQL 6.0 的支持。<code>ivy_moonlink</code> 不可用时仍可删除镜像表，现有数据库会话也可以在工作进程重启后重新连接。</p>
+</li>
+<li>
+<p>ivy_moonlink 适配 IvorySQL 6.0<br>
+将 <code>ivy_moonlink</code> 更新至上游 Moonlink v0.3，新增对 IvorySQL 6.0 的支持。它通过逻辑复制将源表已提交的变更同步到 Iceberg 镜像。工作进程重启后，从已持久化的 Iceberg 快照恢复镜像状态，并从源端 WAL 继续回放变更。</p>
 </li>
 </ul>
 </div>
@@ -1110,90 +1126,8 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <div class="sectionbody">
 <div class="sect2">
 <h3 id="oracle-兼容性修复pr-3515"><a class="anchor" href="#oracle-兼容性修复pr-3515"></a>6.1. Oracle 兼容性修复（PR <a href="https://github.com/IvorySQL/IvorySQL/pull/3515">#3515</a>）</h3>
-<div class="ulist">
-<ul>
-<li>
-<p>默认 <code>NUMBER</code> 文本输出省略小数部分无意义的零，并在 psql 中以科学计数法显示极小值。</p>
-</li>
-<li>
-<p>为 <code>BINARY_FLOAT</code> 和 <code>BINARY_DOUBLE</code> 使用 Oracle 风格的文本格式。</p>
-</li>
-<li>
-<p>在 <code>LIKE</code> 和 <code>NOT LIKE</code> 中保留 <code>CHAR</code> 尾部填充，省略 <code>ESCAPE</code> 时按字面含义处理反斜杠，校验显式转义序列，并正确解析 <code>BIGINT</code> 操作数。</p>
-</li>
-<li>
-<p>将使用未指定类型字符串的 <code>REGEXP_LIKE</code> 调用解析到 Oracle 实现，并在标志参数为 <code>NULL</code> 时应用默认选项。修正 <code>REGEXP_INSTR</code> 的匹配位置和捕获组位置。</p>
-</li>
-<li>
-<p>对空字符串、<code>NULL</code> 和省略的参数应用 Oracle <code>REPLACE</code> 规则。替换操作移除整个字符串时返回 <code>NULL</code>。</p>
-</li>
-<li>
-<p>对 <code>GREATEST</code> 和 <code>LEAST</code> 应用 Oracle 类型转换和 <code>NULL</code> 传播规则，包括规划器检查结果是否可能为 <code>NULL</code> 的场景。</p>
-</li>
-<li>
-<p>使 <code>SUBSTR</code> 从字符串末尾计算负位置，将零位置按一处理，并在位置越界或长度非正时返回 <code>NULL</code>。接受数值输入，并截断位置和长度参数的小数部分。</p>
-</li>
-<li>
-<p>保留传入 <code>LENGTHC</code> 的 <code>SMALLINT</code> 和 <code>BIGINT</code> 输入的十进制表示。</p>
-</li>
-<li>
-<p>使 <code>TO_BLOB</code> 接受二进制输入，包括 <code>HEXTORAW</code> 返回的值。</p>
-</li>
-<li>
-<p>支持在 Oracle <code>LISTAGG</code> 调用中使用 <code>DISTINCT</code>。</p>
-</li>
-<li>
-<p>即使启用 PostgreSQL 解析器，也拒绝 NLS 格式的 Oracle 时间戳输入中的无效月份。</p>
-</li>
-<li>
-<p>在发布行过滤器和虚拟生成列中识别扩展提供的 Oracle <code>LENGTH(text)</code> 和 <code>REPLACE(text, text, text)</code> 函数，不再依赖分配给它们的 OID。</p>
-</li>
-<li>
-<p>允许所有用户读取 <code>ALL_SEQUENCES</code>，并根据模式访问权限、序列所有权和序列权限过滤其行。</p>
-</li>
-<li>
-<p>在 <code>ALL_SOURCE</code>、<code>DBA_SOURCE</code> 和 <code>USER_SOURCE</code> 中显示包规范及有权限查看的包体，包括含 <code>%ROWTYPE</code> 声明的包。在 <code>DBA_SOURCE</code> 中显示完整的 <code>%ROWTYPE</code> 子程序定义，并在初始化时解析源码视图的排序规则。</p>
-</li>
-<li>
-<p>禁止对 <code>SYS.DUAL</code> 执行 <code>INSERT</code>、<code>UPDATE</code>、<code>DELETE</code> 和 <code>TRUNCATE</code>。</p>
-</li>
-<li>
-<p>在 <code>CREATE VIEW</code> 和 <code>CREATE OR REPLACE VIEW</code> 中接受 <code>NOFORCE</code> 作为 <code>NO FORCE</code> 的别名。</p>
-</li>
-<li>
-<p>支持使用带括号的 <code>ALTER TABLE &#8230;&#8203; MODIFY</code> 列表修改 <code>VISIBLE</code> 和 <code>INVISIBLE</code> 属性，并在修改会隐藏最后一个可见列时报错。</p>
-</li>
-<li>
-<p>在 Oracle 模式的 psql 中支持 <code>SET COLINVISIBLE</code>，用于在普通表描述中显示不可见列。</p>
-</li>
-<li>
-<p>禁止外部表包含不可见列，包括继承得到的列。</p>
-</li>
-<li>
-<p>保留存储的 Oracle 子程序体中 <code>IS</code> 或 <code>AS</code> 后的前导注释。</p>
-</li>
-<li>
-<p>在包规范和包体中支持 Oracle 风格的显式游标，并在游标打开时解析包游标参数。</p>
-</li>
-<li>
-<p>包体省略版本化属性时继承包规范的属性，显式指定的属性不匹配时则报错。</p>
-</li>
-<li>
-<p>允许在 Oracle <code>INSERT</code> 中使用不带 <code>AS</code> 的目标表别名，包括 <code>VALUES</code> 使用 PL/iSQL 记录的场景。</p>
-</li>
-<li>
-<p>允许通过 <code>CREATE OR REPLACE PROCEDURE</code> 首次添加 <code>OUT</code> 参数，同时保留过程的身份和授权。</p>
-</li>
-<li>
-<p>恢复备份时避免重复创建自动 <code>ROWID</code> 索引，并保留用户创建的索引。</p>
-</li>
-<li>
-<p>按角色名导出包所有者。保留 <code>NUMBER</code> 标识序列，从系统目录读取序列类型名，并支持通过 <code>pg_dump --mode=oracle</code> 选择默认 Oracle 连接端口。</p>
-</li>
-<li>
-<p>提供 <code>ivorysql_ora</code> 从 1.0 到 1.1 的升级，安装更新后的函数、操作符和数据字典视图。</p>
-</li>
-</ul>
+<div class="paragraph">
+<p>修复多项 Oracle 兼容性问题，涉及 <code>NUMBER</code>、<code>BINARY_FLOAT</code> 和 <code>BINARY_DOUBLE</code> 的输出格式，以及字符串处理、正则表达式、类型转换和聚合函数。改进 PL/iSQL 包、游标、异常处理、事务控制和数据字典视图的兼容性。此次修复还涵盖列可见性、DDL 操作、备份与恢复及 Oracle 模式下的工具支持。</p>
 </div>
 </div>
 <div class="sect2">
@@ -1214,15 +1148,6 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 </li>
 <li>
 <p>将 Oracle 兼容 <code>TO_DATE</code> 的 <code>BIGINT</code> 重载标记为 <code>STABLE</code>，使规划器考虑会话设置，并拒绝基于这些重载创建表达式索引： PR <a href="https://github.com/IvorySQL/IvorySQL/pull/1706">#1706</a></p>
-</li>
-<li>
-<p>重复调用 <code>DBMS_OUTPUT.ENABLE</code> 时保留未读行和部分输出： PR <a href="https://github.com/IvorySQL/IvorySQL/pull/1562">#1562</a></p>
-</li>
-<li>
-<p><code>UTL_FILE.GET_LINE</code> 读取超过文件末尾时抛出 <code>NO_DATA_FOUND</code>： PR <a href="https://github.com/IvorySQL/IvorySQL/pull/1841">#1841</a></p>
-</li>
-<li>
-<p>保留 <code>UTL_FILE.PUTF</code> 格式字符串中的多字节字符： PR <a href="https://github.com/IvorySQL/IvorySQL/pull/2094">#2094</a></p>
 </li>
 <li>
 <p>包体编译后继续隐藏 PL/iSQL 包的私有成员： PR <a href="https://github.com/IvorySQL/IvorySQL/pull/1732">#1732</a></p>
@@ -1275,16 +1200,10 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <h2 id="贡献者名单"><a class="anchor" href="#贡献者名单"></a>8. 贡献者名单</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>以下人员作为补丁作者、提交者、审阅者、测试者或问题报告者，为本次发布做出了贡献。英文名和用户名按字母顺序排列，中文姓名按拼音顺序排列。</p>
+<p>以下人员作为补丁作者、提交者、审阅者、测试者或问题报告者，为本次发布做出了贡献。英文名、拼音名和用户名按字母顺序排列在前，中文姓名按拼音字母顺序排列在后。</p>
 </div>
 <div class="ulist">
 <ul>
-<li>
-<p>123123213weqw</p>
-</li>
-<li>
-<p>89799969</p>
-</li>
 <li>
 <p>920032148</p>
 </li>
@@ -1307,16 +1226,7 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>balckwell</p>
 </li>
 <li>
-<p>bigplaice</p>
-</li>
-<li>
 <p>Botao Li</p>
-</li>
-<li>
-<p>btlqql</p>
-</li>
-<li>
-<p>c2main</p>
 </li>
 <li>
 <p>Cédric Villemain</p>
@@ -1325,25 +1235,31 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>chennaji9</p>
 </li>
 <li>
-<p>coder999o</p>
+<p>Chuancheng Li</p>
 </li>
 <li>
-<p>codezzzsleep</p>
+<p>Ci Nie</p>
+</li>
+<li>
+<p>coder999o</p>
 </li>
 <li>
 <p>coo-moon</p>
 </li>
 <li>
-<p>darshan-s-44</p>
+<p>cyberslack_lee</p>
 </li>
 <li>
-<p>db-nikhil</p>
+<p>DARSHAN S</p>
+</li>
+<li>
+<p>Dengyu Yang</p>
 </li>
 <li>
 <p>dfx-123</p>
 </li>
 <li>
-<p>digoal</p>
+<p>Digoal zhou</p>
 </li>
 <li>
 <p>DoubleCore</p>
@@ -1355,25 +1271,19 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>dxz0069</p>
 </li>
 <li>
-<p>Dyu-young</p>
-</li>
-<li>
 <p>elephone-184</p>
 </li>
 <li>
-<p>elodiefb</p>
+<p>Evan Li</p>
 </li>
 <li>
-<p>enkilee</p>
-</li>
-<li>
-<p>evanchaoli</p>
-</li>
-<li>
-<p>Felix-Gong</p>
+<p>Felix Gong</p>
 </li>
 <li>
 <p>flyingbeecd</p>
+</li>
+<li>
+<p>Francesco Bilotta</p>
 </li>
 <li>
 <p>goeason-world</p>
@@ -1382,28 +1292,28 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>Grant Zhou</p>
 </li>
 <li>
-<p>haarse</p>
+<p>Hai Zhao</p>
 </li>
 <li>
-<p>Hanabi9248</p>
+<p>Håkan Arpfors</p>
 </li>
 <li>
-<p>hanjianqiao</p>
+<p>halaxy</p>
+</li>
+<li>
+<p>Hanabi</p>
+</li>
+<li>
+<p>Haoran Li</p>
 </li>
 <li>
 <p>henryzsx163</p>
 </li>
 <li>
-<p>highgo-sunrk</p>
-</li>
-<li>
-<p>himmel001</p>
+<p>Hongyuan Zhang</p>
 </li>
 <li>
 <p>houzhongyu</p>
-</li>
-<li>
-<p>huang-zirun</p>
 </li>
 <li>
 <p>huier5635-cmd</p>
@@ -1412,22 +1322,19 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>Huyvux12</p>
 </li>
 <li>
-<p>iambilotta</p>
-</li>
-<li>
-<p>iloveeyjafjalla</p>
-</li>
-<li>
 <p>im-mu-table</p>
 </li>
 <li>
 <p>jayjay9191</p>
 </li>
 <li>
-<p>jerome-peng</p>
+<p>Jerome Peng</p>
 </li>
 <li>
 <p>JerseyYee</p>
+</li>
+<li>
+<p>Jiabin Wang</p>
 </li>
 <li>
 <p>jiangdaoli11</p>
@@ -1436,7 +1343,13 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>JiangJiaqi90</p>
 </li>
 <li>
+<p>Jianing Zhao</p>
+</li>
+<li>
 <p>JINITAIMEI121</p>
+</li>
+<li>
+<p>Jinyang Liu</p>
 </li>
 <li>
 <p>joejoy-oss</p>
@@ -1445,13 +1358,7 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>jokerzsd</p>
 </li>
 <li>
-<p>killerwzb</p>
-</li>
-<li>
 <p>leangjia</p>
-</li>
-<li>
-<p>liketoochao</p>
 </li>
 <li>
 <p>Linner1987</p>
@@ -1460,31 +1367,16 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>lispking</p>
 </li>
 <li>
-<p>liujinyang-highgo</p>
-</li>
-<li>
 <p>lsb666666</p>
 </li>
 <li>
-<p>maoruiqi-hub</p>
+<p>Mengxuan Bai</p>
 </li>
 <li>
 <p>messere1</p>
 </li>
 <li>
-<p>Metastarx</p>
-</li>
-<li>
-<p>movead123</p>
-</li>
-<li>
-<p>msdnchina</p>
-</li>
-<li>
-<p>Muzzammil242</p>
-</li>
-<li>
-<p>myzhen</p>
+<p>Muzzammil Sarwar</p>
 </li>
 <li>
 <p>nawei123</p>
@@ -1493,25 +1385,19 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>Nerdlet369</p>
 </li>
 <li>
-<p>neu-hsc</p>
-</li>
-<li>
-<p>NotHimmel</p>
+<p>Nikhil</p>
 </li>
 <li>
 <p>NUAAwqy</p>
 </li>
 <li>
-<p>OreoYang</p>
-</li>
-<li>
-<p>Oxalc Eguabil（xinger-dev）</p>
+<p>Oxalc Eguabil</p>
 </li>
 <li>
 <p>peach-Li-y</p>
 </li>
 <li>
-<p>pierreforstmann</p>
+<p>Pierre Forstmann</p>
 </li>
 <li>
 <p>pilichoumao</p>
@@ -1535,7 +1421,13 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>Raja Sai Pranav</p>
 </li>
 <li>
-<p>Rophy Tsai（rophy）</p>
+<p>rophy</p>
+</li>
+<li>
+<p>Rubén Cabrera</p>
+</li>
+<li>
+<p>Ruiqi Mao</p>
 </li>
 <li>
 <p>scmysxb-git</p>
@@ -1544,7 +1436,7 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>shawn0915</p>
 </li>
 <li>
-<p>sixhui</p>
+<p>Sicheng Han</p>
 </li>
 <li>
 <p>sleep282</p>
@@ -1556,16 +1448,7 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>sriray</p>
 </li>
 <li>
-<p>Steven Niu</p>
-</li>
-<li>
-<p>suige</p>
-</li>
-<li>
 <p>suns32886-hash</p>
-</li>
-<li>
-<p>tju-yxq</p>
 </li>
 <li>
 <p>TNHTH</p>
@@ -1577,25 +1460,13 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>unlawfulairf</p>
 </li>
 <li>
-<p>v999dka</p>
-</li>
-<li>
-<p>Vonng</p>
-</li>
-<li>
-<p>wang jiabin（Jiabin Wang）</p>
-</li>
-<li>
 <p>Wang1rrr</p>
 </li>
 <li>
-<p>X-LightYear</p>
+<p>Xinqiang Yu</p>
 </li>
 <li>
 <p>xu090</p>
-</li>
-<li>
-<p>Xuexin Li</p>
 </li>
 <li>
 <p>xuhuicai</p>
@@ -1610,10 +1481,19 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>yes7rose</p>
 </li>
 <li>
+<p>Yexi Xiang</p>
+</li>
+<li>
+<p>Yifan Zhang</p>
+</li>
+<li>
 <p>youngkermit8-coder</p>
 </li>
 <li>
-<p>yuanyl630</p>
+<p>YuChang Huang</p>
+</li>
+<li>
+<p>Yue Wang</p>
 </li>
 <li>
 <p>Yuky-499</p>
@@ -1623,9 +1503,6 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 </li>
 <li>
 <p>yydawx</p>
-</li>
-<li>
-<p>yyqdbngt</p>
 </li>
 <li>
 <p>z20081120087</p>
@@ -1640,16 +1517,7 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>zhang1939</p>
 </li>
 <li>
-<p>zhaohai666</p>
-</li>
-<li>
 <p>zhouxj52</p>
-</li>
-<li>
-<p>zjncs</p>
-</li>
-<li>
-<p>zourenli</p>
 </li>
 <li>
 <p>ZQ051031</p>
@@ -1662,6 +1530,15 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 </li>
 <li>
 <p>杜欣蔓</p>
+</li>
+<li>
+<p>冯若航</p>
+</li>
+<li>
+<p>付贝</p>
+</li>
+<li>
+<p>付超</p>
 </li>
 <li>
 <p>高思贤</p>
@@ -1679,6 +1556,9 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>郭昊添</p>
 </li>
 <li>
+<p>韩建桥</p>
+</li>
+<li>
 <p>侯启明</p>
 </li>
 <li>
@@ -1688,6 +1568,9 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>矫顺田</p>
 </li>
 <li>
+<p>类延良</p>
+</li>
+<li>
 <p>李木长</p>
 </li>
 <li>
@@ -1695,6 +1578,9 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 </li>
 <li>
 <p>李学辛</p>
+</li>
+<li>
+<p>李苑</p>
 </li>
 <li>
 <p>梁翔宇</p>
@@ -1724,6 +1610,9 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>牟海沛</p>
 </li>
 <li>
+<p>牛世继</p>
+</li>
+<li>
 <p>潘振浩</p>
 </li>
 <li>
@@ -1739,6 +1628,9 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>隋戈</p>
 </li>
 <li>
+<p>孙锐克</p>
+</li>
+<li>
 <p>陶郑</p>
 </li>
 <li>
@@ -1751,10 +1643,16 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>王正林</p>
 </li>
 <li>
+<p>王志彬</p>
+</li>
+<li>
 <p>夏若涵</p>
 </li>
 <li>
 <p>许龄允</p>
+</li>
+<li>
+<p>杨世华</p>
 </li>
 <li>
 <p>杨笑语</p>
@@ -1766,13 +1664,16 @@ PGNexus 作为面向多种场景的一站式知识与实验平台，现已支持
 <p>张航睿</p>
 </li>
 <li>
-<p>张哲</p>
-</li>
-<li>
 <p>赵法威</p>
 </li>
 <li>
+<p>甄明洋</p>
+</li>
+<li>
 <p>郑悦</p>
+</li>
+<li>
+<p>邹仁利</p>
 </li>
 </ul>
 </div>

@@ -288,6 +288,15 @@
   </li>
 </ul>
   </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">ivy_moonlink</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="htap/ivy_moonlink/design.html">Technical Design</a>
+  </li>
+</ul>
+  </li>
 </ul>
   </li>
   <li class="nav-item" data-depth="1">
@@ -796,7 +805,10 @@
 <p>[<strong>Release Date: December 4, 2026</strong>]</p>
 </div>
 <div class="paragraph">
-<p>IvorySQL 6.0 upgrades the PostgreSQL core to version 19.0 and introduces major upgrades in Oracle compatibility, ecosystem component integration, and cloud-native capabilities. The release delivers 48 Oracle compatibility updates, including object types and typed references, PL/iSQL autonomous transactions, and job scheduling through <code>DBMS_SCHEDULER</code>. It corrects Oracle numeric and string behavior, improves backup and restore for Oracle objects, and fixes concurrent FORCE VIEW invalidation.</p>
+<p>IvorySQL 6.0 upgrades the PostgreSQL core to 19.0 and enhances real-time query analytics. <code>ivy_duckdb</code>, <code>ivy_mooncake</code>, and <code>ivy_moonlink</code> enable analytical queries directly on transactional tables and on continuously synchronized Apache Iceberg columnstore mirrors. The release supports 34 extensions and tools and provides Docker-based deployment, Kubernetes deployment through IvorySQL Operator, and database lifecycle management through IvorySQL Cloud.</p>
+</div>
+<div class="paragraph">
+<p>On Oracle compatibility, the release delivers 48 updates, including object types and typed references, PL/iSQL autonomous transactions, and job scheduling through <code>DBMS_SCHEDULER</code>. It also improves Oracle numeric and string behavior, backup and restore for Oracle objects, and concurrent <code>FORCE VIEW</code> invalidation, along with numerous other compatibility fixes.</p>
 </div>
 </div>
 </div>
@@ -844,7 +856,7 @@
 <h2 id="new-features"><a class="anchor" href="#new-features"></a>3. New Features</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="48-oracle-compatibility-updates"><a class="anchor" href="#48-oracle-compatibility-updates"></a>3.1. 48 Oracle Compatibility Updates</h3>
+<h3 id="oracle-compatibility"><a class="anchor" href="#oracle-compatibility"></a>3.1. Oracle Compatibility</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1055,13 +1067,13 @@ PostgreSQL kernel upgraded to version 19.0.</p>
 </li>
 <li>
 <p>PGNexus Now Supports IvorySQL 6.0<br>
-PGNexus is now fully compatible with IvorySQL 6.0, bringing a zero-barrier, cloud-based AI-assisted experimentation experience. As a one-stop knowledge and experimentation platform for a wide range of scenarios, PGNexus lets users build environments with one click through an online sandbox, with no local installation required. It supports patch application, testing, and validation across multiple topologies, including standalone, streaming replication, logical replication, and high-availability clusters. Ready to use out of the box, PGNexus helps universities, enterprises, and developers collaborate efficiently and rapidly explore new version features.<br>
+PGNexus is now fully compatible with IvorySQL 6.0, bringing a zero-barrier, cloud-based AI-assisted experimentation experience! As a one-stop knowledge and experimentation platform for a wide range of scenarios, PGNexus now supports the latest IvorySQL 6.0. No local installation is required. You can build an environment with one click through the online sandbox. It supports patch application, testing, and validation across standalone, streaming replication, logical replication, and high-availability cluster topologies. Ready to use out of the box, PGNexus helps universities, enterprises, and developers collaborate efficiently and rapidly explore new version features.<br>
 <a href="https://pgnexus.ai">Learn more about PGNexus</a><br>
 <a href="https://pgnexus.ai/sandboxes">Try the IvorySQL 6.0 sandbox</a></p>
 </li>
 <li>
 <p>IvorySQL 6.0 <a href="http://trial.ivorysql.org/">Online Experience</a>: Feature <a href="https://github.com/IvorySQL/ivorysql-wasm/pull/21">#21</a><br>
-An interactive, browser-based environment is now available, allowing users to explore and evaluate IvorySQL 6.0 in real time — no installation required.</p>
+An interactive browser-based environment is now available, allowing users to explore and evaluate IvorySQL 6.0 in real time without requiring any installation.</p>
 </li>
 <li>
 <p>Automated CLA Signing and Verification: <a href="https://cla.ivorysql.org">cla.ivorysql.org</a><br>
@@ -1073,7 +1085,7 @@ Provides multi-platform media packages for X86, ARM, MIPS, and LoongArch archite
 </li>
 <li>
 <p>Containerized Deployment Support<br>
-Supports quick deployment of standalone or highly available IvorySQL 6.0 clusters via Docker Compose, Podman, Swarm, Helm, and the IvorySQL 6.0 Operator.</p>
+Supports quick deployment of standalone or highly available IvorySQL 6.0 clusters via Docker Compose, Podman, Swarm, Helm, and the Operator.</p>
 </li>
 <li>
 <p>IvorySQL Cloud 6.0 released (Visual Database Lifecycle Management Platform)<br>
@@ -1081,11 +1093,15 @@ Offers a fully managed, graphical control plane that handles IvorySQL 6.0 databa
 </li>
 <li>
 <p>ivy_duckdb support for IvorySQL 6.0<br>
-Updates ivy_duckdb to upstream pg_duckdb v1.2.2 and DuckDB 2.0.1, adding PostgreSQL 19 support. The update expands file and data type support, enables DuckDB-backed <code>INSERT INTO &#8230;&#8203; SELECT</code> into PostgreSQL tables, and improves transaction and parallel scan reliability.</p>
+Updates <code>ivy_duckdb</code> to upstream <code>pg_duckdb</code> v1.2.2 and DuckDB 2.0.1, adding IvorySQL 6.0 support. The update expands file and data type support, enables DuckDB-backed <code>INSERT INTO &#8230;&#8203; SELECT</code> into PostgreSQL tables, and improves transaction and parallel scan reliability.</p>
 </li>
 <li>
 <p>ivy_mooncake support for IvorySQL 6.0<br>
-Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support. The update allows mirror tables to be dropped while ivy_moonlink is unavailable and lets existing sessions reconnect after a worker restart. It also updates ivy_moonlink to upstream Moonlink v0.3 for logical replication and Iceberg-based recovery.</p>
+Updates <code>ivy_mooncake</code> to upstream <code>pg_mooncake</code> v0.3 and adds IvorySQL 6.0 support. Mirror tables can now be dropped while <code>ivy_moonlink</code> is unavailable, and existing database sessions can reconnect to the worker after it restarts.</p>
+</li>
+<li>
+<p>ivy_moonlink support for IvorySQL 6.0<br>
+Updates <code>ivy_moonlink</code> to upstream Moonlink v0.3 and adds IvorySQL 6.0 support. It uses logical replication to keep Iceberg mirrors in sync with committed changes to source tables. After a worker restart, it restores mirror state from persisted Iceberg snapshots and resumes replaying changes from the source WAL.</p>
 </li>
 </ul>
 </div>
@@ -1104,90 +1120,8 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <div class="sectionbody">
 <div class="sect2">
 <h3 id="oracle-compatibility-fixes-pr-3515"><a class="anchor" href="#oracle-compatibility-fixes-pr-3515"></a>6.1. Oracle compatibility fixes (PR <a href="https://github.com/IvorySQL/IvorySQL/pull/3515">#3515</a>)</h3>
-<div class="ulist">
-<ul>
-<li>
-<p>Omit insignificant fractional zeros from default <code>NUMBER</code> text output and display very small values in scientific notation in psql.</p>
-</li>
-<li>
-<p>Use Oracle-style text formatting for <code>BINARY_FLOAT</code> and <code>BINARY_DOUBLE</code>.</p>
-</li>
-<li>
-<p>Preserve trailing <code>CHAR</code> padding in <code>LIKE</code> and <code>NOT LIKE</code>, treat backslashes literally when <code>ESCAPE</code> is omitted, validate explicit escape sequences, and resolve <code>BIGINT</code> operands correctly.</p>
-</li>
-<li>
-<p>Route <code>REGEXP_LIKE</code> calls with untyped strings to the Oracle implementation and apply default options when the flags are <code>NULL</code>. Correct <code>REGEXP_INSTR</code> match and capture positions.</p>
-</li>
-<li>
-<p>Apply Oracle <code>REPLACE</code> rules for empty, <code>NULL</code>, and omitted arguments. Return <code>NULL</code> when replacement removes the entire string.</p>
-</li>
-<li>
-<p>Apply Oracle type coercion and <code>NULL</code> propagation rules to <code>GREATEST</code> and <code>LEAST</code>, including when the planner checks whether the result can be <code>NULL</code>.</p>
-</li>
-<li>
-<p>Make <code>SUBSTR</code> count negative positions from the end, treat zero as one, and return <code>NULL</code> for out-of-range positions or nonpositive lengths. Accept numeric inputs and truncate fractional position and length arguments.</p>
-</li>
-<li>
-<p>Preserve the decimal representation of <code>SMALLINT</code> and <code>BIGINT</code> inputs to <code>LENGTHC</code>.</p>
-</li>
-<li>
-<p>Accept binary input in <code>TO_BLOB</code>, including values returned by <code>HEXTORAW</code>.</p>
-</li>
-<li>
-<p>Accept <code>DISTINCT</code> in Oracle <code>LISTAGG</code> calls.</p>
-</li>
-<li>
-<p>Reject invalid months in NLS-formatted Oracle timestamp input even when the PostgreSQL parser is active.</p>
-</li>
-<li>
-<p>Recognize the extension&#8217;s Oracle <code>LENGTH(text)</code> and <code>REPLACE(text, text, text)</code> functions in publication row filters and virtual generated columns regardless of their assigned OIDs.</p>
-</li>
-<li>
-<p>Make <code>ALL_SEQUENCES</code> readable by all users and filter its rows by schema access, sequence ownership, and sequence privileges.</p>
-</li>
-<li>
-<p>Show package specifications and permitted package bodies in <code>ALL_SOURCE</code>, <code>DBA_SOURCE</code>, and <code>USER_SOURCE</code>, including packages with <code>%ROWTYPE</code> declarations. Show complete <code>%ROWTYPE</code> routine definitions in <code>DBA_SOURCE</code> and resolve the source-view collation during initialization.</p>
-</li>
-<li>
-<p>Reject <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, and <code>TRUNCATE</code> on <code>SYS.DUAL</code>.</p>
-</li>
-<li>
-<p>Accept <code>NOFORCE</code> as an alias for <code>NO FORCE</code> in <code>CREATE VIEW</code> and <code>CREATE OR REPLACE VIEW</code>.</p>
-</li>
-<li>
-<p>Support parenthesized <code>ALTER TABLE &#8230;&#8203; MODIFY</code> lists for <code>VISIBLE</code> and <code>INVISIBLE</code> changes and report an error when a change would hide the last visible column.</p>
-</li>
-<li>
-<p>Support <code>SET COLINVISIBLE</code> in Oracle-mode psql to show invisible columns in ordinary table descriptions.</p>
-</li>
-<li>
-<p>Reject invisible columns in foreign tables, including inherited columns.</p>
-</li>
-<li>
-<p>Preserve leading comments after <code>IS</code> or <code>AS</code> in stored Oracle routine bodies.</p>
-</li>
-<li>
-<p>Support Oracle-style explicit cursors in package specifications and bodies, and resolve package cursor arguments when the cursor opens.</p>
-</li>
-<li>
-<p>Inherit the package specification&#8217;s edition property when a package body omits it and reject an explicit mismatch.</p>
-</li>
-<li>
-<p>Allow a bare target-table alias in Oracle <code>INSERT</code>, including <code>VALUES</code> with a PL/iSQL record.</p>
-</li>
-<li>
-<p>Allow <code>CREATE OR REPLACE PROCEDURE</code> to add the first <code>OUT</code> parameters without changing the procedure&#8217;s identity or grants.</p>
-</li>
-<li>
-<p>Prevent duplicate automatic <code>ROWID</code> indexes when restoring a dump and preserve user-created indexes.</p>
-</li>
-<li>
-<p>Dump package owners by role name. Preserve <code>NUMBER</code> identity sequences, read sequence type names from the catalog, and support <code>pg_dump --mode=oracle</code> for selecting the default Oracle connection port.</p>
-</li>
-<li>
-<p>Provide an <code>ivorysql_ora</code> 1.0-to-1.1 upgrade that installs the updated functions, operators, and dictionary views.</p>
-</li>
-</ul>
+<div class="paragraph">
+<p>Fix numerous Oracle compatibility issues involving data type formatting for <code>NUMBER</code>, <code>BINARY_FLOAT</code>, and <code>BINARY_DOUBLE</code>, as well as string handling, regular expressions, type conversions, and aggregate functions. Improve compatibility across PL/iSQL packages, cursors, exception handling, transaction control, and data dictionary views. Further fixes cover column visibility, DDL operations, backup and restore, and Oracle-mode tool support.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1208,15 +1142,6 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 </li>
 <li>
 <p>Mark the <code>BIGINT</code> overloads of Oracle-compatible <code>TO_DATE</code> as <code>STABLE</code> so the planner accounts for session settings and rejects expression indexes on those overloads: PR <a href="https://github.com/IvorySQL/IvorySQL/pull/1706">#1706</a></p>
-</li>
-<li>
-<p>Preserve unread lines and partial output when <code>DBMS_OUTPUT.ENABLE</code> is called repeatedly: PR <a href="https://github.com/IvorySQL/IvorySQL/pull/1562">#1562</a></p>
-</li>
-<li>
-<p>Raise <code>NO_DATA_FOUND</code> when <code>UTL_FILE.GET_LINE</code> reads past the end of a file: PR <a href="https://github.com/IvorySQL/IvorySQL/pull/1841">#1841</a></p>
-</li>
-<li>
-<p>Preserve multibyte characters in <code>UTL_FILE.PUTF</code> format strings: PR <a href="https://github.com/IvorySQL/IvorySQL/pull/2094">#2094</a></p>
 </li>
 <li>
 <p>Keep private PL/iSQL package members hidden after package body compilation: PR <a href="https://github.com/IvorySQL/IvorySQL/pull/1732">#1732</a></p>
@@ -1274,18 +1199,6 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <div class="ulist">
 <ul>
 <li>
-<p>0xlally</p>
-</li>
-<li>
-<p>123123213weqw</p>
-</li>
-<li>
-<p>3296442201</p>
-</li>
-<li>
-<p>89799969</p>
-</li>
-<li>
 <p>920032148</p>
 </li>
 <li>
@@ -1313,16 +1226,10 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>balckwell</p>
 </li>
 <li>
-<p>bigplaice</p>
+<p>Bei Fu</p>
 </li>
 <li>
 <p>Botao Li</p>
-</li>
-<li>
-<p>btlqql</p>
-</li>
-<li>
-<p>c2main</p>
 </li>
 <li>
 <p>Cédric Villemain</p>
@@ -1331,28 +1238,31 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>chennaji9</p>
 </li>
 <li>
-<p>coder999o</p>
+<p>Chuancheng Li</p>
 </li>
 <li>
-<p>codezzzsleep</p>
+<p>Ci Nie</p>
+</li>
+<li>
+<p>coder999o</p>
 </li>
 <li>
 <p>coo-moon</p>
 </li>
 <li>
-<p>Cornation</p>
+<p>cyberslack_lee</p>
 </li>
 <li>
-<p>darshan-s-44</p>
+<p>DARSHAN S</p>
 </li>
 <li>
-<p>db-nikhil</p>
+<p>Dengyu Yang</p>
 </li>
 <li>
 <p>dfx-123</p>
 </li>
 <li>
-<p>digoal</p>
+<p>Digoal zhou</p>
 </li>
 <li>
 <p>DoubleCore</p>
@@ -1364,31 +1274,22 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>dxz0069</p>
 </li>
 <li>
-<p>Dyu-young</p>
-</li>
-<li>
 <p>elephone-184</p>
 </li>
 <li>
-<p>elodiefb</p>
-</li>
-<li>
-<p>enkilee</p>
-</li>
-<li>
-<p>evanchaoli</p>
+<p>Evan Li</p>
 </li>
 <li>
 <p>Fawei Zhao</p>
 </li>
 <li>
-<p>feitiansiyan</p>
-</li>
-<li>
-<p>Felix-Gong</p>
+<p>Felix Gong</p>
 </li>
 <li>
 <p>flyingbeecd</p>
+</li>
+<li>
+<p>Francesco Bilotta</p>
 </li>
 <li>
 <p>Ge Sui</p>
@@ -1397,25 +1298,34 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>goeason-world</p>
 </li>
 <li>
+<p>Gong Wang</p>
+</li>
+<li>
 <p>Grant Zhou</p>
 </li>
 <li>
-<p>haarse</p>
+<p>Hai Zhao</p>
 </li>
 <li>
 <p>Haipei Mou</p>
 </li>
 <li>
-<p>Hanabi9248</p>
+<p>Håkan Arpfors</p>
 </li>
 <li>
-<p>hanjianqiao</p>
+<p>halaxy</p>
+</li>
+<li>
+<p>Hanabi</p>
+</li>
+<li>
+<p>Hangrui Zhang</p>
+</li>
+<li>
+<p>Haoran Li</p>
 </li>
 <li>
 <p>Haotian Guo</p>
-</li>
-<li>
-<p>Hayne01</p>
 </li>
 <li>
 <p>Hejun Lin</p>
@@ -1424,16 +1334,10 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>henryzsx163</p>
 </li>
 <li>
-<p>highgo-sunrk</p>
-</li>
-<li>
-<p>himmel001</p>
+<p>Hongyuan Zhang</p>
 </li>
 <li>
 <p>houzhongyu</p>
-</li>
-<li>
-<p>huang-zirun</p>
 </li>
 <li>
 <p>huier5635-cmd</p>
@@ -1442,19 +1346,13 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>Huyvux12</p>
 </li>
 <li>
-<p>iambilotta</p>
-</li>
-<li>
-<p>iloveeyjafjalla</p>
-</li>
-<li>
 <p>im-mu-table</p>
 </li>
 <li>
 <p>jayjay9191</p>
 </li>
 <li>
-<p>jerome-peng</p>
+<p>Jerome Peng</p>
 </li>
 <li>
 <p>JerseyYee</p>
@@ -1469,7 +1367,16 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>JiangJiaqi90</p>
 </li>
 <li>
+<p>Jianing Zhao</p>
+</li>
+<li>
+<p>Jianqiao Han</p>
+</li>
+<li>
 <p>JINITAIMEI121</p>
+</li>
+<li>
+<p>Jinyang Liu</p>
 </li>
 <li>
 <p>joejoy-oss</p>
@@ -1478,10 +1385,7 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>jokerzsd</p>
 </li>
 <li>
-<p>kaix-rbq</p>
-</li>
-<li>
-<p>killerwzb</p>
+<p>Kaixiang Hu</p>
 </li>
 <li>
 <p>leangjia</p>
@@ -1502,13 +1406,10 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>lispking</p>
 </li>
 <li>
-<p>liujinyang-highgo</p>
-</li>
-<li>
 <p>lsb666666</p>
 </li>
 <li>
-<p>maoruiqi-hub</p>
+<p>Mengxuan Bai</p>
 </li>
 <li>
 <p>Mengyan Qiao</p>
@@ -1517,19 +1418,10 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>messere1</p>
 </li>
 <li>
-<p>Metastarx</p>
-</li>
-<li>
-<p>movead123</p>
-</li>
-<li>
-<p>msdnchina</p>
-</li>
-<li>
 <p>Muchang Li</p>
 </li>
 <li>
-<p>Muzzammil242</p>
+<p>Muzzammil Sarwar</p>
 </li>
 <li>
 <p>myzhen</p>
@@ -1541,19 +1433,13 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>Nerdlet369</p>
 </li>
 <li>
-<p>neu-hsc</p>
-</li>
-<li>
-<p>NotHimmel</p>
+<p>Nikhil</p>
 </li>
 <li>
 <p>NUAAwqy</p>
 </li>
 <li>
-<p>OreoYang</p>
-</li>
-<li>
-<p>Oxalc Eguabil (xinger-dev)</p>
+<p>Oxalc Eguabil</p>
 </li>
 <li>
 <p>peach-Li-y</p>
@@ -1562,13 +1448,10 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>Peixiang Ma</p>
 </li>
 <li>
-<p>pierreforstmann</p>
+<p>Pierre Forstmann</p>
 </li>
 <li>
 <p>pilichoumao</p>
-</li>
-<li>
-<p>PointerL</p>
 </li>
 <li>
 <p>project-nju-learner</p>
@@ -1592,10 +1475,25 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>Raja Sai Pranav</p>
 </li>
 <li>
+<p>Renli Zou</p>
+</li>
+<li>
 <p>rophy</p>
 </li>
 <li>
+<p>Rubén Cabrera</p>
+</li>
+<li>
+<p>Ruike Sun</p>
+</li>
+<li>
+<p>Ruiqi Mao</p>
+</li>
+<li>
 <p>Ruohan Xia</p>
+</li>
+<li>
+<p>Ruohang Feng</p>
 </li>
 <li>
 <p>scmysxb-git</p>
@@ -1604,13 +1502,22 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>shawn0915</p>
 </li>
 <li>
+<p>Shihua Yang</p>
+</li>
+<li>
+<p>Shiji Niu</p>
+</li>
+<li>
 <p>Shiyan Wang</p>
+</li>
+<li>
+<p>Shuhao Liu</p>
 </li>
 <li>
 <p>Shuntian Jiao</p>
 </li>
 <li>
-<p>sixhui</p>
+<p>Sicheng Han</p>
 </li>
 <li>
 <p>Sixian Gao</p>
@@ -1625,19 +1532,10 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>sriray</p>
 </li>
 <li>
-<p>Steven Niu</p>
-</li>
-<li>
-<p>suige</p>
-</li>
-<li>
 <p>suns32886-hash</p>
 </li>
 <li>
 <p>Tao Lin</p>
-</li>
-<li>
-<p>tju-yxq</p>
 </li>
 <li>
 <p>TNHTH</p>
@@ -1649,16 +1547,7 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>unlawfulairf</p>
 </li>
 <li>
-<p>v999dka</p>
-</li>
-<li>
-<p>Vonng</p>
-</li>
-<li>
 <p>Wang1rrr</p>
-</li>
-<li>
-<p>X-LightYear</p>
 </li>
 <li>
 <p>Xiangyu Liang</p>
@@ -1670,6 +1559,9 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>Xiaohui Liu</p>
 </li>
 <li>
+<p>Xiaoyu Yang</p>
+</li>
+<li>
 <p>Xinchen Li</p>
 </li>
 <li>
@@ -1677,6 +1569,9 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 </li>
 <li>
 <p>Xinman Du</p>
+</li>
+<li>
+<p>Xinqiang Yu</p>
 </li>
 <li>
 <p>xu090</p>
@@ -1694,10 +1589,19 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>Yanghanrui666</p>
 </li>
 <li>
+<p>Yanliang Lei</p>
+</li>
+<li>
 <p>Yasir Hussain Shah</p>
 </li>
 <li>
 <p>yes7rose</p>
+</li>
+<li>
+<p>Yexi Xiang</p>
+</li>
+<li>
+<p>Yifan Zhang</p>
 </li>
 <li>
 <p>Yongqi Chen</p>
@@ -1706,7 +1610,13 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>youngkermit8-coder</p>
 </li>
 <li>
-<p>yuanyl630</p>
+<p>Yuan Li</p>
+</li>
+<li>
+<p>YuChang Huang</p>
+</li>
+<li>
+<p>Yue Wang</p>
 </li>
 <li>
 <p>Yue Zheng</p>
@@ -1719,9 +1629,6 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 </li>
 <li>
 <p>yydawx</p>
-</li>
-<li>
-<p>yyqdbngt</p>
 </li>
 <li>
 <p>z20081120087</p>
@@ -1742,28 +1649,22 @@ Updates ivy_mooncake to upstream pg_mooncake v0.3 and adds PostgreSQL 19 support
 <p>zhang1939</p>
 </li>
 <li>
-<p>zhaohai666</p>
-</li>
-<li>
-<p>Zhe Zhang</p>
-</li>
-<li>
 <p>Zheng Tao</p>
 </li>
 <li>
+<p>Zhenglin Wang</p>
+</li>
+<li>
 <p>Zhenhao Pan</p>
+</li>
+<li>
+<p>Zhibin Wang</p>
 </li>
 <li>
 <p>zhouxj52</p>
 </li>
 <li>
 <p>Zhuoyan Shi</p>
-</li>
-<li>
-<p>zjncs</p>
-</li>
-<li>
-<p>zourenli</p>
 </li>
 <li>
 <p>ZQ051031</p>

@@ -288,6 +288,15 @@
   </li>
 </ul>
   </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">ivy_moonlink</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ivy_moonlink/design.html">技术设计</a>
+  </li>
+</ul>
+  </li>
 </ul>
   </li>
   <li class="nav-item" data-depth="1">
@@ -810,7 +819,7 @@
 <div class="sect2">
 <h3 id="源码构建安装"><a class="anchor" href="#源码构建安装"></a>1.1. 源码构建安装</h3>
 <div class="paragraph">
-<p>下面的命令以 Linux 上的 IvorySQL 6.0（PostgreSQL 19.0）为例。准备目标实例的开发环境，将其 <code>bin</code> 目录放在 <code>PATH</code> 前面，并使用有权写入 IvorySQL 安装目录的账号。构建需要 Rust 1.96.1、Clang/LLVM、libclang、支持 C++17 的编译器、GNU Make、CMake、Ninja 和 <code>pkg-config</code>。同时准备 OpenSSL、libcurl 和 LZ4 等系统库的开发文件。</p>
+<p>下面的命令以 Linux 上的 IvorySQL 6.0（PostgreSQL 19.0）为例。准备目标实例的开发环境，将其 <code>bin</code> 目录放在 <code>PATH</code> 前面，并使用有权写入 IvorySQL 安装目录的账号。构建需要 Rust 1.96.1、Clang/LLVM、libclang、支持 C++17 的编译器、GNU Make、CMake、Ninja 和 <code>pkg-config</code>。按下例构建 <code>ivy_duckdb</code> 时，还需要 OpenSSL、libcurl 7.85.0 或更高版本以及 LZ4 的开发库。</p>
 </div>
 <div class="sect3">
 <h4 id="构建并安装"><a class="anchor" href="#构建并安装"></a>1.1.1. 构建并安装</h4>

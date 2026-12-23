@@ -824,10 +824,10 @@
 <p>IvorySQL是一款以PostgreSQL为基础进行开发，并且兼容Oracle的开源数据库。</p>
 </div>
 <div class="paragraph">
-<p>IvorySQL社区始终承诺与PostgreSQL数据库保持100%兼容，并且可以直接替换最新版本的PostgreSQL。</p>
+<p>各 IvorySQL 发行版所基于的 PostgreSQL 版本见发行说明。</p>
 </div>
 <div class="paragraph">
-<p>IvorySQL增加了一个名为 <code>ivorysql.compatible_mode</code> 的GUC参数用以控制IvorySQL的兼容模式，该参数有 <code>oracle</code> 和 <code>pg</code> 两种值。在初始化数据目录的时候，通过指定 <code>-m</code> 参数来指定数据目录的兼容模式，<code>-m pg</code> 则数据目录为PostgreSQL模式，该模式下 <code>ivorysql.compatible_mode</code> 参数将会失效，<code>-m oracle</code> 或者不指定 <code>-m</code> 参数则数据目录为兼容Oracle模式，该模式下 <code>ivorysql.compatible_mode</code> 参数初始值为 <code>oracle</code> 并且不支持部分PostgreSQL的语法，通过 <code>set ivorysql.compatible_mode to pg</code> 就可以使得数据库100%支持PostgreSQL的语法及功能。</p>
+<p>IvorySQL增加了一个名为 <code>ivorysql.compatible_mode</code> 的GUC参数用以控制IvorySQL的兼容模式，该参数有 <code>oracle</code> 和 <code>pg</code> 两种值。在初始化数据目录的时候，通过指定 <code>-m</code> 参数来指定数据目录的兼容模式，<code>-m pg</code> 则数据目录为PostgreSQL模式，该模式下 <code>ivorysql.compatible_mode</code> 参数将会失效，<code>-m oracle</code> 或者不指定 <code>-m</code> 参数则数据目录为兼容Oracle模式，该模式下 <code>ivorysql.compatible_mode</code> 参数初始值为 <code>oracle</code>，并且不支持部分 PostgreSQL 语法。在以 Oracle 兼容模式初始化的集群中，可执行 <code>SET ivorysql.compatible_mode TO pg</code>，将当前会话切换为 PostgreSQL 兼容模式。</p>
 </div>
 <div class="paragraph">
 <p>IvorySQL的亮点之一是PL/iSQL过程语言，它支持Oracle的PL/SQL语法。同时，IvorySQL通过增加与内核绑定的插件 <strong>ivorysql_ora</strong> 来实现兼容Oracle的功能，目前实现的功能包括内置函数、数据类型、系统视图、merge以及GUC参数的增加，未来将会继续以绑定内核的插件的形式来实现新的兼容功能。</p>
@@ -862,7 +862,7 @@
 <p><strong>可定制化</strong>：只需下载代码，并按照你的想法自定义。</p>
 </li>
 <li>
-<p><strong>简单易用</strong>：对系统管理员来说，IvorySQL 大幅降低了管理和维护的代价。对开发者来说，IvorySQL提供了简单的接口、极简的解决方案和与第三方工具的无缝集成。对数据分析专家来说，IvorySQL 提供了便捷的数据访问能力。</p>
+<p><strong>简单易用</strong>：对系统管理员来说，IvorySQL 大幅降低了管理和维护的代价。开发者可参考生态组件章节中的安装和连接示例，将 IvorySQL 接入相应的第三方工具。对数据分析专家来说，IvorySQL 提供了便捷的数据访问能力。</p>
 </li>
 <li>
 <p><strong>瀚高支持</strong>：由领先的PostgreSQL数据库提供商瀚高股份提供支持。</p>

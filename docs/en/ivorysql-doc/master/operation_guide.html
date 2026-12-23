@@ -1667,7 +1667,7 @@ INSERT 0 1</code></pre>
 <div class="ulist">
 <ul>
 <li>
-<p>We do not need a perfectly consistent file system backup as the starting point. Any internal inconsistency in the backup will be corrected by log replay (this is not significantly different from what happens during crash recovery). So we do not need a file system snapshot capability, just tar or a similar archiving tool.</p>
+<p>To recover, use a base backup taken according to this section and make sure all WAL files required for recovery are available. Replaying those WAL records accounts for database changes made during the online backup and brings the restored database to a consistent state. This procedure can use <code>tar</code> or a similar tool to archive the base backup without a file system snapshot.</p>
 </li>
 <li>
 <p>Since we can combine an indefinitely long sequence of WAL files for replay, continuous backup can be achieved simply by continuing to archive the WAL files. This is particularly valuable for large databases, where it might not be convenient to take a full backup frequently.</p>

@@ -822,7 +822,10 @@
 <div class="sect2">
 <h3 id="overview"><a class="anchor" href="#overview"></a>1.1. Overview</h3>
 <div class="paragraph">
-<p>IvorySQL is an advanced, full-featured, Oracle open source compatible PostgreSQL with a firm commitment to always remain 100% compatible and a direct replacement for the latest PostgreSQL. IvorySQL adds a GUC parameter called 'ivorysql.compatible_mode' to control the compatibility mode of IvorySQL, which has two values: 'oracle' and 'pg'.When initializing the data directory, specify the compatibility mode of the data directory by specifying the '-m' parameter, and '-m pg' then the data directory is PostgreSQL mode.In this mode, the 'ivorysql.compatible_mode' parameter will be invalidated, and the '-m oracle' or if the '-m' parameter is not specified, the data directory will be compatible with Oracle mode.In this mode, the initial value of the 'ivorysql.compatible_mode' parameter is 'oracle' and does not support some PostgreSQL syntax, and the database can support 100% of PostgreSQL syntax and functions by 'set ivorysql.compatible_mode to pg'.</p>
+<p>IvorySQL is an open-source database based on PostgreSQL that provides Oracle compatibility features. See the release notes for the PostgreSQL version each IvorySQL release is based on.</p>
+</div>
+<div class="paragraph">
+<p>IvorySQL adds a GUC parameter called 'ivorysql.compatible_mode' to control the compatibility mode of IvorySQL, which has two values: 'oracle' and 'pg'.When initializing the data directory, specify the compatibility mode of the data directory by specifying the '-m' parameter, and '-m pg' then the data directory is PostgreSQL mode.In this mode, the 'ivorysql.compatible_mode' parameter will be invalidated, and the '-m oracle' or if the '-m' parameter is not specified, the data directory will be compatible with Oracle mode. In this mode, the initial value of <code>ivorysql.compatible_mode</code> is <code>oracle</code>, and some PostgreSQL syntax is unavailable. In a cluster initialized in Oracle compatibility mode, run <code>SET ivorysql.compatible_mode TO pg</code> to switch the current session to PostgreSQL compatibility mode.</p>
 </div>
 <div class="paragraph">
 <p>One of the highlights of IvorySQL is the PL/iSQL procedural language, which supports Oracle&#8217;s PL/SQL syntax. At the same time, IvorySQL implements Oracle-compatible functions by adding plug-ins <strong>ivorysql_ora</strong> bound to the kernel, and the functions currently implemented include built-in functions, data types, system views, merges, and the addition of GUC parameters, and will continue to implement new compatible functions in the form of plug-ins bound to the kernel in the future.</p>
@@ -854,7 +857,7 @@
 <p><strong>Customizable</strong>: Simply download the code and customize it the way you want.</p>
 </li>
 <li>
-<p><strong>Easy to use</strong>: For system administrators, IvorySQL dramatically reduces the cost of administration and maintenance. For developers, IvorySQL provides a simple interface, a minimalist solution, and seamless integration with third-party tools. For data analysis professionals, IvorySQL provides easy access to data.</p>
+<p><strong>Easy to use</strong>: For system administrators, IvorySQL dramatically reduces the cost of administration and maintenance. Developers can use the installation and connection examples in the ecosystem components section to connect IvorySQL to third-party tools. For data analysis professionals, IvorySQL provides easy access to data.</p>
 </li>
 <li>
 <p><strong>Hemco Support</strong>: Powered by the leading PostgreSQL database provider, Hemco.</p>
